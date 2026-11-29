@@ -329,9 +329,17 @@ local function draw_card(ui, win, q, selected, width)
     local frac, ci, ct = frac_of(P, q)
     local tag = card_tag(ui, q)
     local yy = y1 + 7
+    -- 0.1.353〜（T-28）：CatsEye 独自のクエストは、場所の札の左にモードの絵（ACE・CW・WEW）
+    local tag_x = x1 + 10
+    if q.category == 'catseye' and dl then
+        local mk = require('src.ui.marks')
+        pcall(mk.draw_shape, dl, mk.ce_base(ui), x1 + 16, yy + 6.5, 5.5)
+        tag_x = x1 + 26
+        if not tag then yy = yy + 14 end
+    end
     if tag then
         font(ui, win, 0.70, false)
-        sf.text_at(imgui, x1 + 10, yy, function ()
+        sf.text_at(imgui, tag_x, yy, function ()
             theme.TextColored(imgui, theme.col('sf_cyan'), tag)
         end)
         yy = yy + 14
@@ -379,15 +387,29 @@ local function draw_card(ui, win, q, selected, width)
     font(ui, win, 0.68, true)
     sf.add_text(dl, bx1 + bpad_x, by1 + bpad_y, theme.u32(bcol, 1.0), badge)
     font(ui, win, 1, false)
-    pcall(function () imgui.SetCursorScreenPos({ x2 - pin_s - 6, y1 + 6 }) end)
+    local pin_x, pin_y = x2 - pin_s - 6, y1 + 6
+    pcall(function () imgui.SetCursorScreenPos({ pin_x, pin_y }) end)
     local can_pin = pinned or not unimplemented
     local tip = pinned and t('book.unpin') or (unimplemented and t('book.pin_unimplemented') or t('book.pin'))
-    if sf.hit(imgui, '##sfp_' .. q.id, pin_s, pin_s) and can_pin then
-        ui.request(pinned and 'unpin' or 'pin', q.id)
+    -- 0.1.331：カード全体の当たりが先に置かれているので、実機の ImGui は重なった ☆ の当たりを
+    -- ホバーもクリックもさせない（カードの選択になるだけでピンが変わらなかった）。
+    -- ☆ の当たりのクリックに加えて、カードのクリック＋マウスが ☆ の上かでも拾う。
+    local pin_hit = sf.hit(imgui, '##sfp_' .. q.id, pin_s, pin_s)
+    local over_pin = false
+    do
+        -- 0.1.341：実機の GetMousePos は数 2 つ（x, y）を返す。`local ok, mp = pcall(...)` だと y を捨てて
+        -- ☆ の上かどうかがいつも偽になり、カードを選ぶだけ（詳細が一瞬描き直される）でピンが変わらなかった。
+        local mx, my = sf.xy(pcall(imgui.GetMousePos))
+        over_pin = mx and my and mx >= pin_x and mx < pin_x + pin_s and my >= pin_y and my < pin_y + pin_s or false
     end
-    tooltip(imgui, tip)
+    if pin_hit or ((clicked or dbl) and over_pin) then
+        if can_pin then ui.request(pinned and 'unpin' or 'pin', q.id) end
+        clicked, dbl = false, false
+    end
+    local pin_hover = (imgui.IsItemHovered and imgui.IsItemHovered()) or (card_hover and over_pin)
+    if pin_hover and tip and imgui.SetTooltip then pcall(imgui.SetTooltip, tip) end
     -- ピンに乗っているときはピンの案内を優先。切った名前はカードに乗せたとき全体を出す。
-    if not (imgui.IsItemHovered and imgui.IsItemHovered()) then
+    if not pin_hover then
         if card_hover and name_clipped and full and full ~= '' and imgui.SetTooltip then
             pcall(imgui.SetTooltip, full)
         end
@@ -503,6 +525,67 @@ end
 local function step_text_with_poss(ui, s, text)
     local out = poss_ui.apply_to_step(ui, s, text)
     return out
+end
+
+-- 詳細の OBJECTIVE と REWARD/LOCATION の境目（0.1.339〜）。横線の上に見えない当たりを置き、ドラッグで割合を変える
+local divider_drag = nil
+book_sf.DIVIDER_HIT = 10
+function book_sf.detail_divider(ui, S, o)
+    local imgui = ui.imgui
+    if not (imgui and o and o.x and o.y and o.steps_top and imgui.InvisibleButton and imgui.SetCursorScreenPos) then return false end
+    local after_x, after_y = sf.xy(pcall(imgui.GetCursorScreenPos))
+    local aw = select(1, sf.avail(imgui)) or 0
+    if aw < 16 then return false end
+    local gap = tonumber(o.gap) or 13
+    local hit = math.max(book_sf.DIVIDER_HIT, gap)
+    pcall(imgui.SetCursorScreenPos, { o.x, o.y + gap / 2 - hit / 2 })
+    pcall(imgui.InvisibleButton, '##astertrail_sf_detail_divider', { aw, hit })
+    local okh, hovered = pcall(imgui.IsItemHovered)
+    hovered = okh and hovered == true
+    local oka, active = false, false
+    if imgui.IsItemActive then oka, active = pcall(imgui.IsItemActive); active = oka and active == true end
+    local changed = false
+    if hovered and imgui.IsMouseDoubleClicked then
+        local okd, dbl = pcall(imgui.IsMouseDoubleClicked, 0)
+        if okd and dbl then
+            divider_drag = nil
+            if book.set_detail_split(S, nil) then changed = true end
+        end
+    end
+    local down = false
+    if imgui.IsMouseDown then local okm, d = pcall(imgui.IsMouseDown, 0); down = okm and d == true end
+    if not active and divider_drag and down then active = true end
+    if active then
+        local _, my = sf.xy(pcall(imgui.GetMousePos))
+        if my then
+            local steps_now = o.y - o.steps_top
+            if not divider_drag then divider_drag = { mouse_y = my, steps = steps_now } end
+            local usable = (tonumber(o.rest) or 0) - gap
+            if usable >= (o.min_steps or 36) + (o.min_bot or 80) then
+                local ns = divider_drag.steps + (my - divider_drag.mouse_y)
+                if ns < (o.min_steps or 36) then ns = o.min_steps or 36 end
+                if ns > usable - (o.min_bot or 80) then ns = usable - (o.min_bot or 80) end
+                if book.set_detail_split(S, ns / usable) then changed = true end
+            end
+        end
+    elseif not down then
+        divider_drag = nil
+    end
+    if hovered or active then
+        if imgui.SetMouseCursor then pcall(imgui.SetMouseCursor, theme.C('ImGuiMouseCursor_ResizeNS')) end
+        local okd, dl = pcall(imgui.GetWindowDrawList)
+        if okd and dl then
+            local yy = o.y + gap / 2
+            local rail = 'sf_cyan'
+            pcall(function ()
+                dl:AddRectFilled({ o.x, yy - 3 }, { o.x + aw, yy + 3 }, theme.u32(rail, active and 0.35 or 0.20), 2)
+                dl:AddLine({ o.x, yy }, { o.x + aw, yy }, theme.u32(rail, active and 0.95 or 0.80), active and 2.5 or 2.0)
+            end)
+        end
+    end
+    if after_x and after_y then pcall(imgui.SetCursorScreenPos, { after_x, after_y }) end
+    if changed and ui.mark_settings_dirty then ui.mark_settings_dirty() end
+    return changed
 end
 
 local function draw_detail_sf(ui, win, q, opts)
@@ -641,8 +724,8 @@ local function draw_detail_sf(ui, win, q, opts)
     local routes = P.routes and P:routes(q.id) or {}
     local route = (#routes > 1) and P:chosen_route(q.id) or nil
     local st = ui.state
-    st.show_all_routes = st.show_all_routes or {}
-    local show_all = st.show_all_routes[q.id] == true
+    local sar = book.show_all_routes(ui)   -- 0.1.345〜：設定に残す
+    local show_all = sar[q.id] == true
     if route then
         local stf = flow_start(imgui)
         font(ui, win, 0.80, false)
@@ -662,12 +745,12 @@ local function draw_detail_sf(ui, win, q, opts)
             if other ~= route then
                 rchip('route_' .. other, t('detail.route_switch', { route = other }), false, function ()
                     ui.request('set_route', q.id, other)
-                    st.show_all_routes[q.id] = nil
+                    book.set_show_all_routes(ui, q.id, nil)
                 end)
             end
         end
         rchip('route_all', show_all and t('detail.route_hide_others') or t('detail.route_show_all'), show_all, function ()
-            st.show_all_routes[q.id] = (not show_all) or nil
+            book.set_show_all_routes(ui, q.id, not show_all)
         end)
         flow_end(imgui, stf)
     end
@@ -698,6 +781,12 @@ local function draw_detail_sf(ui, win, q, opts)
         else
             steps_h = math.max(min_steps, rest - bottom_h - split_gap)
         end
+    end
+    -- 境目をドラッグで決めたとき（0.1.339〜）：その割合で手順と下段を分ける（独立した窓も同じ）
+    do
+        local ratio = book.detail_split_of(S)
+        local sh, bh = book.detail_split_heights(ratio, rest, split_gap, min_steps, min_bot)
+        if sh then steps_h, bottom_h = sh, bh end
     end
     local steps_top = select(2, sf.xy(pcall(imgui.GetCursorScreenPos)))
     local ok_steps = false
@@ -991,11 +1080,17 @@ local function draw_detail_sf(ui, win, q, opts)
     end
     if ok_steps then window.pop(ui, 'child') end
     -- 手順の下、REWARD / LOCATION の上。文字に重ねず、ペインの内側いっぱい
+    local rule_x, rule_y = sf.xy(pcall(imgui.GetCursorScreenPos))
     if sf.rule then
         sf.rule(imgui)
     else
         pcall(function () if imgui.NewLine then imgui.NewLine() end end)
     end
+    -- 0.1.339〜：この横線をつかんで上下に動かすと、手順と REWARD/LOCATION の高さが変わる（ダブルクリックで元の自動）
+    book_sf.detail_divider(ui, S, {
+        x = rule_x, y = rule_y, steps_top = steps_top, rest = rest, gap = split_gap,
+        min_steps = min_steps, min_bot = min_bot,
+    })
     do
         local left = sf.remain_below(imgui, 4)
         if left < bottom_h then bottom_h = math.max(48, left) end
@@ -1029,7 +1124,9 @@ local function draw_detail_sf(ui, win, q, opts)
             local text = labels.reward(t, r)
             if r.kind == 'item' or r.kind == 'key_item' then
                 local nm = r.name_ja or r.name_en or ''
-                local hit = W.term_line(ui, win, 'rw_' .. tostring(nm), text, CT.add({}, nm, 'item', { copy_text = nm }), {
+                -- 品の番号があれば、通常の手順の品と同じくアイコン・吹き出しを出す（CatsEye、0.1.332〜）
+                local rk = (r.key_item_id and not r.item_id) and 'key_item' or 'item'
+                local hit = W.term_line(ui, win, 'rw_' .. tostring(nm), text, CT.add({}, nm, rk, CT.reward_ids(r, { copy_text = nm })), {
                     tip = function (act)
                         if act == 'copy' then return t('tracker.copy_item') end
                     end,
@@ -1246,13 +1343,15 @@ function book_sf.draw(ui)
                 f.show = { accepted = true, not_accepted = true, completed = true, unimplemented = true }
             end
             if f.show.unimplemented == nil then f.show.unimplemented = true end
-            local st = ui.state
-            local filters_on = st.sf_filters_open == true
+            -- 0.1.345〜：絞り込みの欄を開いているかは設定（キャラごと）に残す（リロードしても同じ）
+            local SB = ui.settings.book
+            local filters_on = SB.sf_filters_open == true
 
             -- コンパクトな1行：絞り込みボタンと、今の見出し。検索や地域の列は折りたたむ
             if chip(ui, name, 'filters', t('sf.filter'), filters_on, t('book.show_tip'), { scale = 0.80, bold = true, pad_x = 10, pad_y = 4 }) then
-                st.sf_filters_open = not filters_on
-                filters_on = st.sf_filters_open
+                SB.sf_filters_open = not filters_on
+                filters_on = SB.sf_filters_open
+                if ui.mark_settings_dirty then ui.mark_settings_dirty() end
             end
             imgui.SameLine(0, 8)
             local list = book.filtered(ui)
@@ -1268,6 +1367,17 @@ function book_sf.draw(ui)
             local cur_hd = find(nodes, heading_id)
             local hd_label = cur_hd and book.heading_label(cur_hd.label, cur_hd.done, cur_hd.total) or t('filter.all')
             chip(ui, name, 'hd_cur', hd_label, true, nil)
+            -- 0.1.328〜：Catseye の見出しのときは「今すぐ確認」（!quest を打って受注・完了を読む。設計 §21-2）
+            if cur_hd and tostring(cur_hd.id):match('catseye') and ui.catseye_check_now then
+                imgui.SameLine(0, 8)
+                local cst = ui.catseye_status and ui.catseye_status() or {}
+                local tip = t('catseye.check_now_help')
+                local line = require('src.ui.labels').catseye_status_line(t, cst)
+                if line then tip = tip .. '\n' .. line end
+                if chip(ui, name, 'ce_check', t('catseye.check_now'), false, tip) and not cst.busy then
+                    ui.catseye_check_now()
+                end
+            end
 
             if filters_on then
                 -- 検索は単独の行にして、ヒントが切れない幅を取る

@@ -15,6 +15,7 @@ FINAL FANTASY XI は株式会社スクウェア・エニックスの登録商標
 - クエスト一覧の参照元: FF11用語辞典 https://wiki.ffo.jp/
   （データの各項目に出典URLと確認日を入れています。ゲームの画面には出しません）
 - 手順の文は独自に書いた短い要約（下書き）で、記事の本文は含みません。
+- CatsEye 独自のクエストは、CatsEyeXI のクエストの一覧（シート）をもとに、CatsEyeXI 日本語Wiki・BG Wiki を見て、手順を独自に短く書きました。モードの絵（`assets/marks/example/ce_*.png`・`assets/icons/ce_*_32.png`）は、このアドオンのために図形から描いたものです（`dev/gen_catseye_icons.py`）。
 - Journal・Questlog のデータは使っていません。
 
 ## コード

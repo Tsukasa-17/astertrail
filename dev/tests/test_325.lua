@@ -3,7 +3,7 @@ require('harness')
 local settings = require('src.core.settings')
 local ext = require('src.platform.vanacore_ext')
 local app = require('src.app')
-eq(app.VERSION, '1.1.327', 'version')
+eq(app.VERSION, '1.1.356', 'version')
 
 local d = settings.defaults()
 eq(d.marks.under_font, '', 'default under font is the usual one')

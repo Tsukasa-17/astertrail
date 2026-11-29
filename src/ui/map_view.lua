@@ -28,8 +28,24 @@ local function halo(dl, sx, sy, fill, r, segs)
     dl:AddCircle({ sx, sy }, r, theme.u32('ink', 0.95), segs, 1.6)
 end
 
-local function add_quest_mark(dl, sx, sy)
+-- 0.1.353〜（T-28）：CatsEye 独自のクエストは、リングを専用の色（設定の「CatsEye のクエスト」）にして、中にモードの絵
+local function add_quest_mark(dl, sx, sy, ce)
+    if ce then
+        dl:AddCircleFilled({ sx, sy }, 14, theme.u32('ink', 0.92), 20)
+        dl:AddCircleFilled({ sx, sy }, 12.4, ce.ring, 20)
+        dl:AddCircleFilled({ sx, sy }, 9.6, theme.u32('ink', 0.85), 20)
+        marks_ui.draw_shape(dl, ce.look, sx, sy, 6.4)
+        return
+    end
     halo(dl, sx, sy, theme.u32('pin', 1), 10, 16)
+end
+
+-- 地図のピンの CatsEye の見た目（CatsEye 独自のクエストでなければ nil）
+function map_view.catseye_pin(ui, q)
+    if not (q and q.category == 'catseye') then return nil end
+    local settings_mod = require('src.core.settings')
+    local c = settings_mod.ring_color(ui and ui.settings and ui.settings.marks, 'catseye') or { 150, 110, 255 }
+    return { look = marks_ui.ce_base(ui), ring = theme.rgba(c[1], c[2], c[3], 1), color = c }
 end
 
 -- 場所の候補（0.1.213〜）：小さい白抜きの丸。ピン（塗りの丸）より小さく、見分けがつくように
@@ -48,6 +64,36 @@ end
 -- 自分の矢印（0.1.171〜）：向いている方へ尖った矢じり＋広がる輪（現在地の目印）。
 -- heading はゲームのラジアン（0＝東）。地図は北が上なので、画面では (cos h, sin h) の向き。
 -- ov.t は秒（輪の動き）。ov.reduce（動きを減らす）なら輪は止めて出す。向きが読めなければ菱形のまま。
+
+-- 直前の項目の右に、この文字のボタンが入るか（0.1.329〜）。測れないときは入るとみなす（今までどおり横に並べる）
+function map_view.fits_same_line(imgui, label)
+    local ok, fits = pcall(function ()
+        local x2 = select(1, imgui.GetItemRectMax())
+        local wx = select(1, imgui.GetWindowPos())
+        local cx = select(1, imgui.GetWindowContentRegionMax())
+        local tw = select(1, imgui.CalcTextSize(label))
+        if type(x2) == 'table' then x2 = x2.x or x2[1] end
+        if type(wx) == 'table' then wx = wx.x or wx[1] end
+        if type(cx) == 'table' then cx = cx.x or cx[1] end
+        if type(tw) == 'table' then tw = tw.x or tw[1] end
+        x2, wx, cx, tw = tonumber(x2), tonumber(wx), tonumber(cx), tonumber(tw)
+        if not (x2 and wx and cx and tw) then return true end
+        local pad, sp = 4, 8
+        local okp, st = pcall(imgui.GetStyle)
+        if okp and (type(st) == 'table' or type(st) == 'userdata') then
+            pcall(function ()
+                local fp = st.FramePadding
+                local is = st.ItemSpacing
+                if fp then pad = tonumber(fp.x or fp[1]) or pad end
+                if is then sp = tonumber(is.x or is[1]) or sp end
+            end)
+        end
+        return x2 + sp + tw + pad * 2 <= wx + cx
+    end)
+    if not ok then return true end
+    return fits ~= false
+end
+
 function map_view.arrow_points(sx, sy, r, heading)
     local c, s = math.cos(heading), math.sin(heading)
     local function at(f, l) return { sx + c * f - s * l, sy + s * f + c * l } end
@@ -193,12 +239,12 @@ local function draw_overlay(dl, to_screen, box, pin, me, ov, mouse)
         for _, qp in ipairs(qpins) do
             if qp and not qp.off and qp.base_x ~= nil then
                 local sx, sy = to_screen(qp.base_x, qp.base_y)
-                if sx then add_quest_mark(dl, sx, sy) end
+                if sx then add_quest_mark(dl, sx, sy, ov.catseye) end
             end
         end
     elseif pin and not pin.off and pin.base_x ~= nil then
         local sx, sy = to_screen(pin.base_x, pin.base_y)
-        if sx then add_quest_mark(dl, sx, sy) end
+        if sx then add_quest_mark(dl, sx, sy, ov.catseye) end
     end
     if me and not me.off and me.base_x ~= nil then
         local sx, sy, ox, oy = to_screen(me.base_x, me.base_y)
@@ -843,10 +889,11 @@ function map_view.draw(ui)
         end
         if #list > 0 then
             for i, f in ipairs(list) do
-                if i > 1 then W.same(ui) end
                 local lab = maps.floor_label(t, f)
                 if info.map_n == f.map_n then lab = '◆ ' .. lab else lab = '◇ ' .. lab end
                 if here_n and here_n == f.map_n and #list > 1 then lab = lab .. t('map.floor_here') end
+                -- 0.1.329〜：右に入らないときは次の行へ（狭い窓で MAP が見えなくならないように）
+                if i > 1 and map_view.fits_same_line(ui.imgui, lab) then W.same(ui) end
                 if W.button(ui, name, 'fl_' .. tostring(f.map_n), lab, { section = 'floors', row = 'f', small = true }) then
                     if info.map_n ~= f.map_n then info.view = nil end
                     info.map_n = f.map_n
@@ -897,7 +944,8 @@ function map_view.draw(ui)
         -- 地図の上の印（0.1.171〜）：自分の矢印と輪・出口・来たときに立つ位置・近くの討伐の相手
         local ov = { t = (ui.state and ui.state.now) or os.clock(), reduce = ui.reduce_motion,
                      heading = ui.player and tonumber(ui.player.heading) or nil, exits = {}, cands = cands,
-                     quest_pins = (#talk_pins > 0) and talk_pins or nil }
+                     quest_pins = (#talk_pins > 0) and talk_pins or nil,
+                     catseye = map_view.catseye_pin(ui, q) }
         local learned = learned_of(ui)
         local dat = dat_of(ui)
         local unplaced = 0

@@ -73,7 +73,39 @@ function data.load(fs, base)
     self:_load_exits(fs, base)
     self:_load_step_mobs(fs, base)
     self:_check()
+    -- 0.1.328〜：CatsEye独自クエストをモード・所属国で隠すため、読み込んだ全部を残す
+    self.all_quests = {}
+    for i, q in ipairs(self.quests) do self.all_quests[i] = q end
     return self
+end
+
+-- CatsEye独自クエスト（区分 catseye）のうち、今のモード（0 ACE・1 CW・2 WEW）・所属国で受けられないものを一覧から隠す（設計 §21-3・§21-5）。
+-- mode・nation が nil なら、その条件では隠さない。by_id には残す（進み具合・チャットの読み取りは隠したものにも効く）。
+-- 戻り値：一覧が変わったら true
+-- 0.1.353〜：off＝CatsEye のキャラと確かめられていない。CatsEye 独自のクエストを全部外す（一覧・番号での引き当ても）
+function data:apply_catseye_filter(mode, nation, off)
+    local key = tostring(mode) .. '|' .. tostring(nation) .. '|' .. tostring(off == true)
+    if self._ce_filter == key then return false end
+    self._ce_filter = key
+    local ce = require('src.core.catseye')
+    local out = {}
+    self._ce_hidden = self._ce_hidden or {}
+    for id, q in pairs(self._ce_hidden) do self.by_id[id] = q end
+    self._ce_hidden = {}
+    for _, q in ipairs(self.all_quests or self.quests) do
+        if q.category ~= ce.CATEGORY then
+            out[#out + 1] = q
+        elseif off == true then
+            if self.by_id[q.id] == q then self.by_id[q.id] = nil end
+            self._ce_hidden[q.id] = q
+        elseif ce.visible(q, mode, nation) then
+            out[#out + 1] = q
+        end
+    end
+    self.quests = out
+    self._cat_counts = nil
+    self.view_rev = (self.view_rev or 0) + 1
+    return true
 end
 
 -- となりのエリアへの出口（0.1.171〜、t227-map。dev/build_exits.py が作る）。無くても動く（出口を出さないだけ）。

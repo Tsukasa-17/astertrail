@@ -168,7 +168,7 @@ function tracker_sf.draw(ui)
                     local clicked = W.button(ui, name, 'tab_' .. pins[i], label, { section = 'head', row = 'h', no_focus = true,
                         width = tw, tooltip = cut and full or nil })
                     if clicked and not on then
-                        st.tracker_tab = pins[i]
+                        tracker.select_tab(ui, pins[i])
                         local fc = focus.current(name)
                         local owner, is_entry = tracker.owner_of(fc, pins)
                         if owner then focus.set(name, (is_entry and 'e_' or 'q_') .. pins[i], true) end
@@ -220,7 +220,7 @@ function tracker_sf.draw(ui)
             -- 琥珀色の太字タイトル
             font(ui, 1.22, true)
             local icon = tracker.mission_icon(ui, q, next_missions)
-            if icon then ui_marks.inline_icon(ui, icon) end
+            if icon then ui_marks.inline_icon(ui, icon, { catseye = q.category == 'catseye' }) end
             local head = tracker.head_text(q)
             local dim = require('src.ui.book').is_marked_unimplemented(S, qid)
             W.line_pass(imgui, function ()

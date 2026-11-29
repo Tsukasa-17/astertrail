@@ -12,7 +12,8 @@ local gil = require('src.core.gil')
 
 local CT = {}
 
-local ID_KEYS = { 'item_id', 'item_ids', 'key_item_id', 'key_item_ids' }
+-- augment：CatsEye の報酬のオーグメント（シートに書いてある文。吹き出しに出す、0.1.333〜）
+local ID_KEYS = { 'item_id', 'item_ids', 'key_item_id', 'key_item_ids', 'augment' }
 local function copy_ids(dst, src)
     if not src then return dst end
     for _, k in ipairs(ID_KEYS) do
@@ -106,7 +107,20 @@ function CT.step_terms(D, step, terms)
             CT.add(terms, n.name_en, k, ex)
         end
     end
+    -- 文に出る品（所持の確かめには使わない。色・アイコン・吹き出しだけ。CatsEye、0.1.332〜）
+    for _, n in ipairs(step.item_terms or {}) do
+        CT.add(terms, n.name_ja, (n.kind == 'key_item') and 'key_item' or 'item', CT.reward_ids(n))
+    end
     return terms
+end
+
+-- 品の番号（item_id / key_item_id）を言葉の追加の欄にする（報酬・手順の文の品。0.1.332〜）
+function CT.reward_ids(r, ex)
+    ex = ex or {}
+    if r and r.item_id then ex.item_id = r.item_id; ex.item_ids = { r.item_id } end
+    if r and r.key_item_id then ex.key_item_id = r.key_item_id; ex.key_item_ids = { r.key_item_id } end
+    if r and type(r.augment) == 'string' and r.augment ~= '' then ex.augment = r.augment end
+    return ex
 end
 
 -- 同じクエストの全手順から言葉を集める（他の手順に出る名前も色を付ける）
@@ -115,6 +129,30 @@ function CT.quest_terms(D, q, terms)
     if not q then return terms end
     for _, s in ipairs(q.steps or {}) do
         CT.step_terms(D, s, terms)
+    end
+    CT.add_reward_augments(q, terms)
+    return terms
+end
+
+-- 手順の文・必要品に出る品が、そのクエストの報酬（オーグメント付き）と同じ品なら、吹き出しにオーグメントを出す
+-- （0.1.339〜、t1048u。CatsEye の「〜をトレードし、大地の脚絆を受け取る」など）。同じクエストの報酬だけを見る
+function CT.add_reward_augments(q, terms)
+    if not q or type(q.rewards) ~= 'table' or type(terms) ~= 'table' then return terms end
+    local by_id, by_name = {}, {}
+    for _, r in ipairs(q.rewards) do
+        if type(r.augment) == 'string' and r.augment ~= '' then
+            if r.item_id then by_id[r.item_id] = r.augment end
+            if r.name_ja then by_name[r.name_ja] = r.augment end
+            if r.name_en then by_name[r.name_en] = r.augment end
+        end
+    end
+    if next(by_id) == nil and next(by_name) == nil then return terms end
+    for _, t in ipairs(terms) do
+        if t.kind == 'item' and not t.augment then
+            local a = (t.item_id and by_id[t.item_id]) or by_name[t.s]
+            if not a and type(t.item_ids) == 'table' and #t.item_ids == 1 then a = by_id[t.item_ids[1]] end
+            if a then t.augment = a end
+        end
     end
     return terms
 end

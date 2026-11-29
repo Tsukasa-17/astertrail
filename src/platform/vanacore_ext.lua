@@ -267,6 +267,34 @@ function ext.player_status()
     }
 end
 
+-- 0.1.353〜：ログイン中のキャラの名前とキャラID（公式 vana.game.character、説明書 04-game-data）。読めなければ nil
+-- GAME-PC で確かめた（2026-11-29）：Tsuyumi → 'Tsuyumi', 58663（公式サイトの /api/char/58663 と同じ番号）
+function ext.character()
+    local v = V()
+    if not v or type(v.game) ~= 'table' or type(v.game.character) ~= 'function' then return nil end
+    local ok, name, id = pcall(v.game.character)
+    if not ok then return nil end
+    if type(name) == 'table' then
+        local t = name
+        name, id = t.name, t.id
+    end
+    id = tonumber(id)
+    if type(name) ~= 'string' or name == '' or not id or id <= 0 then return nil end
+    return name, id
+end
+
+-- 0.1.353〜：つないでいるサーバーの名前（公式 vana.game.server().name。ロビーのワールド一覧の名前）。
+-- ロビーから一覧が届く前・PlayOnline は nil。host（つなぎ先のアドレス）は同じサーバーでも複数あるので使わない
+function ext.server_name()
+    local v = V()
+    if not v or type(v.game) ~= 'table' or type(v.game.server) ~= 'function' then return nil end
+    local ok, s = pcall(v.game.server)
+    if not ok or type(s) ~= 'table' then return nil end
+    local okn, name = pcall(function () return s.name end)
+    if okn and type(name) == 'string' and name ~= '' then return name end
+    return nil
+end
+
 -- プレイヤーのエンティティ状態（公式 vana.game.self の status）。
 -- 0 待機、1 戦闘、2 死亡、4 イベント（カットシーン・会話など）。読めなければ nil
 function ext.self_status()
@@ -432,6 +460,15 @@ local ROLE_FILE = {
     complete = 'complete.png',
     fame = 'fame.png',   -- 名声を教えてくれる人（0.1.69〜、自作の絵）
 }
+-- 0.1.353〜（T-28）：CatsEye 独自のクエストのモードの絵（自作。dev/gen_catseye_icons.py）。
+-- ce_<モード>.png は未受注、ce_<モード>_<状態>.png は右下に状態の札
+for _, m in ipairs({ 'ace', 'cw', 'wew' }) do
+    ROLE_FILE['ce_' .. m] = 'ce_' .. m .. '.png'
+    for _, st in ipairs({ 'progress', 'complete', 'blocked', 'unavailable', 'repeat' }) do
+        ROLE_FILE['ce_' .. m .. '_' .. st] = 'ce_' .. m .. '_' .. st .. '.png'
+    end
+end
+ext.ROLE_FILE = ROLE_FILE
 
 local cache_dir_ready = nil
 local grad_path_by_key = {}
@@ -2843,6 +2880,8 @@ end
   戻り値: open（true/false/nil）, { flag = bool|nil, focused = { 名前... } } ]]
 -- いつも出ている窓（メニューではない。0.1.186 で読んだ、何も開いていないときの窓）。重なりを見るときに外す（0.1.189〜）
 ext.HUD_WINDOWS = { helpwind = true, titlewin = true, partywin = true, netstat = true, buff = true, logwindo = true }
+-- カットシーンのあいだゲームが消す、いつもの画面表示（0.1.337〜）。どちらも無ければカットシーンとみなす
+ext.CUTSCENE_HUD = { partywin = true, buff = true }
 -- これより小さい窓は中身が無い（VanaCore の説明書：16 未満は貼り直さない）
 ext.MENU_MIN_SIZE = 16
 
@@ -2860,6 +2899,15 @@ function ext.game_menu_state()
         local ok, names = pcall(g.windows)
         if ok and type(names) == 'table' then
             listed = true
+            -- 0.1.337〜：出ている窓の名前すべてと、いつもの画面表示（パーティリスト・バフ）が出ているか。
+            -- カットシーンではゲームが画面表示を消すので、NPC との会話と分けるのに使う
+            info.windows = {}
+            info.hud = false
+            for _, n in ipairs(names) do
+                local sn = tostring(n)
+                info.windows[#info.windows + 1] = sn
+                if ext.CUTSCENE_HUD[sn] then info.hud = true end
+            end
             for _, n in ipairs(names) do
                 local okw, w = pcall(g.window, n)
                 if okw and type(w) == 'table' and w.focused == true and w.closing ~= true and w.hidden ~= true then

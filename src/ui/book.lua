@@ -103,7 +103,7 @@ function book.view_key(ui, extra)
         table.sort(keys)
         usig = table.concat(keys, ',')
     end
-    return tostring(ui.data) .. '|' .. tostring(PR) .. '|' .. tostring(PR and PR.rev or 0) .. '|' .. tostring(S.book.tab)
+    return tostring(ui.data) .. '#' .. tostring(ui.data and ui.data.view_rev or 0) .. '|' .. tostring(PR) .. '|' .. tostring(PR and PR.rev or 0) .. '|' .. tostring(S.book.tab)
         .. '|' .. show_sig(f) .. '|' .. tostring(f.text) .. '|' .. tostring(S.language)
         .. '|' .. usig .. '|' .. tostring(extra)
 end
@@ -230,6 +230,7 @@ function book.row_cells(ui, q)
             status = status,
         })) or nil,
         icon_tip = (#blocks > 0 and marks_core.unavailable_tip(t, blocks)) or nil,
+        catseye = (q.category == 'catseye') or nil,   -- 0.1.353〜：アイコンはモードの絵
     }
 end
 
@@ -1054,7 +1055,7 @@ local function draw_quest_row(ui, name, q, selected, keys, sel_flags, deferred_f
     for i, k in ipairs(keys) do
         if i > 1 then imgui.TableSetColumnIndex(i) end
         local text, color, muted = col_cell(ui, c, k, selected == q.id)
-        if k == 'state' and c.icon then ui_marks.inline_icon(ui, c.icon, { tip_text = c.icon_tip }) end
+        if k == 'state' and c.icon then ui_marks.inline_icon(ui, c.icon, { tip_text = c.icon_tip, catseye = c.catseye }) end
         cell_text(imgui, text, color, muted)
         if k == 'state' and book.cond_icon(ui, c) then c.icon_hover = true end
         row_rect = book.union_rect(row_rect, item_rect(imgui))
@@ -1238,7 +1239,7 @@ local function draw_columns(ui, name, list, selected, with_no)
         wrap_cell(vi + 1, c.rewards, 'text', true)
         y_max = math.max(y_max or 0, select(2, cursor_xy(imgui)) or 0)
         restore_cursor(imgui, xs[vi + 2], y0)
-        if c.icon then ui_marks.inline_icon(ui, c.icon, { tip_text = c.icon_tip }) end
+        if c.icon then ui_marks.inline_icon(ui, c.icon, { tip_text = c.icon_tip, catseye = c.catseye }) end
         wrap_cell(vi + 2, c.state, c.state_color)
         book.cond_icon(ui, c)
         y_max = math.max(y_max or 0, select(2, cursor_xy(imgui)) or 0)
@@ -2253,6 +2254,38 @@ local function splitter(ui, S, avail_w, left_w, body_h, opts)
         pcall(imgui.SetMouseCursor, theme.C('ImGuiMouseCursor_ResizeEW'))
     end
 end
+-- 詳細の OBJECTIVE（手順）と REWARD/LOCATION の境目（0.1.339〜、t1048u）。
+-- S.book.detail_split＝手順に使う割合（0.15〜0.85）。nil は今までどおり中身に合わせる（境目をダブルクリックで戻す）
+book.DETAIL_SPLIT_MIN, book.DETAIL_SPLIT_MAX = 0.15, 0.85
+function book.detail_split_of(S)
+    local r = S and S.book and tonumber(S.book.detail_split)
+    if not r then return nil end
+    if r < book.DETAIL_SPLIT_MIN then r = book.DETAIL_SPLIT_MIN elseif r > book.DETAIL_SPLIT_MAX then r = book.DETAIL_SPLIT_MAX end
+    return r
+end
+function book.set_detail_split(S, r)
+    if not (S and S.book) then return false end
+    if r ~= nil then
+        r = tonumber(r)
+        if not r then return false end
+        if r < book.DETAIL_SPLIT_MIN then r = book.DETAIL_SPLIT_MIN elseif r > book.DETAIL_SPLIT_MAX then r = book.DETAIL_SPLIT_MAX end
+        r = math.floor(r * 1000 + 0.5) / 1000
+    end
+    if S.book.detail_split == r then return false end
+    S.book.detail_split = r
+    return true
+end
+-- 手順と下段の高さ（割合が決まっているとき）。rest＝残りの高さ、gap＝境目の高さ。戻り値: steps_h, bottom_h（入らなければ nil）
+function book.detail_split_heights(ratio, rest, gap, min_steps, min_bot)
+    rest, gap = tonumber(rest) or 0, tonumber(gap) or 0
+    local usable = rest - gap
+    if not ratio or usable < min_steps + min_bot then return nil end
+    local steps = math.floor(usable * ratio + 0.5)
+    if steps < min_steps then steps = min_steps end
+    if steps > usable - min_bot then steps = usable - min_bot end
+    return steps, usable - steps
+end
+
 book.splitter = splitter   -- エミネンスの一覧と詳細の境目にも使う（0.1.177〜）。割合は今のタブだけ変える（0.1.192〜）
 
 -- SF のカード格子と詳細の境目（0.1.263〜）。割合は book.splits（タブごと）。フォントを変えても割合のまま。
@@ -3105,6 +3138,25 @@ end
 
 function book.reset_search()
     search_synced = false
+end
+
+-- 0.1.345〜（t1068u）：「ほかのルートも出す」の選びは設定（キャラごと、いつもの保存）の book.show_all_routes に残す
+-- { [クエストid] = true }。リロード・エリアチェンジ・ログインし直しでも同じ
+function book.show_all_routes(ui)
+    local SB = ui.settings and ui.settings.book
+    if not SB then
+        ui.state.show_all_routes = ui.state.show_all_routes or {}
+        return ui.state.show_all_routes
+    end
+    if type(SB.show_all_routes) ~= 'table' then SB.show_all_routes = require('src.lib.json').object({}) end
+    return SB.show_all_routes
+end
+function book.set_show_all_routes(ui, qid, on)
+    local t = book.show_all_routes(ui)
+    local v = on and true or nil
+    if t[qid] == v then return end
+    t[qid] = v
+    if ui.mark_settings_dirty then ui.mark_settings_dirty() end
 end
 
 return book

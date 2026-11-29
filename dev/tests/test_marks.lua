@@ -804,13 +804,20 @@ do
     eq(#on_body, 1, 'Signpost goes on body')
     eq(#on_name, 0, 'Signpost not on name')
     -- 名前が出ないとき、同じマスの ??? を候補に
-    m = marks.match({ sign }, { { index = 8, name = '???', grid = 'G-5' } }, {})
+    -- 0.1.348〜：座標が分かっている相手は、その座標のそばの ??? だけ
+    local sx = sign.pos and sign.pos.x or nil
+    local sy = sign.pos and sign.pos.y or nil
+    m = marks.match({ sign }, { { index = 8, name = '???', grid = 'G-5', x = sx, y = sy } }, {})
     eq(#m, 1, 'nameless Signpost in grid matches')
     eq(m[1].entity.index, 8, '??? entity for Signpost')
     -- ぴったりがいれば隣は使わない
+    if sign.pos then
+        m = marks.match({ sign }, { { index = 7, name = '???', grid = 'G-5', x = sx + 20, y = sy } }, {})
+        eq(#m, 0, '??? in the grid but far from the known position: no mark')
+    end
     m = marks.match({ sign }, {
-        { index = 8, name = '???', grid = 'G-5' },
-        { index = 9, name = '???', grid = 'H-5' },
+        { index = 8, name = '???', grid = 'G-5', x = sx, y = sy },
+        { index = 9, name = '???', grid = 'H-5', x = sx and sx + 1, y = sy },
     }, {})
     eq(#m, 1, 'exact grid only')
     eq(m[1].entity.index, 8, 'exact G-5')

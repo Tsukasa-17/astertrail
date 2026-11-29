@@ -71,7 +71,7 @@ FAKE.events.load()
 local app = require('src.app')
 local platform = require('src.platform.ashita')
 local r = platform.reload_icons()
-check(r and #r.user + #r.example == 12, 'reload lists 12 icons')
+check(r and #r.user + #r.example == 15, 'reload lists 15 icons (0.1.353: ce_ace, ce_cw, ce_wew)')
 FAKE.printed = {}
 check(cmd('/astertrail icons'), 'icons command')
 check(printed('アイコンを読み直しました') or printed('この環境では'), 'icons command prints')

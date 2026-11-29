@@ -1,0 +1,8426 @@
+{
+ "data_schema": 1,
+ "note_ja": "CatsEye独自クエスト（dev/build_catseye_quests.py が作る）。",
+ "quests": [
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Featherweight",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Featherweight"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.001",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv50以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Featherweight",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "See: Yagudo Arena Rewards"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Featherweight",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.151.Yagudo_Outlaw"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Rock Cooking",
+    "game_steps": 3,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Rock Cooking"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.002",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv65以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Rock Cooking",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Various Gems (Randomly selected):"
+    },
+    {
+     "item_id": 2531,
+     "kind": "item",
+     "name_en": "Obsidian",
+     "name_ja": "オブシディアン"
+    },
+    {
+     "item_id": 736,
+     "kind": "item",
+     "name_en": "Silver Ore",
+     "name_ja": "銀鉱"
+    },
+    {
+     "item_id": 790,
+     "kind": "item",
+     "name_en": "Garnet",
+     "name_ja": "ガーネット"
+    },
+    {
+     "item_id": 788,
+     "kind": "item",
+     "name_en": "Peridot",
+     "name_ja": "ペリドット"
+    },
+    {
+     "item_id": 815,
+     "kind": "item",
+     "name_en": "Sphene",
+     "name_ja": "スフェーン"
+    },
+    {
+     "item_id": 798,
+     "kind": "item",
+     "name_en": "Turquoise",
+     "name_ja": "ターコイズ"
+    },
+    {
+     "kind": "note",
+     "name_ja": "???"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Rock_Cooking",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.11.Dusty_Footprint"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Thread Bare",
+    "game_steps": 4,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Thread Bare"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.003",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv45以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Thread Bare",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Ability to Harvest the Crawlers' Nest"
+    },
+    {
+     "count": 12,
+     "item_id": 1020,
+     "kind": "item",
+     "name_en": "Sickle",
+     "name_ja": "草刈鎌"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Thread_Bare",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.237.Mathias"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Clink to the Past",
+    "game_steps": 3,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Clink to the Past"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.004",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv60以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Clink to the Past",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Ability to Excavate in Aht Urhgan"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Clink_to_the_Past",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.53.Dadaroon"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Broken Bones",
+    "game_steps": 3,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Broken Bones"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.005",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv60以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Broken Bones",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Ability to Excavate in Labyrinth of Onzozo."
+    },
+    {
+     "augment": "VIT+1 回避+4 ヒーリングHP+2",
+     "augment_en": "VIT+1 Evasion+4 HP recovered while healing +2",
+     "item_id": 17355,
+     "kind": "item",
+     "name_en": "Rose Harp",
+     "name_ja": "ローズハープ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Broken_Bones",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.249.Felyna"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Here Be Dragons",
+    "game_steps": 3,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Here Be Dragons"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.006",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Here Be Dragons",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Ability to Mine in Gustav Tunnel."
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Here_Be_Dragons",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.248.Khartes"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Goblin's Gambit",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Goblin's Gambit"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.007",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv65以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Goblin's Gambit",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "SotS Activity Points"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Pick from one of three loot chests that change each Vanadiel Day:"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Any attachment from Mnejing"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Black Mage Ancient Magic II Scrolls"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Red Mage Level 75 Scrolls, Distract & Frazzle."
+    },
+    {
+     "kind": "note",
+     "name_ja": "White Mage Level 75 Scrolls"
+    },
+    {
+     "kind": "item",
+     "name_en": "Rune Fencer Crusade",
+     "name_ja": "Rune Fencer Crusade（日本語名未確認）"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Adelheid",
+     "name_ja": "フェイス：アーデルハイト"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Elivira",
+     "name_ja": "フェイス：エリヴィラ"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Joachim",
+     "name_ja": "フェイス：ヨアヒム"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Koru-moru",
+     "name_ja": "フェイス：コルモル"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Mihli Aliapoh",
+     "name_ja": "フェイス：ミリ・アリアポー"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Uka Totlihn",
+     "name_ja": "フェイス：ウカ・トトゥリン"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Valaineral",
+     "name_ja": "フェイス：ヴァレンラール"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Goblin's_Gambit",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.11.Bagatrix"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Finding Nemosyne",
+    "game_steps": 4,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Finding Nemosyne"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.008",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv15以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Finding Nemosyne",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to Nemosyne's services."
+    },
+    {
+     "count": 3,
+     "item_id": 4154,
+     "kind": "item",
+     "name_en": "Holy Water",
+     "name_ja": "聖水"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Finding_Nemosyne",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.245.Letheb"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Digging Up Dirt",
+    "game_steps": 7,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Digging Up Dirt"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.009",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Digging Up Dirt",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to Domenic 's BCNM teleports"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Digging_Up_Dirt",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.245.Sebastian"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Up, Up and Away!",
+    "game_steps": 3,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Up, Up and Away"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.010",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Up, Up and Away!",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to Emilia's Outpost Teleports."
+    },
+    {
+     "item_id": 4213,
+     "kind": "item",
+     "name_en": "Icarus Wing",
+     "name_ja": "イカロスウィング"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Up,_Up_and_Away",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.184.Disarmed_Knight"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Boxed up",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Boxed Up"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.011",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv40以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Boxed up",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "3000ギル"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Access to the Ephemeral Box"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Boxed_Up",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.231.Rusty_Hammer"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Gobbie Travels",
+    "game_steps": 3,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Gobbie Travels"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.012",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Gobbie Travels",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to Portalix's & Mythrix teleportation services."
+    },
+    {
+     "kind": "note",
+     "name_ja": "Strongholds: Beadeaux, Castle Oztroja, and Davoi."
+    },
+    {
+     "item_id": 4539,
+     "kind": "item",
+     "name_en": "Goblin Pie",
+     "name_ja": "ゴブリンパイ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Gobbie_Travels",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.245.Portalix"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Stocked Up",
+    "game_steps": 5,
+    "modes": {
+     "ace": true,
+     "cw": false,
+     "wew": true
+    },
+    "parts": [
+     "Out of Stock"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.013",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Stocked Up",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to the Curio Vendor Moogle 's wares, if you don't have the Rhapsody yet."
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Out_of_Stock",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.236.Shady_Dealer"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Near Death Experience",
+    "game_steps": 5,
+    "modes": {
+     "ace": true,
+     "cw": false,
+     "wew": true
+    },
+    "parts": [
+     "Near Death Experience"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.014",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv60以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Near Death Experience",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to the EXP Guide in Lower Jeuno."
+    },
+    {
+     "kind": "gil",
+     "name_ja": "5,000ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Near_Death_Experience",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.24.Andrus"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Blast to the Past",
+    "game_steps": 5,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Blast to the Past"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.015",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv60以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Blast to the Past",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Access to the EXP Guide (S) in Ru'Lude Gardens."
+    },
+    {
+     "kind": "gil",
+     "name_ja": "5,000ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Blast_to_the_Past",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.84.Ash"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Crystal Prelude (San d'Oria)",
+    "game_steps": null,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "nation": 0,
+    "parts": [
+     "A Crystal Prelude (San d'Oria)"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.016",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "A Crystal Prelude (San d'Oria)",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "JSE Onion Weapon"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Crystal_Prelude_(San_d'Oria)",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.190.Robineaux"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Ring Around the Roses",
+    "game_steps": 3,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Ring Around the Roses"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.017",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Ring Around the Roses",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 13495,
+     "kind": "item",
+     "name_en": "San d'Orian Ring",
+     "name_ja": "サンドリアリング"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Ring_Around_the_Roses",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.230.Aeolia"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Hungry Customer",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Hungry Customer"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.018",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Hungry Customer",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "500ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Hungry_Customer",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.230.Couquillard"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "In Sheep's Clothing",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "In Sheep's Clothing"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.019",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "In Sheep's Clothing",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "250ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#In_Sheep's_Clothing",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.231.Chilly_Wolf"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Hatchet Job",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Hatchet Job"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.020",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Hatchet Job",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "count": 36,
+     "item_id": 1021,
+     "kind": "item",
+     "name_en": "Hatchet",
+     "name_ja": "まさかり"
+    },
+    {
+     "item_id": 14374,
+     "kind": "item",
+     "name_en": "Field Tunica *Tunica is once you also complete Mining My Business and Reaping Rewards",
+     "name_ja": "フィールドチュニカ *Tunica is once you also complete Mining My Business and Reaping Rewards"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Hatchet_Job",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.101.Aesculian"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Fleeing Daylight",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Fleeing Daylight"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.021",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Fleeing Daylight",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 4641,
+     "kind": "item",
+     "name_en": "Diaga",
+     "name_ja": "ディアガ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Fleeing_Daylight",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.231.Tenebraux"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "On Guard",
+    "game_steps": 6,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "On Guard",
+     "On Watch"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.022",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "On Guard",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "HP+5 AGI+1",
+     "item_id": 12584,
+     "kind": "item",
+     "name_en": "Kenpogi",
+     "name_ja": "拳法着"
+    },
+    {
+     "augment": "VIT+2 回避-2",
+     "augment_en": "VIT+2 Evasion-2",
+     "item_id": 16531,
+     "kind": "item",
+     "name_en": "Brass Xiphos",
+     "name_ja": "ブラスサイフォス"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#On_Guard",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#On_Watch",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.100.Somnelius"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Counting Lost Sheep",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Counting Lost Sheep"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.024",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Counting Lost Sheep",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "DMG/Resist \"Death\": +3 AGI+3",
+     "item_id": 17217,
+     "kind": "item",
+     "name_en": "Crossbow",
+     "name_ja": "クロスボウ"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "600ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Counting_Lost_Sheep",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.230.Frerehn"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Staying Afloat",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Staying Afloat"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.025",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Staying Afloat",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "800ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Staying_Afloat",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.231.Archimedes"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Rambling Around",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Rambling Around",
+     "Rambling Around II"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.026",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Rambling Around",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "1500ギル"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "1800ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Rambling_Around",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Rambling_Around_II",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.230.Glenda"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Saving My Hide",
+    "game_steps": 5,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Saving My Hide"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.028",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv20以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Saving My Hide",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "augment": "HP+5 DEX+2 ヒーリングHP+1",
+     "augment_en": "HP+5 DEX+2 HP recovered while healing+1",
+     "item_id": 13193,
+     "kind": "item",
+     "name_en": "Lizard Belt",
+     "name_ja": "リザードベルト"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Saving_My_Hide",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.230.Alutanie"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Matter of Trust (San d'Oria)",
+    "game_steps": 15,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "A Matter of Trust (San d'Oria)",
+     "A Matter of Trust II (San d'Oria)",
+     "A Matter of Trust III (San d'Oria)"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.029",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "A Matter of Trust (San d'Oria)",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Trust Limit increased to 1"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Curilla",
+     "name_ja": "フェイス：クリルラ"
+    },
+    {
+     "augment": "HP+10",
+     "item_id": 12720,
+     "kind": "item",
+     "name_en": "Gloves",
+     "name_ja": "グローブ"
+    },
+    {
+     "augment": "DEX+1 MND+2",
+     "item_id": 12977,
+     "kind": "item",
+     "name_en": "Cotton Gaiters",
+     "name_ja": "コットンゲートル"
+    },
+    {
+     "item_id": 15754,
+     "kind": "item",
+     "name_en": "Sprinter's Shoes",
+     "name_ja": "ダッシューズ"
+    },
+    {
+     "kind": "note",
+     "name_ja": "When you finish all 3 A Matter of Trust II quests"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Trust Limit increased to 2"
+    },
+    {
+     "key_item_id": 2501,
+     "kind": "key_item",
+     "name_en": "San d'Oria Trust permit",
+     "name_ja": "サンドリアのフェイス使用許可証"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Excenmille",
+     "name_ja": "フェイス：エグセニミル"
+    },
+    {
+     "augment": "DEX+2 AGI+2 ヒーリングHP+2",
+     "augment_en": "DEX+2 AGI+2 HP recovered while healing +2",
+     "item_id": 13570,
+     "kind": "item",
+     "name_en": "Ram Mantle",
+     "name_ja": "ラムマント"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_(San_d'Oria)",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_II_(San_d'Oria)",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_III_(San_d'Oria)",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.232.Keenajaques"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Chasing the Light",
+    "game_steps": 6,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Chasing the Light"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.032",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv75以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Chasing the Light",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 4706,
+     "kind": "item",
+     "name_en": "Enlight (Scroll) (75 WHM only)",
+     "name_ja": "エンライト"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Chasing_the_Light",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.231.Megasolus"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Crystal Prelude (Bastok)",
+    "game_steps": 9,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "nation": 1,
+    "parts": [
+     "A Crystal Prelude (Bastok)"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.033",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "A Crystal Prelude (Bastok)",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "JSE Onion Weapon"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Crystal_Prelude_(Bastok)",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.191.Iron_Wolf"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Running Rings Around",
+    "game_steps": 9,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Running Rings Around"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.034",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Running Rings Around",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 13497,
+     "kind": "item",
+     "name_en": "Bastokan Ring",
+     "name_ja": "バストゥークリング"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Running_Rings_Around",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.235.Verona"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Bug Report",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Bug Report"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.035",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Bug Report",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "300ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Bug_Report",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.236.Bardus"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Birdsearch",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Birdsearch"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.036",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Birdsearch",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "400ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Birdsearch",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.235.Neavias"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Mining My Business",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Mining My Business"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.037",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Mining My Business",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "count": 36,
+     "item_id": 605,
+     "kind": "item",
+     "name_en": "Pickaxe",
+     "name_ja": "つるはし"
+    },
+    {
+     "item_id": 14374,
+     "kind": "item",
+     "name_en": "Field Tunica",
+     "name_ja": "フィールドチュニカ"
+    },
+    {
+     "kind": "note",
+     "name_ja": "if you have already completed Hatchet Job and Reaping Rewards"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Mining_My_Business",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.172.Iron_Digger"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Earthen Echoes",
+    "game_steps": 2,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Earthen Echoes"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.038",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv15以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Earthen Echoes",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 4662,
+     "kind": "item",
+     "name_en": "Stoneskin",
+     "name_ja": "ストンスキン"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Earthen_Echoes",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.234.Rumbling_Valley"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Buzz Off",
+    "game_steps": 6,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Buzz Off",
+     "Buzz Kill"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.039",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Buzz Off",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "VIT+1 INT+1",
+     "item_id": 12568,
+     "kind": "item",
+     "name_en": "Leather Vest",
+     "name_ja": "レザーベスト"
+    },
+    {
+     "augment": "AGI+2 MND+2",
+     "item_id": 16834,
+     "kind": "item",
+     "name_en": "Brass Spear",
+     "name_ja": "ブラススピア"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Buzz_Off",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Buzz_Kill",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.234.Sinister_Moon"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Little Courage",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "A Little Courage"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.041",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "A Little Courage",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "DMG/Resist \"Death\": +3 INT+3",
+     "item_id": 17095,
+     "kind": "item",
+     "name_en": "Ash Pole",
+     "name_ja": "アッシュポール"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "600ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Little_Courage",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.234.Zorvah"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Chasing Tales",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Chasing Tails"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.042",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv7以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Chasing Tales",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "600ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Chasing_Tails",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.234.Shining_Stone"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "That's All Folks",
+    "game_steps": 4,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "That's All Folks",
+     "In a Bucket"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.043",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "That's All Folks",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "1500ギル"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "1800ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#That's_All_Folks",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#In_a_Bucket",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.236.Conchata_Potata"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Wanting Ore",
+    "game_steps": 5,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Wanting Ore"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.045",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv20以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Wanting Ore",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "HP+10 命中+2 詠唱中断率ダウン8%",
+     "augment_en": "HP+10 Accuracy+2, Spell interruption rate down 8%",
+     "item_id": 13227,
+     "kind": "item",
+     "name_en": "Plate Belt",
+     "name_ja": "プレートベルト"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Wanting_Ore",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.237.Ferredec"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Matter of Trust (Bastok)",
+    "game_steps": 13,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "A Matter of Trust (Bastok)",
+     "A Matter of Trust II (Bastok)",
+     "A Matter of Trust III (Bastok)"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.046",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "A Matter of Trust (Bastok)",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Trust Limit increased to 1"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Volker",
+     "name_ja": "フェイス：フォルカー"
+    },
+    {
+     "augment": "HP+10",
+     "item_id": 12705,
+     "kind": "item",
+     "name_en": "Brass Mittens",
+     "name_ja": "ブラスミトン"
+    },
+    {
+     "augment": "HP+10 STR+1 INT+1",
+     "item_id": 12936,
+     "kind": "item",
+     "name_en": "Greaves",
+     "name_ja": "グリーヴ"
+    },
+    {
+     "item_id": 15754,
+     "kind": "item",
+     "name_en": "Sprinter's Shoes",
+     "name_ja": "ダッシューズ"
+    },
+    {
+     "kind": "note",
+     "name_ja": "When you finish all 3 A Matter of Trust II quests"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Trust Limit increased to 2"
+    },
+    {
+     "key_item_id": 2499,
+     "kind": "key_item",
+     "name_en": "Bastok Trust permit",
+     "name_ja": "バストゥークのフェイス使用許可証"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Naji",
+     "name_ja": "フェイス：ナジ"
+    },
+    {
+     "augment": "STR+2 INT+2 防+2",
+     "augment_en": "STR+2, INT+2, DEF+2",
+     "item_id": 13623,
+     "kind": "item",
+     "name_en": "Earth Mantle",
+     "name_ja": "アースマント"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_(Bastok)",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_II_(Bastok)",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_III_(Bastok)",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.235.Reisle"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Crystal Prelude (Windurst)",
+    "game_steps": null,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "nation": 2,
+    "parts": [
+     "A Crystal Prelude (Windurst)"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.049",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "A Crystal Prelude (Windurst)",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "JSE Onion Weapon"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Crystal_Prelude_(Windurst)",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.169.Erudu_Faludu"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Give Me a Ring",
+    "game_steps": 4,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Give Me a Ring"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.050",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Give Me a Ring",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 13496,
+     "kind": "item",
+     "name_en": "Windurstian Ring",
+     "name_ja": "ウィンダスリング"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Give_Me_a_Ring",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.241.Moyeyo"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Only the Dose",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Only the Dose"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.051",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Only the Dose",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "300ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Only_the_Dose",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.241.Perah_Celehsi"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Reaping Rewards",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Reaping Rewards"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.052",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Reaping Rewards",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "count": 36,
+     "item_id": 1020,
+     "kind": "item",
+     "name_en": "Sickle",
+     "name_ja": "草刈鎌"
+    },
+    {
+     "item_id": 14374,
+     "kind": "item",
+     "name_en": "Field Tunica",
+     "name_ja": "フィールドチュニカ"
+    },
+    {
+     "kind": "note",
+     "name_ja": "if you have already completed Mining My Business and Hatchet Job"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Reaping_Rewards",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.115.Fha_Mhakyaa"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Rustling Feathers",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Rustling Feathers"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.053",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Rustling Feathers",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "150ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Rustling_Feathers",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.240.Puluki_Culuki"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Down to Earth",
+    "game_steps": 1,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Down to Earth"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.054",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Down to Earth",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Various Ores (Random):"
+    },
+    {
+     "count": 1,
+     "item_id": 640,
+     "kind": "item",
+     "name_en": "Copper Ore",
+     "name_ja": "銅鉱"
+    },
+    {
+     "count": 1,
+     "item_id": 642,
+     "kind": "item",
+     "name_en": "Zinc Ore",
+     "name_ja": "亜鉛鉱"
+    },
+    {
+     "count": 1,
+     "item_id": 737,
+     "kind": "item",
+     "name_en": "Gold Ore",
+     "name_ja": "金鉱"
+    },
+    {
+     "count": 1,
+     "item_id": 738,
+     "kind": "item",
+     "name_en": "Platinum Ore",
+     "name_ja": "白金鉱"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Down_to_Earth",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.238.Hermin_Harmon"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Say Peas",
+    "game_steps": 6,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Say Peas",
+     "Get Cracking"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.055",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Say Peas",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "200ギル"
+    },
+    {
+     "augment": "HP+3 MP+3",
+     "augment_en": "HP+3, MP+3",
+     "item_id": 12600,
+     "kind": "item",
+     "name_en": "Robe",
+     "name_ja": "ローブ"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "200ギル"
+    },
+    {
+     "augment": "STR+2 MND+2",
+     "item_id": 17089,
+     "kind": "item",
+     "name_en": "Holly Staff",
+     "name_ja": "ホリースタッフ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Say_Peas",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Get_Cracking",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.238.Perara"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Slowing Down",
+    "game_steps": 2,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Slowing Down"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.057",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Slowing Down",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "item_id": 4664,
+     "kind": "item",
+     "name_en": "Slow",
+     "name_ja": "スロウ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Slowing_Down",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.241.Temimi"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Fowl Tales",
+    "game_steps": 6,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Fowl Tales"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.058",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Fowl Tales",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "DMG/Resist \"Death\": +3 DEX+3",
+     "item_id": 16551,
+     "kind": "item",
+     "name_en": "Sapara",
+     "name_ja": "サパラ"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "600ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Fowl_Tales",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.239.Hoi_Boi"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Neck and Neck",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Neck and Neck",
+     "Neck and Neck II"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.059",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Neck and Neck",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "1500ギル"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "800ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Neck_and_Neck",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Neck_and_Neck_II",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.241.Erbelie"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Feather Forecast",
+    "game_steps": 5,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Feather Forecast"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.061",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv20以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Feather Forecast",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "augment": "MP+10 詠唱中断率ダウン8% ペット:攻+1 飛攻+1",
+     "augment_en": "MP+10, Spell interruption rate down 8%, Pet: Attack+1 Rng.Atk.+1",
+     "item_id": 13205,
+     "kind": "item",
+     "name_en": "Silver Obi",
+     "name_ja": "銀の帯"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Feather_Forecast",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.241.Pennana"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "A Matter of Trust (Windurst)",
+    "game_steps": 15,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "A Matter of Trust (Windurst)",
+     "A Matter of Trust II (Windurst)",
+     "A Matter of Trust III (Windurst)"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.062",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "A Matter of Trust (Windurst)",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Trust Limit increased to 1"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Ajido-Marujido",
+     "name_ja": "フェイス：アジドマルジド"
+    },
+    {
+     "augment": "MP+10",
+     "item_id": 12729,
+     "kind": "item",
+     "name_en": "Linen Cuffs",
+     "name_ja": "リネンカフス"
+    },
+    {
+     "augment": "MP+10 CHR+2",
+     "item_id": 12993,
+     "kind": "item",
+     "name_en": "Sandals",
+     "name_ja": "サンダル"
+    },
+    {
+     "item_id": 15754,
+     "kind": "item",
+     "name_en": "Sprinter's Shoes",
+     "name_ja": "ダッシューズ"
+    },
+    {
+     "kind": "note",
+     "name_ja": "When you finish all 3 A Matter of Trust II quests"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Trust Limit increased to 2"
+    },
+    {
+     "key_item_id": 2497,
+     "kind": "key_item",
+     "name_en": "Windurst Trust permit",
+     "name_ja": "ウィンダスのフェイス使用許可証"
+    },
+    {
+     "kind": "trust",
+     "name_en": "Kupipi",
+     "name_ja": "フェイス：クピピ"
+    },
+    {
+     "augment": "MND+2 CHR+2 コンサーブMP+2",
+     "augment_en": "MND+2 CHR+2 \"Conserve MP\"+2",
+     "item_id": 13625,
+     "kind": "item",
+     "name_en": "Tundra Mantle",
+     "name_ja": "ツンドラマント"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_(Windurst)",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_II_(Windurst)",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#A_Matter_of_Trust_III_(Windurst)",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.239.Sharara"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Leg Day",
+    "game_steps": 16,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Leg Day",
+     "Leg Day II",
+     "Leg Day III",
+     "Leg Work",
+     "Leg Work II"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.065",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv15以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Leg Day",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "800ギル"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "1,600ギル"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "2,400ギル"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "2,400ギル"
+    },
+    {
+     "augment": "HP+15 STR+2 VIT+2 攻+3",
+     "augment_en": "HP+15, STR+2, VIT+2, ATT+3",
+     "item_id": 12809,
+     "kind": "item",
+     "name_en": "Silver Hose",
+     "name_ja": "シルバーホーズ"
+    },
+    {
+     "kind": "gil",
+     "name_ja": "2,400ギル"
+    },
+    {
+     "augment": "MP+15 DEX+2 攻+4",
+     "augment_en": "MP+15, DEX+2, ATT+4",
+     "item_id": 12859,
+     "kind": "item",
+     "name_en": "Velvet Slops",
+     "name_ja": "ビロードスロップス"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Leg_Day",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Leg_Day_II",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Leg_Day_III",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Leg_Work",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Leg_Work_II",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.246.Pedro"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Decrypting Antiquity",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Decrypting Antiquity",
+     "Decrypting Antiquity II"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.070",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv45以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Decrypting Antiquity",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "3,000ギル"
+    },
+    {
+     "kind": "note",
+     "name_ja": "Various Scrolls:"
+    },
+    {
+     "item_id": 4814,
+     "kind": "item",
+     "name_en": "Freeze U",
+     "name_ja": "フリーズ U"
+    },
+    {
+     "item_id": 4816,
+     "kind": "item",
+     "name_en": "Tornado U",
+     "name_ja": "トルネド U"
+    },
+    {
+     "item_id": 4818,
+     "kind": "item",
+     "name_en": "Quake U",
+     "name_ja": "クエイク U"
+    },
+    {
+     "item_id": 4820,
+     "kind": "item",
+     "name_en": "Burst U",
+     "name_ja": "バースト U"
+    },
+    {
+     "item_id": 4822,
+     "kind": "item",
+     "name_en": "Flood U",
+     "name_ja": "フラッド U"
+    },
+    {
+     "item_id": 4812,
+     "kind": "item",
+     "name_en": "Flare U",
+     "name_ja": "フレア U"
+    },
+    {
+     "item_id": 4665,
+     "kind": "item",
+     "name_en": "Haste U",
+     "name_ja": "ヘイスト U"
+    },
+    {
+     "item_id": 4736,
+     "kind": "item",
+     "name_en": "Protectra IV U",
+     "name_ja": "プロテアIV U"
+    },
+    {
+     "item_id": 4717,
+     "kind": "item",
+     "name_en": "Refresh U",
+     "name_ja": "リフレシュ U"
+    },
+    {
+     "item_id": 4868,
+     "kind": "item",
+     "name_en": "Dispel U",
+     "name_ja": "ディスペル U"
+    },
+    {
+     "item_id": 4714,
+     "kind": "item",
+     "name_en": "Phalanx R",
+     "name_ja": "ファランクス R"
+    },
+    {
+     "item_id": 4751,
+     "kind": "item",
+     "name_en": "Erase R",
+     "name_ja": "イレース R"
+    },
+    {
+     "item_id": 4621,
+     "kind": "item",
+     "name_en": "Raise II R",
+     "name_ja": "レイズII R"
+    },
+    {
+     "item_id": 4947,
+     "kind": "item",
+     "name_en": "Utsusemi: Ni R",
+     "name_ja": "空蝉の術:弐 R"
+    },
+    {
+     "item_id": 4198,
+     "kind": "item",
+     "name_en": "Dragon Chronicles R",
+     "name_ja": "ランペール戦記 R"
+    },
+    {
+     "item_id": 5074,
+     "kind": "item",
+     "name_en": "Maiden's Virelai R",
+     "name_ja": "乙女のヴィルレー R"
+    },
+    {
+     "item_id": 4995,
+     "kind": "item",
+     "name_en": "Mage's Ballad II R",
+     "name_ja": "魔道士のバラードII R"
+    },
+    {
+     "item_id": 4780,
+     "kind": "item",
+     "name_en": "Water IV VR",
+     "name_ja": "ウォータIV VR"
+    },
+    {
+     "item_id": 4789,
+     "kind": "item",
+     "name_en": "Blizzaga III VR",
+     "name_ja": "ブリザガIII VR"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Decrypting_Antiquity",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Decrypting_Antiquity_II",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.244.Lectilas"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Harboring Fugitives",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Harboring Fugitives"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.072",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv50以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Harboring Fugitives",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Artifact armor quest materials of associated job"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Harboring_Fugitives",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.245.Agent_M97"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Empty Handed",
+    "game_steps": 8,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Empty Handed"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.073",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv25以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Empty Handed",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "1,500ギル"
+    },
+    {
+     "augment": "STR+2 CHR+2",
+     "item_id": 15165,
+     "kind": "item",
+     "name_en": "Shade Tiara",
+     "name_ja": "シェードティアラ"
+    },
+    {
+     "augment": "VIT+2 MND+2",
+     "item_id": 14426,
+     "kind": "item",
+     "name_en": "Shade Harness",
+     "name_ja": "シェードハーネス"
+    },
+    {
+     "augment": "STR+2 INT+2",
+     "item_id": 14858,
+     "kind": "item",
+     "name_en": "Shade Mittens",
+     "name_ja": "シェードミトン"
+    },
+    {
+     "augment": "STR+2 INT+2",
+     "item_id": 14327,
+     "kind": "item",
+     "name_en": "Shade Tights",
+     "name_ja": "シェードタイツ"
+    },
+    {
+     "augment": "DEX+2 MND+2",
+     "item_id": 15315,
+     "kind": "item",
+     "name_en": "Shade Leggings",
+     "name_ja": "シェードレギンス"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Empty_Handed",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.243.Faded_Footprint"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Imperial Vault",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Imperial Vault"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.074",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Imperial Vault",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "item",
+     "name_en": "300 Vault Points",
+     "name_ja": "300 Vault Points（日本語名未確認）"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Imperial_Vault",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.48.Vault_Keeper"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Insult to Gingery",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Insult to Gingery"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.075",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv40以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Insult to Gingery",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "600ギル"
+    },
+    {
+     "augment": "DEX+2 INT+2",
+     "item_id": 16061,
+     "kind": "item",
+     "name_en": "Sipahi Turban",
+     "name_ja": "シパーヒターバン"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Insult_to_Gingery",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.50.Gordo_Bordo"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Pecking Battles",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Pecking Battles"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.076",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv50以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Pecking Battles",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "1,800ギル"
+    },
+    {
+     "augment": "DEX+3 命中+5",
+     "augment_en": "DEX+3 Accuracy+5",
+     "item_id": 16130,
+     "kind": "item",
+     "name_en": "Wivre Mask",
+     "name_ja": "ウィヴルマスク"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Pecking_Battles",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.52.Vermali"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "The Purse Strings",
+    "game_steps": 7,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "The Purse Strings"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.077",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "The Purse Strings",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "白兵戦フレーム（Valoredge Frame） materials and weapon."
+    },
+    {
+     "kind": "note",
+     "name_ja": "射撃戦フレーム（Sharpshot Frame） materials and weapon."
+    },
+    {
+     "kind": "note",
+     "name_ja": "魔法戦フレーム（Stormwaker Frame） materials and accessory."
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#The_Purse_Strings",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.50.Carlo"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "'X' Marks the Spot",
+    "game_steps": 12,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "X Marks the Spot",
+     "X Marks the Spot II"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.078",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "'X' Marks the Spot",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "item",
+     "name_en": "Caster's Roll",
+     "name_ja": "キャスターズロール"
+    },
+    {
+     "kind": "item",
+     "name_en": "Bolter's Roll",
+     "name_ja": "ボルターズロール"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#X_Marks_the_Spot",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#X_Marks_the_Spot_II",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.53.Captain_Farrell"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "The Way of Wadi",
+    "game_steps": 12,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "The Way of Wadi"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.080",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "The Way of Wadi",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "INT+3 CHR+3",
+     "item_id": 16517,
+     "kind": "item",
+     "name_en": "Degen",
+     "name_ja": "デーゲン"
+    },
+    {
+     "augment": "INT-5 CHR-5",
+     "item_id": 16534,
+     "kind": "item",
+     "name_en": "Onion Sword",
+     "name_ja": "オニオンソード"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#The_Way_of_Wadi",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.191.Passing_Sunrise_Galka_Footprint"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Soup of the Day",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Soup of the Day"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.081",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv5以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Soup of the Day",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "kind": "gil",
+     "name_ja": "500ギル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Soup_of_the_Day",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.248.Cokhe_Lokhe"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Head First",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Head First"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.082",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Head First",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "augment": "STR+1",
+     "item_id": 13592,
+     "kind": "item",
+     "name_en": "Lizard Mantle",
+     "name_ja": "リザードマント"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Head_First",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.108.Hume_Footprint"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Likely Tails",
+    "game_steps": 2,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Likely Tails"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.083",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv10以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Likely Tails",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "augment": "MP+5 INT+1",
+     "item_id": 13584,
+     "kind": "item",
+     "name_en": "Cotton Cape",
+     "name_ja": "コットンケープ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Likely_Tails",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.117.Mithra_Tracks"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Helping Hands",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Helping Hands"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.084",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv15以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Helping Hands",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "augment": "HP+5 DEX+2 CHR+2",
+     "item_id": 12697,
+     "kind": "item",
+     "name_en": "Lizard Gloves",
+     "name_ja": "リザードグローブ"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Helping_Hands",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.248.Manusiel"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Rolling With Punches",
+    "game_steps": 7,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "Rolling With Punches"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.085",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv20以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Rolling With Punches",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "augment": "STR+2 攻+4 回避-4",
+     "augment_en": "STR+2 Attack+4 Evasion-4",
+     "item_id": 12713,
+     "kind": "item",
+     "name_en": "Cotton Tekko",
+     "name_ja": "木綿の手甲"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Rolling_With_Punches",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.249.Raving_Fist"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Running on the Range",
+    "game_steps": 8,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Running on the Range"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.086",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Running on the Range",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "MP+5 攻+2",
+     "augment_en": "MP +5, Attack +2",
+     "item_id": 15164,
+     "kind": "item",
+     "name_en": "Garish Crown",
+     "name_ja": "ガリシュクラウン"
+    },
+    {
+     "augment": "HP+15 命中+2",
+     "augment_en": "HP +15, Accuracy +2",
+     "item_id": 14425,
+     "kind": "item",
+     "name_en": "Garish Tunic",
+     "name_ja": "ガリシュチュニック"
+    },
+    {
+     "augment": "MP+10 命中+2",
+     "augment_en": "MP +10, Accuracy +2",
+     "item_id": 14857,
+     "kind": "item",
+     "name_en": "Garish Mitts",
+     "name_ja": "ガリシュミトン"
+    },
+    {
+     "augment": "HP+10 命中+3",
+     "augment_en": "HP+10 Accuracy +3",
+     "item_id": 14326,
+     "kind": "item",
+     "name_en": "Garish Slacks",
+     "name_ja": "ガリシュズボン"
+    },
+    {
+     "augment": "MP+5 攻+2",
+     "augment_en": "MP+5 Attack +2",
+     "item_id": 15314,
+     "kind": "item",
+     "name_en": "Garish Pumps",
+     "name_ja": "ガリシュパンプス"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Running_on_the_Range",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.101.Nefari"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Searching the Citadel",
+    "game_steps": 13,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Searching the Citadel"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.087",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Searching the Citadel",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "コンサーブMP+2 ヒーリングMP+1",
+     "augment_en": "Conserve MP+2, MP recovered while healing+1",
+     "item_id": 15163,
+     "kind": "item",
+     "name_en": "Seer's Crown",
+     "name_ja": "シアークラウン"
+    },
+    {
+     "item_id": 15166,
+     "kind": "item",
+     "name_en": "Seer's Crown +1",
+     "name_ja": "シアークラウン+1"
+    },
+    {
+     "augment": "INT+1 MND+1",
+     "augment_en": "INT+1, MND+1",
+     "item_id": 14424,
+     "kind": "item",
+     "name_en": "Seer's Tunic",
+     "name_ja": "シアーチュニック"
+    },
+    {
+     "item_id": 14427,
+     "kind": "item",
+     "name_en": "Seer's Tunic +1",
+     "name_ja": "シアーチュニック+1"
+    },
+    {
+     "augment": "MP+5 ペット:攻+2 ペット:飛攻+2",
+     "augment_en": "MP+5, Pet: Attack+2, Pet: Ranged Attack+2",
+     "item_id": 14856,
+     "kind": "item",
+     "name_en": "Seer's Mitts",
+     "name_ja": "シアーミトン"
+    },
+    {
+     "item_id": 14859,
+     "kind": "item",
+     "name_en": "Seer's Mitts +1",
+     "name_ja": "シアーミトン+1"
+    },
+    {
+     "augment": "魔命+2 ペット:命中+2 ペット:飛命+2",
+     "augment_en": "Magic Accuracy+2, Pet: Accuracy+2, Pet:Ranged Accuracy+2",
+     "item_id": 14325,
+     "kind": "item",
+     "name_en": "Seer's Slacks",
+     "name_ja": "シアーズボン"
+    },
+    {
+     "item_id": 14328,
+     "kind": "item",
+     "name_en": "Seer's Slacks +1",
+     "name_ja": "シアーズボン+1"
+    },
+    {
+     "augment": "魔命+2 ヒーリングMP+1",
+     "augment_en": "Magic Accuracy+2, MP recovered while healing+1",
+     "item_id": 15313,
+     "kind": "item",
+     "name_en": "Seer's Pumps",
+     "name_ja": "シアーパンプス"
+    },
+    {
+     "item_id": 15316,
+     "kind": "item",
+     "name_en": "Seer's Pumps +1",
+     "name_ja": "シアーパンプス+1"
+    },
+    {
+     "kind": "note",
+     "name_ja": "See below for moving augments to HQ version"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Searching_the_Citadel",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.200.Cramp"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Navigating the Nest",
+    "game_steps": 13,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Navigating the Nest"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.088",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Navigating the Nest",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "クリティカルヒット+2% 回避+2",
+     "augment_en": "Crit hit rate+2% Evasion+2",
+     "item_id": 15161,
+     "kind": "item",
+     "name_en": "Noct Beret",
+     "name_ja": "ノクトベレー"
+    },
+    {
+     "augment": "STR+2 回避+5",
+     "augment_en": "STR+2 Evasion+5",
+     "item_id": 14422,
+     "kind": "item",
+     "name_en": "Noct Doublet",
+     "name_ja": "ノクトダブレット"
+    },
+    {
+     "augment": "DEX+2 飛攻+2",
+     "augment_en": "DEX+2 Ranged Attack+2",
+     "item_id": 14854,
+     "kind": "item",
+     "name_en": "Noct Gloves",
+     "name_ja": "ノクトグローブ"
+    },
+    {
+     "augment": "AGI+2 命中+2",
+     "augment_en": "AGI +2 Accuracy+2",
+     "item_id": 14323,
+     "kind": "item",
+     "name_en": "Noct Brais",
+     "name_ja": "ノクトブレー"
+    },
+    {
+     "augment": "命中+2 飛攻+2",
+     "augment_en": "Accuracy+2 Ranged Attack+2",
+     "item_id": 15311,
+     "kind": "item",
+     "name_en": "Noct Gaiters",
+     "name_ja": "ノクトゲートル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Navigating_the_Nest",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.197.Bella"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Negotiating the Necropolis",
+    "game_steps": 14,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Negotiating the Necropolis"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.089",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Negotiating the Necropolis",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "MP+5 攻+2",
+     "augment_en": "MP+5 Attack+2",
+     "item_id": 15167,
+     "kind": "item",
+     "name_en": "Eisenschaller",
+     "name_ja": "アイゼンシャレル"
+    },
+    {
+     "augment": "HP+15 命中+2",
+     "augment_en": "HP+15 Accuracy+2",
+     "item_id": 14431,
+     "kind": "item",
+     "name_en": "Eisenbrust",
+     "name_ja": "アイゼンブルスト"
+    },
+    {
+     "augment": "MP+10 命中+2",
+     "augment_en": "MP+10 Accuracy+2",
+     "item_id": 14860,
+     "kind": "item",
+     "name_en": "Eisenhentzes",
+     "name_ja": "アイゼンヘンツェ"
+    },
+    {
+     "augment": "HP+10 命中+3",
+     "augment_en": "HP+10 Accuracy+3",
+     "item_id": 14329,
+     "kind": "item",
+     "name_en": "Eisendiechlings",
+     "name_ja": "アイゼンディヒリン"
+    },
+    {
+     "augment": "MP+5 攻+2",
+     "augment_en": "MP+5 Attack+2",
+     "item_id": 15317,
+     "kind": "item",
+     "name_en": "Eisenschuhs",
+     "name_ja": "アイゼンシュー"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Negotiating_the_Necropolis",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.195.Aletta"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Horutoto Hakken",
+    "game_steps": 12,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Horutoto Hakken"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.090",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv30以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Horutoto Hakken",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "augment": "モクシャ+3 VIT+2",
+     "augment_en": "Subtle Blow+3, VIT+2",
+     "item_id": 12458,
+     "kind": "item",
+     "name_en": "Soil Hachimaki",
+     "name_ja": "大地の鉢巻"
+    },
+    {
+     "augment": "残心+2% DEX+2",
+     "augment_en": "Zanshin+2%, DEX+2",
+     "item_id": 12586,
+     "kind": "item",
+     "name_en": "Soil Gi",
+     "name_ja": "大地の衣"
+    },
+    {
+     "augment": "格闘スキル+1 片手刀スキル+1 両手刀スキル+1",
+     "augment_en": "Hand-to-hand skill +1, Katana skill +1, Great Katana skill +1",
+     "item_id": 12714,
+     "kind": "item",
+     "name_en": "Soil Tekko",
+     "name_ja": "大地の手甲"
+    },
+    {
+     "augment": "カウンター+2 AGI+2",
+     "augment_en": "Counter +2, AGI+2",
+     "item_id": 12842,
+     "kind": "item",
+     "name_en": "Soil Sitabaki",
+     "name_ja": "大地の下ばき"
+    },
+    {
+     "augment": "モクシャ+3 STR+2",
+     "augment_en": "Subtle Blow+3, STR+2",
+     "item_id": 12970,
+     "kind": "item",
+     "name_en": "Soil Kyahan",
+     "name_ja": "大地の脚絆"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Horutoto_Hakken",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.192.Gan_Ban"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "All Thine Heart",
+    "game_steps": 5,
+    "modes": {
+     "ace": false,
+     "cw": true,
+     "wew": false
+    },
+    "parts": [
+     "All Thine Heart"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.091",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv40以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "All Thine Heart",
+   "repeatable": "yes",
+   "rewards": [
+    {
+     "item_id": 4213,
+     "kind": "item",
+     "name_en": "Icarus Wing",
+     "name_ja": "イカロスウィング"
+    },
+    {
+     "augment": "MND+3 命中+5 攻+5",
+     "augment_en": "MND+3, ACC+5, ATT+5",
+     "item_id": 13812,
+     "kind": "item",
+     "name_en": "Holy Breastplate",
+     "name_ja": "ホーリーブレスト"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#All_Thine_Heart",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.231.Door_Chantry"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Runic Insurrection",
+    "game_steps": 14,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Runic Insurrection",
+     "Forged in Frost and Flame"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.092",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "Lv75以上",
+     "type": "condition"
+    }
+   ],
+   "name_en": "Runic Insurrection",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Unlocks Rune Fencer"
+    },
+    {
+     "item_id": 5102,
+     "kind": "item",
+     "name_en": "Foil (Scroll)",
+     "name_ja": "フォイル"
+    },
+    {
+     "item_id": 20781,
+     "kind": "item",
+     "name_en": "Sowilo Claymore",
+     "name_ja": "ソビロクレイモア"
+    },
+    {
+     "item_id": 20776,
+     "kind": "item",
+     "name_en": "Beorc Sword",
+     "name_ja": "ベオルクソード"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Runic_Insurrection",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Forged_in_Frost_and_Flame",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.235.Octavien"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "The Way of the Blade",
+    "game_steps": 8,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "The Way of the Blade"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.094",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "クエスト「Forged in Frost and Flame」を終えている",
+     "type": "quest"
+    }
+   ],
+   "name_en": "The Way of the Blade",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "item",
+     "name_en": "Bladedancer Greaves",
+     "name_ja": "ブレイドダンサーシューズ"
+    },
+    {
+     "kind": "item",
+     "name_en": "Bladedancer Gauntlets",
+     "name_ja": "ブレイドダンサーグローブ"
+    },
+    {
+     "kind": "item",
+     "name_en": "Bladedancer Helm",
+     "name_ja": "ブレイドダンサーバンダナ"
+    },
+    {
+     "kind": "item",
+     "name_en": "Bladedancer Cuisses",
+     "name_ja": "ブレイドダンサートラウザ"
+    },
+    {
+     "kind": "item",
+     "name_en": "Bladedancer Breastplate",
+     "name_ja": "ブレイドダンサージャーキン"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#The_Way_of_the_Blade",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.245.Vaulrien"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "The Unnamed Way",
+    "game_steps": 12,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "The Unnamed Way",
+     "The Earth Holds Its Breath"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.095",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "The Unnamed Way",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Unlocks Geomancer"
+    },
+    {
+     "item_id": 21460,
+     "kind": "item",
+     "name_en": "Matre Bell",
+     "name_ja": "マータレベル"
+    },
+    {
+     "item_id": 6074,
+     "kind": "item",
+     "name_en": "Indi-Poison",
+     "name_ja": "インデポイズン"
+    },
+    {
+     "item_id": 21124,
+     "kind": "item",
+     "name_en": "Dowser's Wand",
+     "name_ja": "ダウザーワンド"
+    },
+    {
+     "item_id": 21461,
+     "kind": "item",
+     "name_en": "Filiae Bell",
+     "name_ja": "フィリエベル"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#The_Unnamed_Way",
+     "via": "BG Wiki"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#The_Earth_Holds_Its_Breath",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.238.Master_Lao"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Echoes of the Earth",
+    "game_steps": 8,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Echoes of the Earth"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.097",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "クエスト「The Earth Holds its Breath」を終えている",
+     "type": "quest"
+    }
+   ],
+   "name_en": "Echoes of the Earth",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "item",
+     "name_en": "Tellurist Boots",
+     "name_ja": "テルリストクラコウ"
+    },
+    {
+     "kind": "item",
+     "name_en": "Tellurist Gloves",
+     "name_ja": "テルリストグローブ"
+    },
+    {
+     "kind": "item",
+     "name_en": "Tellurist Slops",
+     "name_ja": "テルリストスロップス"
+    },
+    {
+     "kind": "item",
+     "name_en": "Tellurist Circlet",
+     "name_ja": "テルリストハット"
+    },
+    {
+     "kind": "item",
+     "name_en": "Tellurist Robe",
+     "name_ja": "テルリストコート"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Echoes_of_the_Earth",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.245.Nahele"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Daddy Issues",
+    "game_steps": 6,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Daddy Issues"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.098",
+   "kind": "quest",
+   "lock_reasons": [
+    {
+     "text_ja": "クエスト「The Road to Divadom」を終えている",
+     "type": "quest"
+    }
+   ],
+   "name_en": "Daddy Issues",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Level cap increased to 75"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Daddy_Issues",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.244.Brittany"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Immortal Kombat!",
+    "game_steps": 6,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Immortal Kombat!"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.099",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Immortal Kombat!",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Level cap increased to 75"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Immortal_Kombat!",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.50.Nandiyah"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Master of Puppets",
+    "game_steps": 6,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Master of Puppets"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.100",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Master of Puppets",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Level cap increased to 75"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Master_of_Puppets",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.235.Kirk"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Missing Rum",
+    "game_steps": 6,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Missing Rum"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.101",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Missing Rum",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Level cap increased to 75"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Missing_Rum",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.50.Jacquotte"
+   },
+   "steps": []
+  },
+  {
+   "category": "catseye",
+   "catseye": {
+    "game_name": "Revenge of the Nerds",
+    "game_steps": 6,
+    "modes": {
+     "ace": true,
+     "cw": true,
+     "wew": true
+    },
+    "parts": [
+     "Revenge of the Nerds"
+    ]
+   },
+   "game_ref": null,
+   "id": "quest.catseye.102",
+   "kind": "quest",
+   "lock_reasons": [],
+   "name_en": "Revenge of the Nerds",
+   "repeatable": "no",
+   "rewards": [
+    {
+     "kind": "note",
+     "name_ja": "Level cap increased to 75"
+    }
+   ],
+   "sources": [
+    {
+     "checked": "2026-11-28",
+     "url": "https://docs.google.com/spreadsheets/d/1_nBn8GsN0YxcDz7Z0qjgJLLfHGpsaVxaBjFdhfC_gnw",
+     "via": "sheet"
+    },
+    {
+     "checked": "2026-11-28",
+     "url": "https://www.bg-wiki.com/ffxi/CatsEyeXI_Systems/Quests#Revenge_of_the_Nerds",
+     "via": "BG Wiki"
+    }
+   ],
+   "start": {
+    "target": "npc.175.Lewis"
+   },
+   "steps": []
+  }
+ ],
+ "targets": [
+  {
+   "id": "mob.100.Orcish_Watcher",
+   "kind": "mob",
+   "location": {
+    "grid": "F-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 100,
+    "zone_name": "西ロンフォール"
+   },
+   "moves": true,
+   "name_en": "Orcish Watcher",
+   "same_name": false
+  },
+  {
+   "id": "mob.100.Wild_Ram",
+   "kind": "mob",
+   "location": {
+    "grid": "H-11",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 100,
+    "zone_name": "西ロンフォール"
+   },
+   "moves": true,
+   "name_en": "Wild Ram",
+   "same_name": false
+  },
+  {
+   "id": "mob.101.Faarwulv",
+   "kind": "mob",
+   "location": {
+    "grid": "J-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 101,
+    "zone_name": "東ロンフォール"
+   },
+   "moves": true,
+   "name_en": "Faarwulv",
+   "same_name": false
+  },
+  {
+   "id": "mob.101.The_Malignant_Worm",
+   "kind": "mob",
+   "location": {
+    "grid": "K-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 101,
+    "zone_name": "東ロンフォール"
+   },
+   "moves": true,
+   "name_en": "The Malignant Worm",
+   "same_name": false
+  },
+  {
+   "id": "mob.102.Crystal_Weapon",
+   "kind": "mob",
+   "location": {
+    "grid": "L-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 102,
+    "zone_name": "ラテーヌ高原"
+   },
+   "moves": true,
+   "name_en": "Crystal Weapon",
+   "same_name": false
+  },
+  {
+   "id": "mob.104.Greater_Tiger",
+   "kind": "mob",
+   "location": {
+    "grid": "I-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 104,
+    "zone_name": "ジャグナー森林"
+   },
+   "moves": true,
+   "name_en": "Greater Tiger",
+   "same_name": false
+  },
+  {
+   "id": "mob.107.Duadav_Dougher",
+   "kind": "mob",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 107,
+    "zone_name": "南グスタベルグ"
+   },
+   "moves": true,
+   "name_en": "Duadav Dougher",
+   "same_name": false
+  },
+  {
+   "id": "mob.107.Gustaberg_Hare",
+   "kind": "mob",
+   "location": {
+    "grid": "D-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 107,
+    "zone_name": "南グスタベルグ"
+   },
+   "moves": true,
+   "name_en": "Gustaberg Hare",
+   "same_name": false
+  },
+  {
+   "id": "mob.107.Horrid_Hornet",
+   "kind": "mob",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 107,
+    "zone_name": "南グスタベルグ"
+   },
+   "moves": true,
+   "name_en": "Horrid Hornet",
+   "same_name": false
+  },
+  {
+   "id": "mob.108.Crystal_Weapon",
+   "kind": "mob",
+   "location": {
+    "grid": "K-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 108,
+    "zone_name": "コンシュタット高地"
+   },
+   "moves": true,
+   "name_en": "Crystal Weapon",
+   "same_name": false
+  },
+  {
+   "id": "mob.109.Swamp_Scylla",
+   "kind": "mob",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 109,
+    "zone_name": "パシュハウ沼"
+   },
+   "moves": true,
+   "name_en": "Swamp Scylla",
+   "same_name": false
+  },
+  {
+   "id": "mob.112.Rune_Wraith",
+   "kind": "mob",
+   "location": {
+    "grid": "F-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 112,
+    "zone_name": "ザルカバード"
+   },
+   "moves": true,
+   "name_en": "Rune Wraith",
+   "same_name": false
+  },
+  {
+   "id": "mob.113.Ungeweder",
+   "kind": "mob",
+   "location": {
+    "grid": "G-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 113,
+    "zone_name": "テリガン岬"
+   },
+   "moves": true,
+   "name_en": "Ungeweder",
+   "same_name": false
+  },
+  {
+   "id": "mob.115.Angry_Bird",
+   "kind": "mob",
+   "location": {
+    "grid": "H-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 115,
+    "zone_name": "西サルタバルタ"
+   },
+   "moves": true,
+   "name_en": "Angry Bird",
+   "same_name": false
+  },
+  {
+   "id": "mob.115.Ghost_Dhalmel",
+   "kind": "mob",
+   "location": {
+    "grid": "I-4",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 115,
+    "zone_name": "西サルタバルタ"
+   },
+   "moves": true,
+   "name_en": "Ghost Dhalmel",
+   "same_name": false
+  },
+  {
+   "id": "mob.117.Crystal_Weapon",
+   "kind": "mob",
+   "location": {
+    "grid": "I-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 117,
+    "zone_name": "タロンギ大峡谷"
+   },
+   "moves": true,
+   "name_en": "Crystal Weapon",
+   "same_name": false
+  },
+  {
+   "id": "mob.119.Shrill_Jubub",
+   "kind": "mob",
+   "location": {
+    "grid": "G-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 119,
+    "zone_name": "メリファト山地"
+   },
+   "moves": true,
+   "name_en": "Shrill Jubub",
+   "same_name": false
+  },
+  {
+   "id": "mob.125.Byrgen",
+   "kind": "mob",
+   "location": {
+    "grid": "E-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 125,
+    "zone_name": "西アルテパ砂漠"
+   },
+   "moves": true,
+   "name_en": "Byrgen",
+   "same_name": false
+  },
+  {
+   "id": "mob.145.Yagudo_Pilferer",
+   "kind": "mob",
+   "location": {
+    "grid": "F-4",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 145,
+    "zone_name": "ギデアス"
+   },
+   "moves": true,
+   "name_en": "Yagudo Pilferer",
+   "same_name": false
+  },
+  {
+   "id": "mob.161.Demon_Hexbinder",
+   "kind": "mob",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 161,
+    "zone_name": "ズヴァール城外郭"
+   },
+   "moves": true,
+   "name_en": "Demon Hexbinder",
+   "same_name": false
+  },
+  {
+   "id": "mob.161.Excision_M_72",
+   "kind": "mob",
+   "location": {
+    "grid": "E-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 161,
+    "zone_name": "ズヴァール城外郭"
+   },
+   "moves": true,
+   "name_en": "Excision M-72",
+   "same_name": false
+  },
+  {
+   "id": "mob.169.Dusty_Tome",
+   "kind": "mob",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 169,
+    "zone_name": "トライマライ水路"
+   },
+   "moves": true,
+   "name_en": "Dusty Tome",
+   "same_name": false
+  },
+  {
+   "id": "mob.176.Deranged_Morbol",
+   "kind": "mob",
+   "location": {
+    "grid": "K-10",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 176,
+    "zone_name": "海蛇の岩窟"
+   },
+   "moves": true,
+   "name_en": "Deranged Morbol",
+   "same_name": false
+  },
+  {
+   "id": "mob.193.Snoring_Somatix",
+   "kind": "mob",
+   "location": {
+    "grid": "I-3",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 193,
+    "zone_name": "オルデール鍾乳洞"
+   },
+   "moves": true,
+   "name_en": "Snoring Somatix",
+   "same_name": false
+  },
+  {
+   "id": "mob.196.Fear_Apparition",
+   "kind": "mob",
+   "location": {
+    "grid": "J-7",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 196,
+    "zone_name": "グスゲン鉱山"
+   },
+   "moves": true,
+   "name_en": "Fear Apparition",
+   "same_name": false
+  },
+  {
+   "id": "mob.197.Larping_Larzy",
+   "kind": "mob",
+   "location": {
+    "grid": "J-9",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "pos": {
+     "x": 140.84,
+     "y": -85.61,
+     "z": -32.81
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Larping Larzy、ID 17586184、番号 1800、座標 x=140.84 y=-85.61 z=-32.81、MAP 2:J-9。Bella はこの手順でもすぐそば（MAP 2:J-9）",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": true,
+   "name_en": "Larping Larzy",
+   "same_name": false
+  },
+  {
+   "id": "mob.2.Diabolos_Minion",
+   "kind": "mob",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 2,
+    "zone_name": "ギルド桟橋"
+   },
+   "moves": true,
+   "name_en": "Diabolos Minion",
+   "same_name": false
+  },
+  {
+   "id": "mob.205.Baelfyr",
+   "kind": "mob",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "number",
+     "n": 5
+    },
+    "zone_id": 205,
+    "zone_name": "イフリートの釜"
+   },
+   "moves": true,
+   "name_en": "Baelfyr",
+   "same_name": false
+  },
+  {
+   "id": "mob.212.Ore_Melter",
+   "kind": "mob",
+   "location": {
+    "grid": "D-11",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 212,
+    "zone_name": "グスタフの洞門"
+   },
+   "moves": true,
+   "name_en": "Ore Melter",
+   "same_name": false
+  },
+  {
+   "id": "mob.24.Megalomaniac",
+   "kind": "mob",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 24,
+    "zone_name": "ルフェーゼ野"
+   },
+   "moves": true,
+   "name_en": "Megalomaniac",
+   "same_name": false
+  },
+  {
+   "id": "mob.289.Eschan_Gorger",
+   "kind": "mob",
+   "location": {
+    "grid": "I-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 289,
+    "zone_name": "エスカ-ル・オン"
+   },
+   "moves": true,
+   "name_en": "Eschan Gorger",
+   "same_name": false
+  },
+  {
+   "id": "mob.5.Gefyrst",
+   "kind": "mob",
+   "location": {
+    "grid": "D-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 5,
+    "zone_name": "ウルガラン山脈"
+   },
+   "moves": true,
+   "name_en": "Gefyrst",
+   "same_name": false
+  },
+  {
+   "id": "mob.62.Troll_Treasurer",
+   "kind": "mob",
+   "location": {
+    "grid": "L-5",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 62,
+    "zone_name": "ハルブーン"
+   },
+   "moves": true,
+   "name_en": "Troll Treasurer",
+   "same_name": false
+  },
+  {
+   "id": "mob.84.Assassin_Coq",
+   "kind": "mob",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 84,
+    "zone_name": "バタリア丘陵〔Ｓ〕"
+   },
+   "moves": true,
+   "name_en": "Assassin Coq",
+   "same_name": false
+  },
+  {
+   "id": "npc.100.Somnelius",
+   "kind": "npc",
+   "location": {
+    "grid": "H-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 100,
+    "zone_name": "西ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Somnelius",
+   "same_name": false
+  },
+  {
+   "id": "npc.101.Aesculian",
+   "kind": "npc",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 101,
+    "zone_name": "東ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Aesculian",
+   "same_name": false
+  },
+  {
+   "id": "npc.101.Nefari",
+   "kind": "npc",
+   "location": {
+    "grid": "K-4",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 101,
+    "zone_name": "東ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Nefari",
+   "same_name": false
+  },
+  {
+   "id": "npc.108.Hume_Footprint",
+   "kind": "npc",
+   "location": {
+    "grid": "L-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 108,
+    "zone_name": "コンシュタット高地"
+   },
+   "moves": false,
+   "name_en": "Hume Footprint",
+   "same_name": false
+  },
+  {
+   "id": "npc.11.Bagatrix",
+   "kind": "npc",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 11,
+    "zone_name": "ムバルポロス旧市街"
+   },
+   "moves": false,
+   "name_en": "Bagatrix",
+   "same_name": false
+  },
+  {
+   "id": "npc.11.Dusty_Footprint",
+   "kind": "npc",
+   "location": {
+    "grid": "E-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 11,
+    "zone_name": "ムバルポロス旧市街"
+   },
+   "moves": false,
+   "name_en": "Dusty Footprint",
+   "same_name": false
+  },
+  {
+   "id": "npc.115.Fha_Mhakyaa",
+   "kind": "npc",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 115,
+    "zone_name": "西サルタバルタ"
+   },
+   "moves": false,
+   "name_en": "Fha Mhakyaa",
+   "same_name": false
+  },
+  {
+   "id": "npc.117.Mithra_Tracks",
+   "kind": "npc",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 117,
+    "zone_name": "タロンギ大峡谷"
+   },
+   "moves": false,
+   "name_en": "Mithra Tracks",
+   "same_name": false
+  },
+  {
+   "id": "npc.151.Yagudo_Outlaw",
+   "kind": "npc",
+   "location": {
+    "grid": "I-9",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 151,
+    "zone_name": "オズトロヤ城"
+   },
+   "moves": false,
+   "name_en": "Yagudo Outlaw",
+   "same_name": false
+  },
+  {
+   "id": "npc.161.Dafoe",
+   "kind": "npc",
+   "location": {
+    "grid": "E-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 161,
+    "zone_name": "ズヴァール城外郭"
+   },
+   "moves": false,
+   "name_en": "Dafoe",
+   "same_name": false
+  },
+  {
+   "id": "npc.169.Erudu_Faludu",
+   "kind": "npc",
+   "location": {
+    "grid": "H-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 169,
+    "zone_name": "トライマライ水路"
+   },
+   "moves": false,
+   "name_en": "Erudu-Faludu",
+   "same_name": false
+  },
+  {
+   "id": "npc.172.Iron_Digger",
+   "kind": "npc",
+   "location": {
+    "grid": "J-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 172,
+    "zone_name": "ツェールン鉱山"
+   },
+   "moves": false,
+   "name_en": "Iron Digger",
+   "same_name": false
+  },
+  {
+   "id": "npc.175.Lewis",
+   "kind": "npc",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 175,
+    "zone_name": "エルディーム古墳〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Lewis",
+   "same_name": false
+  },
+  {
+   "id": "npc.184.Disarmed_Knight",
+   "kind": "npc",
+   "location": {
+    "grid": "E-10",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 184,
+    "zone_name": "デルクフの塔下層"
+   },
+   "moves": false,
+   "name_en": "Disarmed Knight",
+   "same_name": false
+  },
+  {
+   "id": "npc.190.Robineaux",
+   "kind": "npc",
+   "location": {
+    "grid": "J-6",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 190,
+    "zone_name": "龍王ランペールの墓"
+   },
+   "moves": false,
+   "name_en": "Robineaux",
+   "same_name": false
+  },
+  {
+   "id": "npc.191.Iron_Wolf",
+   "kind": "npc",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 191,
+    "zone_name": "ダングルフの涸れ谷"
+   },
+   "moves": false,
+   "name_en": "Iron Wolf",
+   "same_name": false
+  },
+  {
+   "id": "npc.191.Passing_Sunrise_Galka_Footprint",
+   "kind": "npc",
+   "location": {
+    "grid": "I-12",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 191,
+    "zone_name": "ダングルフの涸れ谷"
+   },
+   "moves": false,
+   "name_en": "Passing Sunrise [Galka Footprint]",
+   "same_name": false
+  },
+  {
+   "id": "npc.192.Gan_Ban",
+   "kind": "npc",
+   "location": {
+    "grid": "H-8",
+    "map": {
+     "kind": "number",
+     "n": 4
+    },
+    "pos": {
+     "x": -262.77,
+     "y": 3.32,
+     "z": 0.0
+    },
+    "zone_id": 192,
+    "zone_name": "内ホルトト遺跡"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "/target：Gan-Ban、ID 17565696、番号 1792、座標 x=-262.77 y=3.32 z=0.00、MAP 4:H-8（MAP 2:D-8、MAP 3:H-8 にも重なる）。x の符号は実機の読み込み中の本体（MCP 読み取り）で -262.77 と確認",
+     "name": "in-game target info 2026-11-28 by Tsukasa"
+    }
+   ],
+   "moves": false,
+   "name_en": "Gan-Ban",
+   "same_name": false
+  },
+  {
+   "id": "npc.193.Vertiumaix",
+   "kind": "npc",
+   "location": {
+    "grid": "I-3",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 193,
+    "zone_name": "オルデール鍾乳洞"
+   },
+   "moves": false,
+   "name_en": "Vertiumaix",
+   "same_name": false
+  },
+  {
+   "id": "npc.195.Aletta",
+   "kind": "npc",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 195,
+    "zone_name": "エルディーム古墳"
+   },
+   "moves": false,
+   "name_en": "Aletta",
+   "same_name": false
+  },
+  {
+   "id": "npc.197.Bella",
+   "kind": "npc",
+   "location": {
+    "grid": "J-9",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "pos": {
+     "x": 130.96,
+     "y": -70.07,
+     "z": -32.86
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9。手順1と同じ Bella（2026-11-29 18:40 JST の読み取りでも同じ座標 x=130.96 y=-70.07 z=-32.86、ゲームの階の判定で MAP 2）",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": false,
+   "name_en": "Bella",
+   "same_name": false
+  },
+  {
+   "id": "npc.200.Cramp",
+   "kind": "npc",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 200,
+    "zone_name": "ガルレージュ要塞"
+   },
+   "moves": false,
+   "name_en": "Cramp",
+   "same_name": false
+  },
+  {
+   "id": "npc.230.Aeolia",
+   "kind": "npc",
+   "location": {
+    "grid": "M-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 230,
+    "zone_name": "南サンドリア"
+   },
+   "moves": false,
+   "name_en": "Aeolia",
+   "same_name": false
+  },
+  {
+   "id": "npc.230.Alutanie",
+   "kind": "npc",
+   "location": {
+    "grid": "D-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 230,
+    "zone_name": "南サンドリア"
+   },
+   "moves": false,
+   "name_en": "Alutanie",
+   "same_name": false
+  },
+  {
+   "id": "npc.230.Couquillard",
+   "kind": "npc",
+   "location": {
+    "grid": "K-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 230,
+    "zone_name": "南サンドリア"
+   },
+   "moves": false,
+   "name_en": "Couquillard",
+   "same_name": false
+  },
+  {
+   "id": "npc.230.Frerehn",
+   "kind": "npc",
+   "location": {
+    "grid": "E-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 230,
+    "zone_name": "南サンドリア"
+   },
+   "moves": false,
+   "name_en": "Frerehn",
+   "same_name": false
+  },
+  {
+   "id": "npc.230.Glenda",
+   "kind": "npc",
+   "location": {
+    "grid": "K-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 230,
+    "zone_name": "南サンドリア"
+   },
+   "moves": false,
+   "name_en": "Glenda",
+   "same_name": false
+  },
+  {
+   "id": "npc.231.Archimedes",
+   "kind": "npc",
+   "location": {
+    "grid": "F-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Archimedes",
+   "same_name": false
+  },
+  {
+   "id": "npc.231.Chilly_Wolf",
+   "kind": "npc",
+   "location": {
+    "grid": "C-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Chilly Wolf",
+   "same_name": false
+  },
+  {
+   "id": "npc.231.Door_Chantry",
+   "kind": "npc",
+   "location": {
+    "grid": "M-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Door: Chantry",
+   "same_name": false
+  },
+  {
+   "id": "npc.231.Megasolus",
+   "kind": "npc",
+   "location": {
+    "grid": "M-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Megasolus",
+   "same_name": false
+  },
+  {
+   "id": "npc.231.Rusty_Hammer",
+   "kind": "npc",
+   "location": {
+    "grid": "E-3",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Rusty Hammer",
+   "same_name": false
+  },
+  {
+   "id": "npc.231.Tenebraux",
+   "kind": "npc",
+   "location": {
+    "grid": "F-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Tenebraux",
+   "same_name": false
+  },
+  {
+   "id": "npc.232.Keenajaques",
+   "kind": "npc",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 232,
+    "zone_name": "サンドリア港"
+   },
+   "moves": false,
+   "name_en": "Keenajaques",
+   "same_name": false
+  },
+  {
+   "id": "npc.233.Hetfield",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 233,
+    "zone_name": "ドラギーユ城"
+   },
+   "moves": false,
+   "name_en": "Hetfield",
+   "same_name": false
+  },
+  {
+   "id": "npc.234.Rumbling_Valley",
+   "kind": "npc",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 234,
+    "zone_name": "バストゥーク鉱山区"
+   },
+   "moves": false,
+   "name_en": "Rumbling Valley",
+   "same_name": false
+  },
+  {
+   "id": "npc.234.Shining_Stone",
+   "kind": "npc",
+   "location": {
+    "grid": "K-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 234,
+    "zone_name": "バストゥーク鉱山区"
+   },
+   "moves": false,
+   "name_en": "Shining Stone",
+   "same_name": false
+  },
+  {
+   "id": "npc.234.Sinister_Moon",
+   "kind": "npc",
+   "location": {
+    "grid": "K-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 234,
+    "zone_name": "バストゥーク鉱山区"
+   },
+   "moves": false,
+   "name_en": "Sinister Moon",
+   "same_name": false
+  },
+  {
+   "id": "npc.234.Zorvah",
+   "kind": "npc",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 234,
+    "zone_name": "バストゥーク鉱山区"
+   },
+   "moves": false,
+   "name_en": "Zorvah",
+   "same_name": false
+  },
+  {
+   "id": "npc.235.Julberg",
+   "kind": "npc",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 235,
+    "zone_name": "バストゥーク商業区"
+   },
+   "moves": false,
+   "name_en": "Julberg",
+   "same_name": false
+  },
+  {
+   "id": "npc.235.Kirk",
+   "kind": "npc",
+   "location": {
+    "grid": "F-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 235,
+    "zone_name": "バストゥーク商業区"
+   },
+   "moves": false,
+   "name_en": "Kirk",
+   "same_name": false
+  },
+  {
+   "id": "npc.235.Neavias",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 235,
+    "zone_name": "バストゥーク商業区"
+   },
+   "moves": false,
+   "name_en": "Neavias",
+   "same_name": false
+  },
+  {
+   "id": "npc.235.Octavien",
+   "kind": "npc",
+   "location": {
+    "grid": "F-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 235,
+    "zone_name": "バストゥーク商業区"
+   },
+   "moves": false,
+   "name_en": "Octavien",
+   "same_name": false
+  },
+  {
+   "id": "npc.235.Reisle",
+   "kind": "npc",
+   "location": {
+    "grid": "H-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 235,
+    "zone_name": "バストゥーク商業区"
+   },
+   "moves": false,
+   "name_en": "Reisle",
+   "same_name": false
+  },
+  {
+   "id": "npc.235.Verona",
+   "kind": "npc",
+   "location": {
+    "grid": "K-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 235,
+    "zone_name": "バストゥーク商業区"
+   },
+   "moves": false,
+   "name_en": "Verona",
+   "same_name": false
+  },
+  {
+   "id": "npc.236.Bardus",
+   "kind": "npc",
+   "location": {
+    "grid": "K-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 236,
+    "zone_name": "バストゥーク港"
+   },
+   "moves": false,
+   "name_en": "Bardus",
+   "same_name": false
+  },
+  {
+   "id": "npc.236.Conchata_Potata",
+   "kind": "npc",
+   "location": {
+    "grid": "E-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 236,
+    "zone_name": "バストゥーク港"
+   },
+   "moves": false,
+   "name_en": "Conchata-Potata",
+   "same_name": false
+  },
+  {
+   "id": "npc.236.Shady_Dealer",
+   "kind": "npc",
+   "location": {
+    "grid": "K-13",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 236,
+    "zone_name": "バストゥーク港"
+   },
+   "moves": false,
+   "name_en": "Shady Dealer",
+   "same_name": false
+  },
+  {
+   "id": "npc.237.Brave_Fang",
+   "kind": "npc",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 237,
+    "zone_name": "大工房"
+   },
+   "moves": false,
+   "name_en": "Brave Fang",
+   "same_name": false
+  },
+  {
+   "id": "npc.237.Ferredec",
+   "kind": "npc",
+   "location": {
+    "grid": "F-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 237,
+    "zone_name": "大工房"
+   },
+   "moves": false,
+   "name_en": "Ferredec",
+   "same_name": false
+  },
+  {
+   "id": "npc.237.Mathias",
+   "kind": "npc",
+   "location": {
+    "grid": "I-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 237,
+    "zone_name": "大工房"
+   },
+   "moves": false,
+   "name_en": "Mathias",
+   "same_name": false
+  },
+  {
+   "id": "npc.237.Yestin_Ovestin",
+   "kind": "npc",
+   "location": {
+    "grid": "F-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 237,
+    "zone_name": "大工房"
+   },
+   "moves": false,
+   "name_en": "Yestin-Ovestin",
+   "same_name": false
+  },
+  {
+   "id": "npc.238.Doi_Boi",
+   "kind": "npc",
+   "location": {
+    "grid": "K-4",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 238,
+    "zone_name": "ウィンダス水の区"
+   },
+   "moves": false,
+   "name_en": "Doi-Boi",
+   "same_name": false
+  },
+  {
+   "id": "npc.238.Hermin_Harmon",
+   "kind": "npc",
+   "location": {
+    "grid": "F-7",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 238,
+    "zone_name": "ウィンダス水の区"
+   },
+   "moves": false,
+   "name_en": "Hermin-Harmon",
+   "same_name": false
+  },
+  {
+   "id": "npc.238.Master_Lao",
+   "kind": "npc",
+   "location": {
+    "grid": "K-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 238,
+    "zone_name": "ウィンダス水の区"
+   },
+   "moves": false,
+   "name_en": "Master Lao",
+   "same_name": false
+  },
+  {
+   "id": "npc.238.Perara",
+   "kind": "npc",
+   "location": {
+    "grid": "E-9",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 238,
+    "zone_name": "ウィンダス水の区"
+   },
+   "moves": false,
+   "name_en": "Perara",
+   "same_name": false
+  },
+  {
+   "id": "npc.239.Hoi_Boi",
+   "kind": "npc",
+   "location": {
+    "grid": "E-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 239,
+    "zone_name": "ウィンダス石の区"
+   },
+   "moves": false,
+   "name_en": "Hoi-Boi",
+   "same_name": false
+  },
+  {
+   "id": "npc.239.Sharara",
+   "kind": "npc",
+   "location": {
+    "grid": "K-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 239,
+    "zone_name": "ウィンダス石の区"
+   },
+   "moves": false,
+   "name_en": "Sharara",
+   "same_name": false
+  },
+  {
+   "id": "npc.24.Andrus",
+   "kind": "npc",
+   "location": {
+    "grid": "E-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 24,
+    "zone_name": "ルフェーゼ野"
+   },
+   "moves": false,
+   "name_en": "Andrus",
+   "same_name": false
+  },
+  {
+   "id": "npc.240.Puluki_Culuki",
+   "kind": "npc",
+   "location": {
+    "grid": "B-4",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 240,
+    "zone_name": "ウィンダス港"
+   },
+   "moves": false,
+   "name_en": "Puluki-Culuki",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Abu_Dabudabu",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Abu Dabudabu",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Erbelie",
+   "kind": "npc",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Erbelie",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Jack_of_Spades",
+   "kind": "npc",
+   "location": {
+    "grid": "F-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Jack of Spades",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Loi_Boi",
+   "kind": "npc",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Loi-Boi",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Moyeyo",
+   "kind": "npc",
+   "location": {
+    "grid": "K-11",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Moyeyo",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Pennana",
+   "kind": "npc",
+   "location": {
+    "grid": "G-12",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Pennana",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Perah_Celehsi",
+   "kind": "npc",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Perah Celehsi",
+   "same_name": false
+  },
+  {
+   "id": "npc.241.Temimi",
+   "kind": "npc",
+   "location": {
+    "grid": "I-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 241,
+    "zone_name": "ウィンダス森の区"
+   },
+   "moves": false,
+   "name_en": "Temimi",
+   "same_name": false
+  },
+  {
+   "id": "npc.243.Faded_Footprint",
+   "kind": "npc",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 243,
+    "zone_name": "ル・ルデの庭"
+   },
+   "moves": false,
+   "name_en": "Faded Footprint",
+   "same_name": false
+  },
+  {
+   "id": "npc.244.Brittany",
+   "kind": "npc",
+   "location": {
+    "grid": "G-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 244,
+    "zone_name": "ジュノ上層"
+   },
+   "moves": false,
+   "name_en": "Brittany",
+   "same_name": false
+  },
+  {
+   "id": "npc.244.Lectilas",
+   "kind": "npc",
+   "location": {
+    "grid": "F-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 244,
+    "zone_name": "ジュノ上層"
+   },
+   "moves": false,
+   "name_en": "Lectilas",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Agent_M97",
+   "kind": "npc",
+   "location": {
+    "grid": "J-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Agent M97",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Domenic",
+   "kind": "npc",
+   "location": {
+    "grid": "J-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Domenic",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Letheb",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Letheb",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Nahele",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Nahele",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Portalix",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Portalix",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Sebastian",
+   "kind": "npc",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Sebastian",
+   "same_name": false
+  },
+  {
+   "id": "npc.245.Vaulrien",
+   "kind": "npc",
+   "location": {
+    "grid": "H-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 245,
+    "zone_name": "ジュノ下層"
+   },
+   "moves": false,
+   "name_en": "Vaulrien",
+   "same_name": false
+  },
+  {
+   "id": "npc.246.Pedro",
+   "kind": "npc",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 246,
+    "zone_name": "ジュノ港"
+   },
+   "moves": false,
+   "name_en": "Pedro",
+   "same_name": false
+  },
+  {
+   "id": "npc.248.Cokhe_Lokhe",
+   "kind": "npc",
+   "location": {
+    "grid": "J-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 248,
+    "zone_name": "セルビナ"
+   },
+   "moves": false,
+   "name_en": "Cokhe Lokhe",
+   "same_name": false
+  },
+  {
+   "id": "npc.248.Khartes",
+   "kind": "npc",
+   "location": {
+    "grid": "I-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 248,
+    "zone_name": "セルビナ"
+   },
+   "moves": false,
+   "name_en": "Khartes",
+   "same_name": false
+  },
+  {
+   "id": "npc.248.Manusiel",
+   "kind": "npc",
+   "location": {
+    "grid": "J-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 248,
+    "zone_name": "セルビナ"
+   },
+   "moves": false,
+   "name_en": "Manusiel",
+   "same_name": false
+  },
+  {
+   "id": "npc.248.Renovio",
+   "kind": "npc",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 248,
+    "zone_name": "セルビナ"
+   },
+   "moves": false,
+   "name_en": "Renovio",
+   "same_name": false
+  },
+  {
+   "id": "npc.249.Felyna",
+   "kind": "npc",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 249,
+    "zone_name": "マウラ"
+   },
+   "moves": false,
+   "name_en": "Felyna",
+   "same_name": false
+  },
+  {
+   "id": "npc.249.Raving_Fist",
+   "kind": "npc",
+   "location": {
+    "grid": "I-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 249,
+    "zone_name": "マウラ"
+   },
+   "moves": false,
+   "name_en": "Raving Fist",
+   "same_name": false
+  },
+  {
+   "id": "npc.249.Steel_Teeth",
+   "kind": "npc",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 249,
+    "zone_name": "マウラ"
+   },
+   "moves": false,
+   "name_en": "Steel Teeth",
+   "same_name": false
+  },
+  {
+   "id": "npc.252.Vestavius",
+   "kind": "npc",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 252,
+    "zone_name": "ノーグ"
+   },
+   "moves": false,
+   "name_en": "Vestavius",
+   "same_name": false
+  },
+  {
+   "id": "npc.48.Vault_Keeper",
+   "kind": "npc",
+   "location": {
+    "grid": "F-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 48,
+    "zone_name": "アルザビ"
+   },
+   "moves": false,
+   "name_en": "Vault Keeper",
+   "same_name": false
+  },
+  {
+   "id": "npc.50.Carlo",
+   "kind": "npc",
+   "location": {
+    "grid": "I-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 50,
+    "zone_name": "アトルガン白門"
+   },
+   "moves": false,
+   "name_en": "Carlo",
+   "same_name": false
+  },
+  {
+   "id": "npc.50.Gordo_Bordo",
+   "kind": "npc",
+   "location": {
+    "grid": "I-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 50,
+    "zone_name": "アトルガン白門"
+   },
+   "moves": false,
+   "name_en": "Gordo-Bordo",
+   "same_name": false
+  },
+  {
+   "id": "npc.50.Jacquotte",
+   "kind": "npc",
+   "location": {
+    "grid": "J-12",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 50,
+    "zone_name": "アトルガン白門"
+   },
+   "moves": false,
+   "name_en": "Jacquotte",
+   "same_name": false
+  },
+  {
+   "id": "npc.50.Nandiyah",
+   "kind": "npc",
+   "location": {
+    "grid": "J-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 50,
+    "zone_name": "アトルガン白門"
+   },
+   "moves": false,
+   "name_en": "Nandiyah",
+   "same_name": false
+  },
+  {
+   "id": "npc.50.Ugrihd",
+   "kind": "npc",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 50,
+    "zone_name": "アトルガン白門"
+   },
+   "moves": false,
+   "name_en": "Ugrihd",
+   "same_name": false
+  },
+  {
+   "id": "npc.52.Vermali",
+   "kind": "npc",
+   "location": {
+    "grid": "I-10",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 52,
+    "zone_name": "バフラウ段丘"
+   },
+   "moves": false,
+   "name_en": "Vermali",
+   "same_name": false
+  },
+  {
+   "id": "npc.53.Captain_Farrell",
+   "kind": "npc",
+   "location": {
+    "grid": "G-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 53,
+    "zone_name": "ナシュモ"
+   },
+   "moves": false,
+   "name_en": "Captain Farrell",
+   "same_name": false
+  },
+  {
+   "id": "npc.53.Dadaroon",
+   "kind": "npc",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 53,
+    "zone_name": "ナシュモ"
+   },
+   "moves": false,
+   "name_en": "Dadaroon",
+   "same_name": false
+  },
+  {
+   "id": "npc.54.Morgan",
+   "kind": "npc",
+   "location": {
+    "grid": "H-8",
+    "map": {
+     "kind": "number",
+     "n": 5
+    },
+    "zone_id": 54,
+    "zone_name": "アラパゴ暗礁域"
+   },
+   "moves": false,
+   "name_en": "Morgan",
+   "same_name": false
+  },
+  {
+   "id": "npc.68.Razhud",
+   "kind": "npc",
+   "location": {
+    "grid": "F-11",
+    "map": {
+     "kind": "number",
+     "n": 7
+    },
+    "zone_id": 68,
+    "zone_name": "エジワ蘿洞"
+   },
+   "moves": false,
+   "name_en": "Razhud",
+   "same_name": false
+  },
+  {
+   "id": "npc.79.Lars",
+   "kind": "npc",
+   "location": {
+    "grid": "K-5",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 79,
+    "zone_name": "カダーバの浮沼"
+   },
+   "moves": false,
+   "name_en": "Lars",
+   "same_name": false
+  },
+  {
+   "id": "npc.82.Mindy",
+   "kind": "npc",
+   "location": {
+    "grid": "K-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 82,
+    "zone_name": "ジャグナー森林〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Mindy",
+   "same_name": false
+  },
+  {
+   "id": "npc.84.Ash",
+   "kind": "npc",
+   "location": {
+    "grid": "H-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 84,
+    "zone_name": "バタリア丘陵〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Ash",
+   "same_name": false
+  },
+  {
+   "id": "npc.90.Poindexter",
+   "kind": "npc",
+   "location": {
+    "grid": "H-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 90,
+    "zone_name": "パシュハウ沼〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Poindexter",
+   "same_name": false
+  },
+  {
+   "id": "obj.100.Orcish_Marking",
+   "kind": "obj",
+   "location": {
+    "grid": "F-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 100,
+    "zone_name": "西ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Orcish Marking",
+   "same_name": false
+  },
+  {
+   "id": "obj.100.Ram_Wool",
+   "kind": "obj",
+   "location": {
+    "grid": "H-11",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 100,
+    "zone_name": "西ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Ram Wool",
+   "same_name": false
+  },
+  {
+   "id": "obj.101.Roasted_Remains",
+   "kind": "obj",
+   "location": {
+    "grid": "K-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 101,
+    "zone_name": "東ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Roasted Remains",
+   "same_name": false
+  },
+  {
+   "id": "obj.101.Wool_Clump",
+   "kind": "obj",
+   "location": {
+    "grid": "J-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 101,
+    "zone_name": "東ロンフォール"
+   },
+   "moves": false,
+   "name_en": "Wool Clump",
+   "same_name": false
+  },
+  {
+   "id": "obj.102.Crystal_Anomaly",
+   "kind": "obj",
+   "location": {
+    "grid": "L-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 102,
+    "zone_name": "ラテーヌ高原"
+   },
+   "moves": false,
+   "name_en": "Crystal Anomaly",
+   "same_name": false
+  },
+  {
+   "id": "obj.104.Tiger_Tracks",
+   "kind": "obj",
+   "location": {
+    "grid": "I-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 104,
+    "zone_name": "ジャグナー森林"
+   },
+   "moves": false,
+   "name_en": "Tiger Tracks",
+   "same_name": false
+  },
+  {
+   "id": "obj.105.Scarred_Remains",
+   "kind": "obj",
+   "location": {
+    "grid": "J-11",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 105,
+    "zone_name": "バタリア丘陵"
+   },
+   "moves": false,
+   "name_en": "Scarred Remains",
+   "same_name": false
+  },
+  {
+   "id": "obj.107.Hare_Tracks",
+   "kind": "obj",
+   "location": {
+    "grid": "D-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 107,
+    "zone_name": "南グスタベルグ"
+   },
+   "moves": false,
+   "name_en": "Hare Tracks",
+   "same_name": false
+  },
+  {
+   "id": "obj.107.Sickly_Sap",
+   "kind": "obj",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 107,
+    "zone_name": "南グスタベルグ"
+   },
+   "moves": false,
+   "name_en": "Sickly Sap",
+   "same_name": false
+  },
+  {
+   "id": "obj.107.Tiny_Breadcrum",
+   "kind": "obj",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 107,
+    "zone_name": "南グスタベルグ"
+   },
+   "moves": false,
+   "name_en": "Tiny Breadcrum",
+   "same_name": false
+  },
+  {
+   "id": "obj.108.Crystal_Anomaly",
+   "kind": "obj",
+   "location": {
+    "grid": "K-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 108,
+    "zone_name": "コンシュタット高地"
+   },
+   "moves": false,
+   "name_en": "Crystal Anomaly",
+   "same_name": false
+  },
+  {
+   "id": "obj.108.Hume_Footprint",
+   "kind": "obj",
+   "location": {
+    "grid": "L-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 108,
+    "zone_name": "コンシュタット高地"
+   },
+   "moves": false,
+   "name_en": "Hume Footprint",
+   "same_name": false
+  },
+  {
+   "id": "obj.109.Soft_Spot",
+   "kind": "obj",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 109,
+    "zone_name": "パシュハウ沼"
+   },
+   "moves": false,
+   "name_en": "Soft Spot",
+   "same_name": false
+  },
+  {
+   "id": "obj.11.Dusty_Footprint",
+   "kind": "obj",
+   "location": {
+    "grid": "E-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 11,
+    "zone_name": "ムバルポロス旧市街"
+   },
+   "moves": false,
+   "name_en": "Dusty Footprint",
+   "same_name": false
+  },
+  {
+   "id": "obj.110.Buried_Doublet",
+   "kind": "obj",
+   "location": {
+    "grid": "D-11",
+    "map": {
+     "kind": "single"
+    },
+    "pos": {
+     "x": -698.62,
+     "y": -404.01,
+     "z": -26.86
+    },
+    "zone_id": 110,
+    "zone_name": "ロランベリー耕地"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り、07:40 JST、Tsukasa が 07:39 に調べた）：Buried Doublet、ID 17229831、番号 1799、座標 x=-698.62 y=-404.01 z=-26.86。Astertrail のマス目は D-11（前のデータと同じ）。手順11と同じ Buried Doublet",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Doublet",
+   "same_name": false
+  },
+  {
+   "id": "obj.112.Runic_Gate",
+   "kind": "obj",
+   "location": {
+    "grid": "F-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 112,
+    "zone_name": "ザルカバード"
+   },
+   "moves": false,
+   "name_en": "Runic Gate",
+   "same_name": false
+  },
+  {
+   "id": "obj.115.Dhalmel_Bones",
+   "kind": "obj",
+   "location": {
+    "grid": "I-4",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 115,
+    "zone_name": "西サルタバルタ"
+   },
+   "moves": false,
+   "name_en": "Dhalmel Bones",
+   "same_name": false
+  },
+  {
+   "id": "obj.117.Crystal_Anomaly",
+   "kind": "obj",
+   "location": {
+    "grid": "I-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 117,
+    "zone_name": "タロンギ大峡谷"
+   },
+   "moves": false,
+   "name_en": "Crystal Anomaly",
+   "same_name": false
+  },
+  {
+   "id": "obj.117.Mithra_Tracks",
+   "kind": "obj",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 117,
+    "zone_name": "タロンギ大峡谷"
+   },
+   "moves": false,
+   "name_en": "Mithra Tracks",
+   "same_name": false
+  },
+  {
+   "id": "obj.119.Shiny_Rock",
+   "kind": "obj",
+   "location": {
+    "grid": "G-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 119,
+    "zone_name": "メリファト山地"
+   },
+   "moves": false,
+   "name_en": "Shiny Rock",
+   "same_name": false
+  },
+  {
+   "id": "obj.120.Creature_Tracks",
+   "kind": "obj",
+   "location": {
+    "grid": "I-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 120,
+    "zone_name": "ソロムグ原野"
+   },
+   "moves": false,
+   "name_en": "Creature Tracks",
+   "same_name": false
+  },
+  {
+   "id": "obj.126.Qufim_Source",
+   "kind": "obj",
+   "location": {
+    "grid": "G-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 126,
+    "zone_name": "クフィム島"
+   },
+   "moves": false,
+   "name_en": "Qufim Source",
+   "same_name": false
+  },
+  {
+   "id": "obj.139.Dirt",
+   "kind": "obj",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 139,
+    "zone_name": "ホルレーの岩峰"
+   },
+   "moves": false,
+   "name_en": "Dirt",
+   "same_name": false
+  },
+  {
+   "id": "obj.144.Dirt",
+   "kind": "obj",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 144,
+    "zone_name": "ワールンの祠"
+   },
+   "moves": false,
+   "name_en": "Dirt",
+   "same_name": false
+  },
+  {
+   "id": "obj.145.Buried_Treasure",
+   "kind": "obj",
+   "location": {
+    "grid": "F-4",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 145,
+    "zone_name": "ギデアス"
+   },
+   "moves": false,
+   "name_en": "Buried Treasure",
+   "same_name": false
+  },
+  {
+   "id": "obj.146.Dirt",
+   "kind": "obj",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 146,
+    "zone_name": "Balga's Dais"
+   },
+   "moves": false,
+   "name_en": "Dirt",
+   "same_name": false
+  },
+  {
+   "id": "obj.147.Beadeaux_Sludge",
+   "kind": "obj",
+   "location": {
+    "grid": "G-7",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 147,
+    "zone_name": "ベドー"
+   },
+   "moves": false,
+   "name_en": "Beadeaux Sludge",
+   "same_name": false
+  },
+  {
+   "id": "obj.147.Guard_House",
+   "kind": "obj",
+   "location": {
+    "grid": "E-7",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 147,
+    "zone_name": "ベドー"
+   },
+   "moves": false,
+   "name_en": "Guard House",
+   "same_name": false
+  },
+  {
+   "id": "obj.149.Hiding_Spot",
+   "kind": "obj",
+   "location": {
+    "grid": "H-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 149,
+    "zone_name": "ダボイ"
+   },
+   "moves": false,
+   "name_en": "Hiding Spot",
+   "same_name": false
+  },
+  {
+   "id": "obj.149.Rendezvous_Point",
+   "kind": "obj",
+   "location": {
+    "grid": "H-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 149,
+    "zone_name": "ダボイ"
+   },
+   "moves": false,
+   "name_en": "Rendezvous Point",
+   "same_name": false
+  },
+  {
+   "id": "obj.149.River_Bank",
+   "kind": "obj",
+   "location": {
+    "grid": "J-11",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 149,
+    "zone_name": "ダボイ"
+   },
+   "moves": false,
+   "name_en": "River Bank",
+   "same_name": false
+  },
+  {
+   "id": "obj.151.Gravel_Sample",
+   "kind": "obj",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "number",
+     "n": 5
+    },
+    "zone_id": 151,
+    "zone_name": "オズトロヤ城"
+   },
+   "moves": false,
+   "name_en": "Gravel Sample",
+   "same_name": false
+  },
+  {
+   "id": "obj.151.Low_Point",
+   "kind": "obj",
+   "location": {
+    "grid": null,
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 151,
+    "zone_name": "オズトロヤ城"
+   },
+   "moves": false,
+   "name_en": "Low Point",
+   "same_name": false
+  },
+  {
+   "id": "obj.161.Runic_Circle",
+   "kind": "obj",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 161,
+    "zone_name": "ズヴァール城外郭"
+   },
+   "moves": false,
+   "name_en": "Runic Circle",
+   "same_name": false
+  },
+  {
+   "id": "obj.166.Dented_Crown",
+   "kind": "obj",
+   "location": {
+    "grid": "F-9",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 166,
+    "zone_name": "ラングモント峠"
+   },
+   "moves": false,
+   "name_en": "Dented Crown",
+   "same_name": false
+  },
+  {
+   "id": "obj.166.Ragged_Mitts",
+   "kind": "obj",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 166,
+    "zone_name": "ラングモント峠"
+   },
+   "moves": false,
+   "name_en": "Ragged Mitts",
+   "same_name": false
+  },
+  {
+   "id": "obj.166.Ragged_Pumps",
+   "kind": "obj",
+   "location": {
+    "grid": "D-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 166,
+    "zone_name": "ラングモント峠"
+   },
+   "moves": false,
+   "name_en": "Ragged Pumps",
+   "same_name": false
+  },
+  {
+   "id": "obj.166.Ragged_Slacks",
+   "kind": "obj",
+   "location": {
+    "grid": "J-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 166,
+    "zone_name": "ラングモント峠"
+   },
+   "moves": false,
+   "name_en": "Ragged Slacks",
+   "same_name": false
+  },
+  {
+   "id": "obj.166.Ragged_Tunic",
+   "kind": "obj",
+   "location": {
+    "grid": "H-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 166,
+    "zone_name": "ラングモント峠"
+   },
+   "moves": false,
+   "name_en": "Ragged Tunic",
+   "same_name": false
+  },
+  {
+   "id": "obj.176.Corrupted_Earth",
+   "kind": "obj",
+   "location": {
+    "grid": "K-10",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 176,
+    "zone_name": "海蛇の岩窟"
+   },
+   "moves": false,
+   "name_en": "Corrupted Earth",
+   "same_name": false
+  },
+  {
+   "id": "obj.176.Thief_s_Tracks",
+   "kind": "obj",
+   "location": {
+    "grid": "H-11",
+    "map": {
+     "kind": "number",
+     "n": 4
+    },
+    "zone_id": 176,
+    "zone_name": "海蛇の岩窟"
+   },
+   "moves": false,
+   "name_en": "Thief's Tracks",
+   "same_name": false
+  },
+  {
+   "id": "obj.184.Delkfutt_s_Source",
+   "kind": "obj",
+   "location": {
+    "grid": "E-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "zone_id": 184,
+    "zone_name": "デルクフの塔下層"
+   },
+   "moves": false,
+   "name_en": "Delkfutt's Source",
+   "same_name": false
+  },
+  {
+   "id": "obj.191.Damaged_Debris",
+   "kind": "obj",
+   "location": {
+    "grid": "H-13",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "pos": {
+     "x": -212.25,
+     "y": -217.42,
+     "z": -0.21
+    },
+    "zone_id": 191,
+    "zone_name": "ダングルフの涸れ谷"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Damaged Debris、ID 17561606、番号 1798、座標 x=-212.25 y=-217.42 z=-0.21、MAP 1:H-13（Tsukasa さんが現地へ行きターゲット）",
+     "name": "in-game memory read 2026-11-29"
+    }
+   ],
+   "moves": false,
+   "name_en": "Damaged Debris",
+   "same_name": false
+  },
+  {
+   "id": "obj.191.Dusty_Rust",
+   "kind": "obj",
+   "location": {
+    "grid": "J-13",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "pos": {
+     "x": -63.36,
+     "y": -218.18,
+     "z": 4.58
+    },
+    "zone_id": 191,
+    "zone_name": "ダングルフの涸れ谷"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Dusty Rust、ID 17561607、番号 1799、座標 x=-63.36 y=-218.18 z=4.58、MAP 1:J-13（Tsukasa さんが現地へ行きターゲット）",
+     "name": "in-game memory read 2026-11-29"
+    }
+   ],
+   "moves": false,
+   "name_en": "Dusty Rust",
+   "same_name": false
+  },
+  {
+   "id": "obj.191.Galka_Footprint",
+   "kind": "obj",
+   "location": {
+    "grid": "I-12",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "pos": {
+     "x": -145.86,
+     "y": -178.79,
+     "z": 3.28
+    },
+    "zone_id": 191,
+    "zone_name": "ダングルフの涸れ谷"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Galka Footprint、ID 17561604、番号 1796、座標 x=-145.86 y=-178.79 z=3.28、MAP 1:I-12（Tsukasa さんが現地へ行きターゲット）",
+     "name": "in-game memory read 2026-11-29"
+    }
+   ],
+   "moves": false,
+   "name_en": "Galka Footprint",
+   "same_name": false
+  },
+  {
+   "id": "obj.191.Sunken_Junk",
+   "kind": "obj",
+   "location": {
+    "grid": "H-11",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "pos": {
+     "x": -231.45,
+     "y": -108.07,
+     "z": 4.41
+    },
+    "zone_id": 191,
+    "zone_name": "ダングルフの涸れ谷"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Sunken Junk、ID 17561605、番号 1797、座標 x=-231.45 y=-108.07 z=4.41、MAP 1:H-11（Tsukasa さんが現地へ行きターゲット）",
+     "name": "in-game memory read 2026-11-29"
+    }
+   ],
+   "moves": false,
+   "name_en": "Sunken Junk",
+   "same_name": false
+  },
+  {
+   "id": "obj.192.Buried_Headband",
+   "kind": "obj",
+   "location": {
+    "grid": "D-12",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "pos": {
+     "x": -260.0,
+     "y": -267.0,
+     "z": 0.4
+    },
+    "zone_id": 192,
+    "zone_name": "内ホルトト遺跡"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "/target：Buried Headband、ID 17565697、番号 1793、座標 x=-260.00 y=-267.00 z=0.40、MAP 2:D-12（MAP 3:H-12、MAP 4:H-12 にも重なる）",
+     "name": "in-game target info 2026-11-28 by Tsukasa"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Headband",
+   "same_name": false
+  },
+  {
+   "id": "obj.192.Buried_Kyahan",
+   "kind": "obj",
+   "location": {
+    "grid": "G-8",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "pos": {
+     "x": -2.18,
+     "y": 13.86,
+     "z": 0.55
+    },
+    "zone_id": 192,
+    "zone_name": "内ホルトト遺跡"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "/target：Buried Kyahan、ID 17565699、番号 1795、座標 x=-2.18 y=13.86 z=0.55、MAP 2:G-8（MAP 1:C-9、MAP 3:K-8、MAP 4:K-8 にも重なる）",
+     "name": "in-game target info 2026-11-28 by Tsukasa"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Kyahan",
+   "same_name": false
+  },
+  {
+   "id": "obj.192.Buried_Tekko",
+   "kind": "obj",
+   "location": {
+    "grid": "F-9",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "pos": {
+     "x": -62.54,
+     "y": -50.49,
+     "z": 7.07
+    },
+    "zone_id": 192,
+    "zone_name": "内ホルトト遺跡"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "/target：Buried Tekko、ID 17565698、番号 1794、座標 x=-62.54 y=-50.49 z=7.07、MAP 2:F-9（MAP 1:C-10、MAP 3:K-9、MAP 4:K-9 にも重なる）",
+     "name": "in-game target info 2026-11-28 by Tsukasa"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Tekko",
+   "same_name": false
+  },
+  {
+   "id": "obj.192.Earth_Key",
+   "kind": "obj",
+   "location": {
+    "grid": "G-7",
+    "map": {
+     "kind": "number",
+     "n": 4
+    },
+    "pos": {
+     "x": -336.0,
+     "y": 138.13,
+     "z": 0.09
+    },
+    "zone_id": 192,
+    "zone_name": "内ホルトト遺跡"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "/target：Earth Key、ID 17565700、番号 1796、座標 x=-336.00 y=138.13 z=0.09、MAP 4:G-7（MAP 2:C-7、MAP 3:G-7 にも重なる）。Gate of Thunder のすぐ前",
+     "name": "in-game target info 2026-11-28 by Tsukasa"
+    }
+   ],
+   "moves": false,
+   "name_en": "Earth Key",
+   "same_name": false
+  },
+  {
+   "id": "obj.192.Switch",
+   "kind": "obj",
+   "location": {
+    "grid": "I-7",
+    "map": {
+     "kind": "number",
+     "n": 4
+    },
+    "pos": {
+     "x": -228.0,
+     "y": 151.1,
+     "z": -0.9
+    },
+    "zone_id": 192,
+    "zone_name": "内ホルトト遺跡"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "/target：Switch、ID 17563904、番号 256、座標 x=-228.00 y=151.10 z=-0.90、MAP 4:I-7（MAP 1:A-7、MAP 2:D-7、MAP 3:I-7 にも重なる）。Gate of Earth の中",
+     "name": "in-game target info 2026-11-28 by Tsukasa"
+    }
+   ],
+   "moves": false,
+   "name_en": "Switch",
+   "same_name": false
+  },
+  {
+   "id": "obj.195.Ancient_Text",
+   "kind": "obj",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 195,
+    "zone_name": "エルディーム古墳"
+   },
+   "moves": false,
+   "name_en": "Ancient Text",
+   "same_name": false
+  },
+  {
+   "id": "obj.196.Upturned_Minecart",
+   "kind": "obj",
+   "location": {
+    "grid": "J-7",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 196,
+    "zone_name": "グスゲン鉱山"
+   },
+   "moves": false,
+   "name_en": "Upturned Minecart",
+   "same_name": false
+  },
+  {
+   "id": "obj.197.Buried_Beret",
+   "kind": "obj",
+   "location": {
+    "grid": "J-7",
+    "map": {
+     "kind": "number",
+     "n": 2
+    },
+    "pos": {
+     "x": 121.95,
+     "y": 37.03,
+     "z": -32.57
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り、06:35 JST、Tsukasa がその場にいて MAP 2 と確認）：Buried Beret、ID 17586186、番号 1802、座標 x=121.95 y=37.03 z=-32.57、MAP 2:J-7。前のマス目 I-7 はどの MAP にも合わないので J-7 にした",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Beret",
+   "same_name": false
+  },
+  {
+   "id": "obj.197.Buried_Boots",
+   "kind": "obj",
+   "location": {
+    "grid": "G-7",
+    "map": {
+     "kind": "number",
+     "n": 3
+    },
+    "pos": {
+     "x": -62.98,
+     "y": 247.01,
+     "z": -0.52
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り、07:23 JST、Tsukasa が 5 ヤルムのところで見えている）：Buried Boots、ID 17586189、番号 1805、座標 x=-62.98 y=247.01 z=-0.52。マス目は MAP 1:G-1／MAP 2:G-5／MAP 3:G-7／MAP 4:G-1。前のマス目 G-7 に合う MAP 3 にした。MAP 3 は 2026-11-29 18:43 JST に Tsukasa がゲームで確認（Gloves・Brais・Boots 全部 MAP 3）。同じ日のゲームの階の判定でもこの座標は MAP 3",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Boots",
+   "same_name": false
+  },
+  {
+   "id": "obj.197.Buried_Brais",
+   "kind": "obj",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "number",
+     "n": 3
+    },
+    "pos": {
+     "x": 17.09,
+     "y": 286.9,
+     "z": -0.53
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り、06:35 JST、まだ行っていない）：Buried Brais、ID 17586188、番号 1804、座標 x=17.09 y=286.90 z=-0.53。マス目は MAP 2:H-4／MAP 3:H-7。前のマス目 H-7 に合う MAP 3 にした。MAP 3 は 2026-11-29 18:43 JST に Tsukasa がゲームで確認（Gloves・Brais・Boots 全部 MAP 3）。同じ日のゲームの階の判定でもこの座標は MAP 3",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Brais",
+   "same_name": false
+  },
+  {
+   "id": "obj.197.Buried_Gloves",
+   "kind": "obj",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "number",
+     "n": 3
+    },
+    "pos": {
+     "x": 49.99,
+     "y": 187.91,
+     "z": -0.73
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "location_sources": [
+    {
+     "checked": "2026-11-28",
+     "fact_ja": "実機の読み込み中の本体（MCP 読み取り、06:35 JST、まだ行っていない）：Buried Gloves、ID 17586187、番号 1803、座標 x=49.99 y=187.91 z=-0.73。マス目は MAP 1:I-2／MAP 2:I-5／MAP 3:I-8／MAP 4:I-2。前のマス目 I-8 に合う MAP 3 にした。MAP 3 は 2026-11-29 18:43 JST に Tsukasa がゲームで確認（Gloves・Brais・Boots 全部 MAP 3）。同じ日のゲームの階の判定でもこの座標は MAP 3",
+     "name": "in-game memory read 2026-11-28"
+    }
+   ],
+   "moves": false,
+   "name_en": "Buried Gloves",
+   "same_name": false
+  },
+  {
+   "id": "obj.197.Vantage_Point",
+   "kind": "obj",
+   "location": {
+    "grid": "J-9",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 197,
+    "zone_name": "クロウラーの巣"
+   },
+   "moves": false,
+   "name_en": "Vantage Point",
+   "same_name": false
+  },
+  {
+   "id": "obj.198.Odd_Emanation",
+   "kind": "obj",
+   "location": {
+    "grid": "F-8",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 198,
+    "zone_name": "シャクラミの地下迷宮"
+   },
+   "moves": false,
+   "name_en": "Odd Emanation",
+   "same_name": false
+  },
+  {
+   "id": "obj.2.Crooked_Trunk",
+   "kind": "obj",
+   "location": {
+    "grid": "G-9",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 2,
+    "zone_name": "ギルド桟橋"
+   },
+   "moves": false,
+   "name_en": "Crooked Trunk",
+   "same_name": false
+  },
+  {
+   "id": "obj.205.Molten_Rift",
+   "kind": "obj",
+   "location": {
+    "grid": "E-7",
+    "map": {
+     "kind": "number",
+     "n": 7
+    },
+    "zone_id": 205,
+    "zone_name": "イフリートの釜"
+   },
+   "moves": false,
+   "name_en": "Molten Rift",
+   "same_name": false
+  },
+  {
+   "id": "obj.212.Miner_s_Helmet",
+   "kind": "obj",
+   "location": {
+    "grid": "D-11",
+    "map": {
+     "kind": "unknown"
+    },
+    "zone_id": 212,
+    "zone_name": "グスタフの洞門"
+   },
+   "moves": false,
+   "name_en": "Miner's Helmet",
+   "same_name": false
+  },
+  {
+   "id": "obj.231.Door_Chantry",
+   "kind": "obj",
+   "location": {
+    "grid": "M-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Door: Chantry",
+   "same_name": false
+  },
+  {
+   "id": "obj.231.Flower_Bed",
+   "kind": "obj",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 231,
+    "zone_name": "北サンドリア"
+   },
+   "moves": false,
+   "name_en": "Flower Bed",
+   "same_name": false
+  },
+  {
+   "id": "obj.239.Dim_Sparkle",
+   "kind": "obj",
+   "location": {
+    "grid": "I-4",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 239,
+    "zone_name": "ウィンダス石の区"
+   },
+   "moves": false,
+   "name_en": "Dim Sparkle",
+   "same_name": false
+  },
+  {
+   "id": "obj.24.Shredded_Page",
+   "kind": "obj",
+   "location": {
+    "grid": "I-8",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 24,
+    "zone_name": "ルフェーゼ野"
+   },
+   "moves": false,
+   "name_en": "Shredded Page",
+   "same_name": false
+  },
+  {
+   "id": "obj.24.Tattered_Page",
+   "kind": "obj",
+   "location": {
+    "grid": "G-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 24,
+    "zone_name": "ルフェーゼ野"
+   },
+   "moves": false,
+   "name_en": "Tattered Page",
+   "same_name": false
+  },
+  {
+   "id": "obj.24.Torn_Page",
+   "kind": "obj",
+   "location": {
+    "grid": "F-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 24,
+    "zone_name": "ルフェーゼ野"
+   },
+   "moves": false,
+   "name_en": "Torn Page",
+   "same_name": false
+  },
+  {
+   "id": "obj.243.Faded_Footprint",
+   "kind": "obj",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 243,
+    "zone_name": "ル・ルデの庭"
+   },
+   "moves": false,
+   "name_en": "Faded Footprint",
+   "same_name": false
+  },
+  {
+   "id": "obj.25.Vortex",
+   "kind": "obj",
+   "location": {
+    "grid": "G-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 25,
+    "zone_name": "ミザレオ海岸"
+   },
+   "moves": false,
+   "name_en": "Vortex",
+   "same_name": false
+  },
+  {
+   "id": "obj.289.Crystal_Casing",
+   "kind": "obj",
+   "location": {
+    "grid": "I-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 289,
+    "zone_name": "エスカ-ル・オン"
+   },
+   "moves": false,
+   "name_en": "Crystal Casing",
+   "same_name": false
+  },
+  {
+   "id": "obj.289.Thief_s_Tracks",
+   "kind": "obj",
+   "location": {
+    "grid": "H-10",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 289,
+    "zone_name": "エスカ-ル・オン"
+   },
+   "moves": false,
+   "name_en": "Thief's Tracks",
+   "same_name": false
+  },
+  {
+   "id": "obj.62.Troll_Cache",
+   "kind": "obj",
+   "location": {
+    "grid": "L-5",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 62,
+    "zone_name": "ハルブーン"
+   },
+   "moves": false,
+   "name_en": "Troll Cache",
+   "same_name": false
+  },
+  {
+   "id": "obj.84.Shredded_Page",
+   "kind": "obj",
+   "location": {
+    "grid": "H-7",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 84,
+    "zone_name": "バタリア丘陵〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Shredded Page",
+   "same_name": false
+  },
+  {
+   "id": "obj.84.Tattered_Page",
+   "kind": "obj",
+   "location": {
+    "grid": "H-6",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 84,
+    "zone_name": "バタリア丘陵〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Tattered Page",
+   "same_name": false
+  },
+  {
+   "id": "obj.84.Torn_Page",
+   "kind": "obj",
+   "location": {
+    "grid": "G-5",
+    "map": {
+     "kind": "single"
+    },
+    "zone_id": 84,
+    "zone_name": "バタリア丘陵〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Torn Page",
+   "same_name": false
+  },
+  {
+   "id": "obj.96.Buried_Note",
+   "kind": "obj",
+   "location": {
+    "grid": "E-8",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 96,
+    "zone_name": "カルゴナルゴ城砦〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Buried Note",
+   "same_name": false
+  },
+  {
+   "id": "obj.96.Sun_Gate",
+   "kind": "obj",
+   "location": {
+    "grid": "J-8",
+    "map": {
+     "kind": "number",
+     "n": 1
+    },
+    "zone_id": 96,
+    "zone_name": "カルゴナルゴ城砦〔Ｓ〕"
+   },
+   "moves": false,
+   "name_en": "Sun Gate",
+   "same_name": false
+  }
+ ]
+}

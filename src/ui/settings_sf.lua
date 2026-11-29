@@ -567,6 +567,7 @@ local function draw_look_base(ui, name)
                 map = { 'sf.set.font_map', '地図の文字サイズ' },
                 overhead_quest = { 'sf.set.font_overhead_quest', 'アイコンのクエスト名の文字サイズ' },
                 overhead_name = { 'sf.set.font_overhead_name', 'アイコンの名前の文字サイズ' },
+                item_tip = { 'sf.set.font_item_tip', 'アイテムのツールチップの文字サイズ' },
             }
             for _, area in ipairs(settings_mod.FONT_AREAS) do
                 if S.fonts[area] == nil then S.fonts[area] = settings_mod.font_for(S, area) end
@@ -1027,6 +1028,31 @@ local function draw_notify(ui, name)
             if button(ui, name, 'n_popup_try2', t('settings.popup_try_complete'), { section = SEC, row = 'n_popup_try' }) then
                 if ui.popup_preview then ui.popup_preview('complete') end
             end
+        end },
+        -- 0.1.328〜：CatsEye独自クエスト（設計 §21-2）。受注・完了のチャットを読む・今すぐ確認（!quest）
+        { id = 'nt_catseye', title = 'CATSEYE', draw = function ()
+            S.catseye = S.catseye or { auto_read = true, site = {} }
+            toggle(ui, name, 'ce_auto', tkey(ui, 'sf.set.catseye_auto', '受注・完了のチャットを読む'), S.catseye, 'auto_read',
+                tkey(ui, 'sf.set.catseye_auto_help', 'CatsEye独自クエストの受注・完了のチャットが出たら、そのクエストを受注中・完了にします。'))
+            local cst = ui.catseye_status and ui.catseye_status() or {}
+            if button(ui, name, 'ce_check', t('catseye.check_now'),
+                { section = SEC, row = 'ce_check', small = true, disabled = cst.busy, no_form = true,
+                  info = t('catseye.check_now_help') }) then
+                if ui.catseye_check_now then ui.catseye_check_now() end
+            end
+            local line = require('src.ui.labels').catseye_status_line(t, cst)
+            if line then help(ui, line) end
+            -- 0.1.351〜：名声を公式サイトから（設計 §21-4）
+            if S.catseye.fame_auto == nil then S.catseye.fame_auto = true end
+            toggle(ui, name, 'ce_fame_auto', tkey(ui, 'sf.set.catseye_fame_auto', '名声を公式サイトから読む'), S.catseye, 'fame_auto',
+                tkey(ui, 'sf.set.catseye_fame_auto_help', 'アドオンを読み込んだときに1回、公式サイトから名声を読みます。'))
+            if button(ui, name, 'ce_fame_check', t('catseye.fame_check_now'),
+                { section = SEC, row = 'ce_fame_check', small = true, disabled = cst.fame_busy, no_form = true,
+                  info = t('catseye.fame_check_now_help') }) then
+                if ui.catseye_fame_check_now then ui.catseye_fame_check_now() end
+            end
+            local fl = require('src.ui.labels').catseye_fame_line(t, cst)
+            if fl then help(ui, fl) end
         end },
         { id = 'nt_updates', title = 'UPDATES', draw = function ()
             -- 0.1.297〜：更新の様子・今すぐ確認・前のバージョンに戻す（src/ui/update_panel_ui.lua）

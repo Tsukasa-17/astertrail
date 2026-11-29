@@ -182,8 +182,9 @@ function detail.body(ui, win, q, opts)
     -- ルート：選んだルートの手順だけ出し、ほかのルートはたたむ（切り替え・全部表示もできる）
     local routes = P.routes and P:routes(q.id) or {}
     local route = (#routes > 1) and P:chosen_route(q.id) or nil
-    st.show_all_routes = st.show_all_routes or {}
-    local show_all = st.show_all_routes[q.id] == true
+    local book = require('src.ui.book')
+    local sar = book.show_all_routes(ui)   -- 0.1.345〜：設定に残す
+    local show_all = sar[q.id] == true
     if route then
         W.colored(ui, 'accent', t('detail.route_chosen', { route = route }))
         local first_btn = true
@@ -194,14 +195,14 @@ function detail.body(ui, win, q, opts)
                 if W.button(ui, name, 'route_' .. other, t('detail.route_switch', { route = other }),
                     { section = 'route', row = 'route', small = true }) then
                     ui.request('set_route', q.id, other)
-                    st.show_all_routes[q.id] = nil
+                    book.set_show_all_routes(ui, q.id, nil)
                 end
             end
         end
         W.same(ui)
         if W.button(ui, name, 'route_all', show_all and t('detail.route_hide_others') or t('detail.route_show_all'),
             { section = 'route', row = 'route', small = true }) then
-            st.show_all_routes[q.id] = (not show_all) or nil
+            book.set_show_all_routes(ui, q.id, not show_all)
         end
     end
     local shown, hidden = 0, 0
@@ -348,7 +349,9 @@ function detail.body(ui, win, q, opts)
             local text = '・' .. labels.reward(t, r)
             if r.kind == 'item' or r.kind == 'key_item' then
                 local nm = r.name_ja or r.name_en or ''
-                local hit = W.term_line(ui, name, 'rw_' .. tostring(nm), text, CT.add({}, nm, 'item', { copy_text = nm }), {
+                -- 品の番号があれば、通常の手順の品と同じくアイコン・吹き出しを出す（CatsEye、0.1.332〜）
+                local rk = (r.key_item_id and not r.item_id) and 'key_item' or 'item'
+                local hit = W.term_line(ui, name, 'rw_' .. tostring(nm), text, CT.add({}, nm, rk, CT.reward_ids(r, { copy_text = nm })), {
                     tip = function (act)
                         if act == 'copy' then return t('tracker.copy_item') end
                     end,

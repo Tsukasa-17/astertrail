@@ -76,7 +76,7 @@ vana.encoding = vana.encoding or { from_shift_jis = function (s) return s end, t
 dofile(ROOT .. '/astertrail.lua')
 FAKE.events.load()
 local app = require('src.app')
-eq(app.VERSION, '1.1.327', 'version')
+eq(app.VERSION, '1.1.356', 'version')
 eq(addon.version, app.VERSION, 'astertrail.lua matches app.lua')
 local platform = require('src.platform.ashita')
 platform.roe_snapshot = function () return nil, 'no_memory' end
@@ -199,7 +199,7 @@ imgui.InvisibleButton = function (id, size)
 end
 local saved_add = sf.add_text
 sf.add_text = function (dl, x, y, col, s) texts[#texts + 1] = tostring(s); return saved_add(dl, x, y, col, s) end
-st.sf_em_filters_open = true
+S.eminence.sf_filters_open = true   -- 0.1.345〜：設定に移した
 eminence_sf.reset_cache()
 local ok, err = pcall(eminence_sf.book_body, ui, 'book')
 check(ok, 'book_body draws: ' .. tostring(err))

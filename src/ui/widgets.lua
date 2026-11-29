@@ -426,7 +426,7 @@ function W.link(ui, win, id, label, opts)
             pcall(item_tip.show_for_need, ui, opts.need or {
                 item_id = opts.item_id, item_ids = opts.item_ids,
                 key_item_id = opts.key_item_id, key_item_ids = opts.key_item_ids,
-                kind = kind,
+                kind = kind, augment = opts.augment,
             })
         end
     elseif opts.tooltip and hovered and imgui.SetTooltip then
@@ -496,6 +496,7 @@ local function item_link_opts(piece, base)
     if piece.item_ids then base.item_ids = piece.item_ids end
     if piece.key_item_id then base.key_item_id = piece.key_item_id end
     if piece.key_item_ids then base.key_item_ids = piece.key_item_ids end
+    if piece.augment then base.augment = piece.augment end
     if not base.need then
         local ok, item_tip = pcall(require, 'src.ui.item_tip')
         if ok and item_tip and item_tip.need_from_piece then

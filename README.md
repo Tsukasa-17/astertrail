@@ -4,7 +4,7 @@
 
 画面は日本語、クエスト名と NPC 名は英語のまま、報酬は資料の日本語名を使います。作者は Tsukasa です。
 
-**バージョン 1.1.327**（公開 β）／ データ `2026.11.20-125`
+**バージョン 1.1.356**（公開 β）／ データ `2026.11.20-125`
 
 > **CatsEyeXI の承認待ちです。** いま CatsEyeXI のスタッフに使ってよいかを確認してもらっています。承認されるまでは、CatsEyeXI での使用は控えてください。
 
@@ -70,6 +70,10 @@ Ashita v4 単体での動作は保証しません（動作保証外です）。�
   - クエスト・ミッションを受けた・終えたとき、ふわっと知らせが出て、短いファンファーレが鳴ります。音はこのアドオンのために作ったもので、ゲームやほかのアドオンの音は使いません。
   - 知らせの中で、ピン留めするかどうかを選べます（パッドでも選べます）。
   - 設定の「お知らせ」で、効果音の音量（0〜100%、10% きざみ、初期 70%）を変えたり、知らせを試しに出したりできます。
+- **CatsEye 独自のクエスト**：CatsEyeXI 独自のクエスト 82 件を、本の地域の絞り込みの「Catseye」で見られます（CatsEyeXI につないでいるときだけ出ます）。
+  - モード（ACE・CW・WEW）と所属国は、CatsEyeXI の公式サイトの公開キャラ情報から読み、そのモードで受けられないものは隠します。読めないときは全部出します。
+  - アイコンはモードの絵（ACE は緑の宝石、CW はピンク〜ラベンダーの宝石、WEW は黒猫）で、足元の輪と地図のピンの輪は専用の色です（設定で変えられます）。
+  - 受注・完了は、ゲームのチャットの「Quest Accepted」「Quest Completed」の行から合わせます。設定の「今すぐ確認」で `!quest` を打って読み直すこともできます。
 - **ゲームの記録**：受注・完了を、ゲームが持っている記録から合わせます（読むだけです）。つながるのは 1625 件で、204 件はつながりません（後述）。
 - **マイレイアウト**：窓の並べ方を保存しておけます。
   - 設定の「保存」に 5 つの枠があります。
@@ -84,7 +88,7 @@ Ashita v4 単体での動作は保証しません（動作保証外です）。�
 
 ## 入れ方と更新
 
-1. [Releases](https://github.com/Tsukasa-17/astertrail/releases) から `astertrail-ui-1.1.327.zip` などの zip を取ってきて展開し、フォルダ名が `astertrail` であることを確認します（中に `astertrail.lua` があります）。
+1. [Releases](https://github.com/Tsukasa-17/astertrail/releases) から `astertrail-ui-1.1.356.zip` などの zip を取ってきて展開し、フォルダ名が `astertrail` であることを確認します（中に `astertrail.lua` があります）。
 2. そのフォルダを `Vanacore\addons\vanacore\astertrail\` に置きます。
 3. ゲームで `/addon load astertrail vanacore` と打ちます。毎回読むときは、ほかのアドオンと同じく `boot.txt` などに `//addon load astertrail vanacore` を足します。
 4. 外すときは `/addon unload astertrail` です。
@@ -103,7 +107,7 @@ Vanacore\config\addons\astertrail\catseye_<キャラ名>\
   *.bak / backups\  自動のバックアップ
 ```
 
-`dev\` などの開発用ファイルは、ゲームで使うには不要です。（`dev\sources\` など、ほかのプロジェクトの資料やゲームのデータファイルはリポジトリに入れていません。データを作り直すスクリプトはそれらが手元にあるときだけ動きます）
+`dev\` などの開発用ファイルは、ゲームで使うには不要です。（`dev\sources\` など、ほかのプロジェクトの資料やゲームのデータファイル、CatsEye のシートの写しはリポジトリに入れていません。データを作り直すスクリプトはそれらが手元にあるときだけ動きます）
 
 ## 日本語入力（任意）
 
@@ -154,7 +158,7 @@ Vanacore\config\addons\astertrail\catseye_<キャラ名>\
 - **トラッカー**：出す、件数の上限、出し方（一覧／タブ）、そろえ、× を出す、所持の欄
 - **地図**：地図を使う
 - **アイコン**：印・名前・足元の輪・位置や色、名前のフォント・透明度、ズームに合わせた位置（試し）、名声の人の印
-- **お知らせ**：受注・完了のお知らせと効果音
+- **お知らせ**：受注・完了のお知らせと効果音、CatsEye（受注・完了のチャットを読む、今すぐ確認、名声を公式サイトから読む）
 - **操作**：パッドで画面を操作、ショートカット、ゲームのメニューとのつなぎ
 - **保存**：今すぐ保存、マイレイアウト
 - **エミネンス**：本で達成したものを隠す、など
@@ -175,14 +179,15 @@ Vanacore\config\addons\astertrail\catseye_<キャラ名>\
 - 手順ごとの進み具合は、ゲームから自動では読みません（受注・完了だけです）。
 - 名声の段階は、ゲームの数値としては読めません。名声を教えてくれる人に話すと覚えます。
 - 最後の手順をチェックしても、クエストは自動では完了になりません。
-- CatsEye 独自のクエストは入れていません。
-- アイテムを移す・売る・捨てる・渡す通信は送りません。ゲームへ送る通信は、エミネンスの「受ける」「解除」を押したときの 1 回だけです。
+- CatsEye 独自のクエストは、地図の場所（MAP・座標）がまだ分からない手順があります。分からない手順は、地図にピンが出ないことがあります。
+- アイテムを移す・売る・捨てる・渡す通信は送りません。ゲームへ送る通信は、エミネンスの「受ける」「解除」を押したときの 1 回だけです。CatsEye の「今すぐ確認」は、ふつうのチャットコマンド `!quest` を打つだけです。
+- CatsEyeXI につないでいるときだけ、CatsEyeXI の公式サイトの公開キャラ情報（`https://catseyexi.com/api/char/<キャラID>`）を、読み込んだあとに読みます（モード・所属国・名声。読むだけです）。名声を読むのは設定で止められます。
 - アップデートのお知らせがオンのとき、読み込んだあとに 1 回だけ、このリポジトリの `version.json`（https://raw.githubusercontent.com/Tsukasa-17/astertrail/main/version.json）を読みます。読むだけで、ほかの通信はしません。つながらないときは何もしません。設定の「このアドオンについて」で止められます。
 - Ashita v4 単体は動作保証外です。地図の出口や階が分からない場所では、印を置かないことがあります。
 
 ## クレジット
 
-一覧と手順の参照は、[FF11用語辞典](https://wiki.ffo.jp/) を主な資料にしています。足りないところは BG Wiki、LandSandBoat（LSB）、HorizonXI を確認しています。天の塔の地図はゲームに地図が無いため、ゲームのゾーンのデータ（DAT）の床・壁・坂の形と面の印から自分で描いた画像を同梱しています。見た目（色・線・縁の A〜O と 1〜15）は [FF11 Database](https://ff11db.sakura.ne.jp/) の地図の印象を参考にしましたが、画像やコードは使っていません。手順の文は独自に書いた短い要約で、記事の本文は含みません。Journal や Questlog のデータは使っていません。
+一覧と手順の参照は、[FF11用語辞典](https://wiki.ffo.jp/) を主な資料にしています。足りないところは BG Wiki、LandSandBoat（LSB）、HorizonXI を確認しています。CatsEye 独自のクエストは、CatsEyeXI のクエストの一覧（シート）をもとに、CatsEyeXI 日本語Wiki・BG Wiki を見て手順を書きました。天の塔の地図はゲームに地図が無いため、ゲームのゾーンのデータ（DAT）の床・壁・坂の形と面の印から自分で描いた画像を同梱しています。見た目（色・線・縁の A〜O と 1〜15）は [FF11 Database](https://ff11db.sakura.ne.jp/) の地図の印象を参考にしましたが、画像やコードは使っていません。手順の文は独自に書いた短い要約で、記事の本文は含みません。Journal や Questlog のデータは使っていません。
 
 画面の作りは YunaUI を参考にしています（コードは写していません）。**Based on YunaUI by Yunas — https://github.com/YunasXI/yunaui**
 
@@ -206,7 +211,7 @@ Copyright (C) 2026 Tsukasa
 
 > **Pending CatsEyeXI approval.** This addon is currently under review by the CatsEyeXI staff. Please do not use it on CatsEyeXI until it has been approved.
 
-Astertrail is an **unofficial** fan-made addon for Final Fantasy XI. It helps you follow quests, missions, and Eminence records in a Japanese UI (quest and NPC names stay in English). This is a public **β** release (v1.1.327, data `2026.11.20-125`). Repository: https://github.com/Tsukasa-17/astertrail (downloads on the Releases page). Author: Tsukasa.
+Astertrail is an **unofficial** fan-made addon for Final Fantasy XI. It helps you follow quests, missions, and Eminence records in a Japanese UI (quest and NPC names stay in English). This is a public **β** release (v1.1.356, data `2026.11.20-125`). Repository: https://github.com/Tsukasa-17/astertrail (downloads on the Releases page). Author: Tsukasa.
 
 It is **VanaCore only** (Ashita v4 addon format, loaded through VanaCore's compatibility layer). Place the `astertrail` folder at `Vanacore\addons\vanacore\astertrail\` and run `/addon load astertrail vanacore`. Standalone Ashita v4 is not supported (no guarantee of operation); some features need VanaCore.
 
@@ -218,7 +223,7 @@ In the book, with a pad or keys, up/down picks a heading (or a row) at the curre
 
 To update, replace the addon folder. Progress and settings stay in `Vanacore\config\addons\astertrail\catseye_<character>\`.
 
-It is not affiliated with or endorsed by Square Enix, CatsEyeXI, or VanaCore. No game assets are bundled. Maps are read from your local client DAT files at runtime (only Heaven's Tower, which has no in-game map, ships its own drawn maps). Sounds are original. Of 1829 quests and missions, 1625 can be matched to the game's records; **204 cannot** (including Campaign, TVR, and some missions).
+It is not affiliated with or endorsed by Square Enix, CatsEyeXI, or VanaCore. No game assets are bundled. Maps are read from your local client DAT files at runtime (only Heaven's Tower, which has no in-game map, ships its own drawn maps). Sounds are original. Of 1829 quests and missions, 1625 can be matched to the game's records; **204 cannot** (including Campaign, TVR, and some missions). CatsEyeXI's 82 custom quests are included separately and only appear while connected to CatsEyeXI; their mode and nation are read from the public character info on catseyexi.com (read-only).
 
 Update notice: when enabled, the addon reads this repository's `version.json` once after loading (read-only) and prints one chat line if a newer version exists. From this build, the notice can also download the release zip (`zip_url` and `sha256`) and swap the addon files without touching your progress or settings. You can turn it off in the settings.
 

@@ -52,7 +52,7 @@ end
 
 -- 文字サイズの上限は前の倍、下限と初期値はそのまま
 do
-    local want = { book = 4.0, list = 3.0, detail = 4.0, tracker = 4.0, eminence = 4.0, map = 4.0, overhead_quest = 3.2, overhead_name = 3.2 }
+    local want = { book = 4.0, list = 3.0, detail = 4.0, tracker = 4.0, eminence = 4.0, map = 4.0, overhead_quest = 3.2, overhead_name = 3.2, item_tip = 4.0 }
     local lows = { overhead_quest = 0.8, overhead_name = 0.8 }
     for _, a in ipairs(smod.FONT_AREAS) do
         local lo, hi = smod.font_range(a)

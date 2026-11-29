@@ -231,6 +231,20 @@ function platform.player()
         end
         take({ 'GetLocalPositionYaw', 'GetHeading' }, 'heading')
         out.index = idx
+        -- 0.1.353〜：キャラID（CatsEye の公式サイトの /api/char/<ID> と同じ番号）。公式 vana.game.character を先に、
+        -- 無ければ Ashita のパーティの 0 番の ServerId と、自分のエンティティの ServerId が同じときだけ使う（当てずっぽうにしない）
+        local cid
+        if ext and ext.character then
+            local cok, cname, id = pcall(ext.character)
+            if cok and id and type(cname) == 'string' and out.name and cname:lower() == out.name:lower() then cid = id end
+        end
+        if not cid then
+            local p_ok, pid = pcall(function () return party:GetMemberServerId(0) end)
+            local e_ok, eid = pcall(function () return ent:GetServerId(idx) end)
+            pid, eid = p_ok and tonumber(pid) or nil, e_ok and tonumber(eid) or nil
+            if pid and eid and pid > 0 and pid == eid then cid = pid end
+        end
+        out.char_id = cid
     end)
     if not ok then out.ready = false end
     return out
@@ -286,7 +300,30 @@ end
 
 
 -- プレイヤーのエンティティ状態（0 待機、1 戦闘、4 イベント）。読めなければ nil
+-- イベント中か（0.1.335〜、届いた 0x032〜0x034・0x037 から。src/core/event_watch）
+local event_watch = require('src.core.event_watch')
+platform.event_watch = event_watch.new()
+
+-- 読み込み直したときは、最後に届いた 0x037 から一度だけ始める（イベントの途中で読み込んでも消せるように）
+local event_seeded = false
+local function seed_event_watch()
+    if event_seeded then return end
+    event_seeded = true
+    if not (ext and ext.last_packet) then return end
+    local ok, d = pcall(ext.last_packet, true, event_watch.STATUS_PACKET)
+    if ok and type(d) == 'string' and platform.event_watch.server_status == nil then
+        pcall(event_watch.on_packet, platform.event_watch, event_watch.STATUS_PACKET, d, platform.time())
+    end
+end
+
+function platform.event_by_packet()
+    seed_event_watch()
+    return event_watch.active(platform.event_watch)
+end
+
 function platform.self_status()
+    -- 0.1.335：サーバーの知らせでイベント中なら 4（vana.game.self の status は 0 のままのことがある）
+    if platform.event_by_packet() then return 4 end
     if ext and ext.self_status then
         local ok, s = pcall(ext.self_status)
         if ok and type(s) == 'number' then return s end
@@ -1580,6 +1617,14 @@ end
 -- 名前が出ない相手を、本体の世界座標に公式 vana.world.place で置く。
 -- 裏で一回だけ読む（アップデートのお知らせ用）。VanaCore の vana.http があるときだけ。
 -- Ashita だけの環境では読まない（同梱の LuaSocket は読み終わるまでゲームを止めるため使わない）。
+-- 0.1.353〜：つないでいるサーバーの名前（VanaCore の vana.game.server().name）。分からなければ nil
+function platform.server_name()
+    if not ext or not ext.server_name then return nil end
+    local ok, n = pcall(ext.server_name)
+    if ok and type(n) == 'string' and n ~= '' then return n end
+    return nil
+end
+
 function platform.http_get(url, cb)
     if not ext or not ext.http_get then return false end
     local ok, r = pcall(ext.http_get, url, cb)
@@ -1716,7 +1761,7 @@ function platform.reload_icons()
     pcall(platform.clear_name_marks)
     local out = { user = {}, example = {} }
     for _, role in ipairs({ 'main', 'sub', 'repeat', 'unavailable', 'progress', 'blocked', 'complete',
-                            'talk', 'hunt', 'examine', 'guard', 'fame' }) do
+                            'talk', 'hunt', 'examine', 'guard', 'fame', 'ce_ace', 'ce_cw', 'ce_wew' }) do
         local ok, src = pcall(ext.mark_source, role)
         local list = (ok and src == 'user') and out.user or out.example
         list[#list + 1] = role .. '.png'
@@ -2310,6 +2355,11 @@ function platform.start(the_app)
     platform.packet_hooked = pcall(ev.register, 'packet_in', 'astertrail_packet_in', function (e)
         if not app or type(e) ~= 'table' or e.injected then return end
         local id = tonumber(e.id)
+        -- 0.1.335〜：イベントの始まり（0x032〜0x034）・自分の状態（0x037）・エリアの出入り（0x00A・0x00B）
+        if event_watch.START[id] or id == event_watch.STATUS_PACKET or id == 0x00A or id == 0x00B then
+            pcall(event_watch.on_packet, platform.event_watch, id, e.data, platform.time())
+            return
+        end
         -- 所持の変わり目（0.1.184〜）：0x01C 入れ物の大きさ・0x01D 読み終わり・0x01E/0x01F/0x020 品・0x055 だいじなもの
         if INV_PACKETS[id] then
             if app.on_inventory_packet then pcall(app.on_inventory_packet, id) end

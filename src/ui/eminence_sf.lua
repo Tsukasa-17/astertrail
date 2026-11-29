@@ -707,10 +707,13 @@ function eminence_sf.book_body(ui, name)
     end
 
     local st = ui.state
-    local filters_on = st.sf_em_filters_open == true
+    -- 0.1.345〜：絞り込みの欄を開いているかは設定（キャラごと）に残す
+    local SE = ui.settings.eminence
+    local filters_on = SE.sf_filters_open == true
     if chip(ui, name, 'em_filters', t('sf.filter'), filters_on, t('book.show_tip'), { scale = 0.80, bold = true, pad_x = 10, pad_y = 4 }) then
-        st.sf_em_filters_open = not filters_on
-        filters_on = st.sf_em_filters_open
+        SE.sf_filters_open = not filters_on
+        filters_on = SE.sf_filters_open
+        if ui.mark_settings_dirty then ui.mark_settings_dirty() end
     end
     imgui.SameLine(0, 8)
 

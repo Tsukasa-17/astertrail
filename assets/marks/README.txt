@@ -21,6 +21,9 @@ Astertrail - 自分のアイコン / Your own icons
   examine.png      調べる場所
   guard.png        ゲートガード
   fame.png         名声を教えてくれる人
+  ce_ace.png       CatsEye のクエスト（ACE のとき。ce_ace_progress.png など _状態 付きは右下に状態の札）
+  ce_cw.png        CatsEye のクエスト（CW のとき）
+  ce_wew.png       CatsEye のクエスト（WEW のとき）
 
   NPCなどの横のアイコンに絵を使うのは VanaCore のときだけです。
   本・トラッカーの小さなアイコンや、設定・コンパス・トラッカー・エミネンスのボタンの絵はプログラムで描いているので、

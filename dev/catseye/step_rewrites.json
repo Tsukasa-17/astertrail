@@ -1,0 +1,3906 @@
+{
+ "rule_ja": "CatsEye独自クエストの手順の書き直し（0.1.333〜、t1036u/t1037u）。1 手順 1 動作。at=「Zone|マス目|地図番号」、who=「npc:/obj:/mob:名前」、trade=渡す品と数、{品の日本語名}=品の言葉。名前・場所は出典（各クエストの sources_ja）で確かめたものだけ。確かめられないものは書かない（推測しない）。",
+ "quests": {
+  "Featherweight": {
+   "sources_ja": "BG Wiki CatsEyeXI_Systems/Quests・seesaawiki catseyejp「クエスト」",
+   "steps": [
+    {
+     "t": "Castle Oztroja の北の中庭の2階へ行き、Yagudo Outlaw に話しかける。",
+     "at": "Castle Oztroja|I-9",
+     "who": "npc:Yagudo Outlaw",
+     "note": "Wiki の道順：Map 2 の F の出口。日本時間0時をすぎるたびに再受注できる。"
+    },
+    {
+     "t": "{七結節のキープス}と{十三結節のキープス}を1つずつ手に入れる（初回だけ）。"
+    },
+    {
+     "t": "Yagudo Outlaw に{七結節のキープス}と{十三結節のキープス}をトレードする。Meriphataud Mountains の Yagudo Arena に入れるようになる。",
+     "who": "npc:Yagudo Outlaw",
+     "trade": [
+      [
+       "七結節のキープス",
+       1
+      ],
+      [
+       "十三結節のキープス",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Yagudo Outlaw に{獣人銀貨}を4枚トレードして、戦いの受付をする（500ギルがもらえる）。",
+     "who": "npc:Yagudo Outlaw",
+     "trade": [
+      [
+       "獣人銀貨",
+       4
+      ]
+     ],
+     "note": "入場のたびに必要。"
+    },
+    {
+     "t": "Meriphataud Mountains (K-8) の Yagudo Arena へ行き、光る場所を調べて戦いを始める。",
+     "at": "Meriphataud Mountains|K-8",
+     "note": "Lv50制限。アライアンスで戦える。"
+    },
+    {
+     "t": "わいたNM 3体（毎回ランダム）をすべて倒す。",
+     "at": "Meriphataud Mountains|K-8"
+    },
+    {
+     "t": "光る場所をもう一度調べて coffer を出し、報酬を受け取る。",
+     "at": "Meriphataud Mountains|K-8"
+    }
+   ]
+  },
+  "Rock Cooking": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Oldton Movalpolos (E-5) の Dusty Footprint を調べる。",
+     "at": "Oldton Movalpolos|E-5",
+     "who": "obj:Dusty Footprint"
+    },
+    {
+     "t": "Dusty Footprint に{獣人貨}を12枚トレードするとクエスト完了。",
+     "who": "obj:Dusty Footprint",
+     "trade": [
+      [
+       "獣人貨",
+       12
+      ]
+     ],
+     "note": "支払いは初回だけ。"
+    },
+    {
+     "t": "以後は{火成岩}を持っていくと、Smolderoq が焼いて中の宝石を取り出してくれる。",
+     "note": "Smolderoq の場所は Wiki に書かれていない。"
+    }
+   ]
+  },
+  "Thread Bare": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Metalworks の Presidential Aide's Office（President's Office の右隣）にいる Mathias に話しかける。",
+     "at": "Metalworks|I-9",
+     "who": "npc:Mathias"
+    },
+    {
+     "t": "Mathias にもう一度話しかけ、\"For the Republic!\" を選ぶ。",
+     "who": "npc:Mathias"
+    },
+    {
+     "t": "Crawlers' Nest の Map 1 (J-9) にある Vantage Point を調べる。",
+     "at": "Crawlers' Nest|J-9|1",
+     "who": "obj:Vantage Point"
+    },
+    {
+     "t": "Mathias に戻って報酬（{草刈鎌}x12）をもらう。Crawlers' Nest で収穫ができるようになる。",
+     "who": "npc:Mathias"
+    }
+   ]
+  },
+  "Clink to the Past": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Nashmau (H-7) の Dadaroon に話しかける。",
+     "at": "Nashmau|H-7",
+     "who": "npc:Dadaroon"
+    },
+    {
+     "t": "{アーモンド}を12個集める。",
+     "note": "Nashmau の北の出口を出た所の Marsh Murre が落とす。"
+    },
+    {
+     "t": "Dadaroon に{アーモンド}を12個トレードする。",
+     "who": "npc:Dadaroon",
+     "trade": [
+      [
+       "アーモンド",
+       12
+      ]
+     ]
+    },
+    {
+     "t": "Aht Urhgan Whitegate (G-9) の Ugrihd から{アトルガン黄金貨}を5枚買う。",
+     "at": "Aht Urhgan Whitegate|G-9",
+     "who": "npc:Ugrihd",
+     "note": "1枚につき 皇国軍戦績 1000。"
+    },
+    {
+     "t": "Dadaroon に{アトルガン黄金貨}を5枚トレードするとクエスト完了。アトルガンで発掘ができるようになる。",
+     "who": "npc:Dadaroon",
+     "trade": [
+      [
+       "アトルガン黄金貨",
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  "Broken Bones": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Fort Karugo-Narugo [S] の外は MAP 1）",
+   "steps": [
+    {
+     "t": "Mhaura (G-9) の Felyna に話しかける。",
+     "at": "Mhaura|G-9",
+     "who": "npc:Felyna"
+    },
+    {
+     "t": "Fort Karugo-Narugo [S] へ行き、砦に入って西の出口から出る。",
+     "at": "Fort Karugo-Narugo [S]"
+    },
+    {
+     "t": "Map 1 の (E-8) の南の端の崖の、いちばん北の所まで走る。",
+     "at": "Fort Karugo-Narugo [S]|E-8|1"
+    },
+    {
+     "t": "Buried Note を調べて、crumpled note（日本語名未確認）を受け取る。",
+     "at": "Fort Karugo-Narugo [S]|E-8|1",
+     "who": "obj:Buried Note"
+    },
+    {
+     "t": "Mhaura の Felyna に戻るとクエスト完了（報酬は{ローズハープ}）。Labyrinth of Onzozo で掘り出しができるようになる。",
+     "who": "npc:Felyna"
+    }
+   ]
+  },
+  "Here Be Dragons": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_here_be_dragons.lua（Miner's Helmet・Ore Melter の名前）",
+   "steps": [
+    {
+     "t": "Selbina の Shepherd's Muster の中にいる Khartes に話しかける。",
+     "at": "Selbina|I-9",
+     "who": "npc:Khartes"
+    },
+    {
+     "t": "Cape Teriggan の境目から Gustav Tunnel へ入る。",
+     "at": "Gustav Tunnel"
+    },
+    {
+     "t": "Gustav Tunnel (D-11) の Miner's Helmet を調べる。Wyvern のNM Ore Melter がわく。",
+     "at": "Gustav Tunnel|D-11",
+     "who": "obj:Miner's Helmet",
+     "note": "戦闘にレベル制限はない（Lv60なら楽）。HPは約1250。"
+    },
+    {
+     "t": "Ore Melter を倒す。",
+     "at": "Gustav Tunnel|D-11",
+     "who": "mob:Ore Melter"
+    },
+    {
+     "t": "Selbina の Khartes に戻るとクエスト完了。",
+     "who": "npc:Khartes"
+    },
+    {
+     "t": "Provenance の Crystal Guide に話しかけると、Gustav Tunnel で採掘ができるようになる。"
+    }
+   ]
+  },
+  "Goblin's Gambit": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Oldton Movalpolos (G-8) の Bagatrix に話しかける。",
+     "at": "Oldton Movalpolos|G-8",
+     "who": "npc:Bagatrix",
+     "note": "毎日（日本時間0時）再受注できる。詳しくは CatsEyeXI Content/Crystal Warrior のページ。"
+    },
+    {
+     "t": "Bagatrix に{獣人金貨}を4枚トレードして戦いを始める。",
+     "who": "npc:Bagatrix",
+     "trade": [
+      [
+       "獣人金貨",
+       4
+      ]
+     ],
+     "note": "パーティの1人がトレードすれば始まる。トレードしなかった人は報酬として{ランペール戦記}を受け取る。"
+    },
+    {
+     "t": "ゴブリン2体（WHM と BST）とペットのコウモリを倒す。",
+     "note": "おすすめの順番：Bat → BST (Hog) → WHM (Long)。WHM は Benediction と Cure VI を使い、Silence と Sleep が効く。BST は charm も再召喚もせず、Sleep が効く。全員がデバフのダイスを使うので、Divine Waltz / Curaga で起こせるようにしておく。"
+    },
+    {
+     "t": "Bagatrix にもう一度話しかけ、3つの宝箱から1つ選んで報酬を受け取る。",
+     "who": "npc:Bagatrix",
+     "note": "中身はヴァナ・ディール日ごとに変わる（魔法のスクロール／フェイスの盟／からくりのアタッチメントの箱。どれもオーグメント武器などが入る）。"
+    }
+   ]
+  },
+  "Finding Nemosyne": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Lower Jeuno の Waag-Deeg's Magic shop にいる Letheb に2回話しかけ、頼みを受ける。",
+     "at": "Lower Jeuno|H-9",
+     "who": "npc:Letheb"
+    },
+    {
+     "t": "Dragon's Aery (G-7) で水を集める。",
+     "at": "Dragon's Aery|G-7",
+     "note": "最初の池の部屋より先へ行かないこと（行くと最初からやり直し）。"
+    },
+    {
+     "t": "Letheb に戻って報酬を受け取る。",
+     "who": "npc:Letheb"
+    },
+    {
+     "t": "以後は Upper Jeuno の大聖堂にいる Nemosyne が使える。",
+     "at": "Upper Jeuno"
+    }
+   ]
+  },
+  "Digging Up Dirt": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Lower Jeuno (I-7) の Tenshodo の受付にいる Sebastian に話しかける。",
+     "at": "Lower Jeuno|I-7",
+     "who": "npc:Sebastian"
+    },
+    {
+     "t": "Balga's Dais（Giddeus から入る）の BCNM の部屋へ行き、部屋に隠れている Dirt を調べる。",
+     "at": "Balga's Dais",
+     "who": "obj:Dirt"
+    },
+    {
+     "t": "Lower Jeuno の Sebastian に戻る。",
+     "who": "npc:Sebastian"
+    },
+    {
+     "t": "Waughroon Shrine（Palborough Mines から入る）の BCNM の部屋へ行き、部屋に隠れている Dirt を調べる。",
+     "at": "Waughroon Shrine",
+     "who": "obj:Dirt"
+    },
+    {
+     "t": "Lower Jeuno の Sebastian に戻る。",
+     "who": "npc:Sebastian"
+    },
+    {
+     "t": "Horlais Peak（Ghelsba から入る）の BCNM の部屋へ行き、部屋に隠れている Dirt を調べる。",
+     "at": "Horlais Peak",
+     "who": "obj:Dirt"
+    },
+    {
+     "t": "Lower Jeuno の Sebastian に戻るとクエスト完了。",
+     "who": "npc:Sebastian"
+    },
+    {
+     "t": "以後は Lower Jeuno (J-7) の Domenic に話しかけると、Ghelsba Outpost・Horlais Peak・Waughroon Shrine・Balga's Dais・Qu'Bia Arena の BCNM へテレポートできる。",
+     "at": "Lower Jeuno|J-7",
+     "who": "npc:Domenic"
+    }
+   ]
+  },
+  "Up, Up and Away": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Lower Delkfutt's Tower の1階、C の扉へ向かう通路にいる Disarmed Knight に話しかける。",
+     "at": "Lower Delkfutt's Tower|E-10|1",
+     "who": "npc:Disarmed Knight",
+     "note": "階段は上らない。"
+    },
+    {
+     "t": "Upper Delkfutt's Tower の Map 1、10階 (I-9) の部屋（NM Porphyrion とエレベーターがある部屋）へ行く。",
+     "at": "Upper Delkfutt's Tower|I-9|1",
+     "note": "エレベーターを使うなら、上がる前にフェイスを呼んでおける。"
+    },
+    {
+     "t": "その部屋で training supplies（訓練の物資）を見つけて調べる。",
+     "at": "Upper Delkfutt's Tower|I-9|1",
+     "note": "secret chest の裏にあることがある。"
+    },
+    {
+     "t": "Disarmed Knight に戻って話しかけるとクエスト完了（報酬は{イカロスウィング}）。以後 Emilia の Outpost テレポートが使える。",
+     "who": "npc:Disarmed Knight"
+    }
+   ]
+  },
+  "Boxed Up": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Northern San d'Oria (E-3) の Rusty Hammer に話しかける。",
+     "at": "Northern San d'Oria|E-3",
+     "who": "npc:Rusty Hammer"
+    },
+    {
+     "t": "{フェニックスの尾}・{マホガニー原木}・{ローズウッド原木}・{エボニー原木}を1つずつ集める。",
+     "note": "どれも Bibiki Bay で伐採できる（独自の HELM）。"
+    },
+    {
+     "t": "Rusty Hammer に4つの品をトレードする。Carpenters' Landing の崩れた橋の隣にある曲がった幹を持ってくるよう頼まれる。",
+     "who": "npc:Rusty Hammer",
+     "trade": [
+      [
+       "フェニックスの尾",
+       1
+      ],
+      [
+       "マホガニー原木",
+       1
+      ],
+      [
+       "ローズウッド原木",
+       1
+      ],
+      [
+       "エボニー原木",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Jugner Forest の西 (E-6) の入口から Carpenters' Landing へ入る。",
+     "at": "Jugner Forest|E-6"
+    },
+    {
+     "t": "Carpenters' Landing (G-9) の Crooked Trunk を調べると、Treant との戦いになる。",
+     "at": "Carpenters' Landing|G-9",
+     "who": "obj:Crooked Trunk",
+     "note": "Lv40制限。少人数のパーティで。"
+    },
+    {
+     "t": "Treant を倒し、Crooked Trunk をもう一度調べる。",
+     "who": "obj:Crooked Trunk"
+    },
+    {
+     "t": "Northern San d'Oria の Rusty Hammer に戻るとクエスト完了（3000ギル）。Ephemeral Box が使えるようになる。",
+     "who": "npc:Rusty Hammer"
+    }
+   ]
+  },
+  "Gobbie Travels": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Lower Jeuno の Muckvix's Junk Shop の中にいる Portalix に話しかける。",
+     "at": "Lower Jeuno|H-9",
+     "who": "npc:Portalix"
+    },
+    {
+     "t": "Meriphataud Mountains の Yagudo から{星彩の欠片}を手に入れる。",
+     "at": "Meriphataud Mountains"
+    },
+    {
+     "t": "Pashhow Marshlands の Quadav から{月光の欠片}を手に入れる。",
+     "at": "Pashhow Marshlands"
+    },
+    {
+     "t": "Jugner Forest の Orc から{日光の欠片}を手に入れる。",
+     "at": "Jugner Forest"
+    },
+    {
+     "t": "3つを持って Portalix に戻るとクエスト完了（報酬は{ゴブリンパイ}）。Portalix と Mythrix のテレポート（Beadeaux・Castle Oztroja・Davoi）が使える。",
+     "who": "npc:Portalix",
+     "trade": [
+      [
+       "星彩の欠片",
+       1
+      ],
+      [
+       "月光の欠片",
+       1
+      ],
+      [
+       "日光の欠片",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "Out of Stock": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Port Bastok (K-13) の Shady Dealer に話しかける。",
+     "at": "Port Bastok|K-13",
+     "who": "npc:Shady Dealer",
+     "note": "どの Curio Vendor Moogle の所でも受けられる。Rhapsodies of Vana'diel で白・紅のラプソディを持っていれば、このクエストは要らない。"
+    },
+    {
+     "t": "Shady Dealer に{火打石}を12個トレードする。",
+     "who": "npc:Shady Dealer",
+     "trade": [
+      [
+       "火打石",
+       12
+      ]
+     ]
+    },
+    {
+     "t": "Shady Dealer にもう一度話しかける。",
+     "who": "npc:Shady Dealer"
+    },
+    {
+     "t": "Shady Dealer に{甲虫の甲殻}を1個トレードする。",
+     "who": "npc:Shady Dealer",
+     "trade": [
+      [
+       "甲虫の甲殻",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Shady Dealer にもう一度話しかける。",
+     "who": "npc:Shady Dealer"
+    },
+    {
+     "t": "Shady Dealer に{銅鉱}を1個トレードするとクエスト完了。Curio Vendor Moogle の品が買える。",
+     "who": "npc:Shady Dealer",
+     "trade": [
+      [
+       "銅鉱",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "Near Death Experience": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Tavnazian Safehold の上の出口は MAP 2）",
+   "steps": [
+    {
+     "t": "Tavnazian Safehold (I-5) の上の出口から Lufaise Meadows へ出る（Survival Guide・Outpost のワープでもよい）。",
+     "at": "Tavnazian Safehold|I-5|2",
+     "note": "Lufaise Meadows に入るには CoP 1-3「母なる石」のクリアが必要。"
+    },
+    {
+     "t": "Lufaise Meadows (E-8) の Andrus に話しかける。なくしたページを探すよう頼まれる。",
+     "at": "Lufaise Meadows|E-8",
+     "who": "npc:Andrus",
+     "note": "1枚見つけるたびに Andrus に戻る必要はない。"
+    },
+    {
+     "t": "(F-7) の木の塔の上にある Torn Page を調べる（1枚目）。",
+     "at": "Lufaise Meadows|F-7",
+     "who": "obj:Torn Page"
+    },
+    {
+     "t": "(G-6) の小屋にある Tattered Page を調べる（2枚目）。",
+     "at": "Lufaise Meadows|G-6",
+     "who": "obj:Tattered Page"
+    },
+    {
+     "t": "潟のいちばん東 (I-8) にある Shredded Page を調べる（3枚目）。Bugard のNM Megalomaniac がわく。",
+     "at": "Lufaise Meadows|I-8",
+     "who": "obj:Shredded Page",
+     "note": "Lv60シンクの戦い。始まるとフェイスは消える。強化は引き継がれる。"
+    },
+    {
+     "t": "Megalomaniac を倒す。",
+     "at": "Lufaise Meadows|I-8",
+     "who": "mob:Megalomaniac"
+    },
+    {
+     "t": "Andrus に戻るとクエスト完了（5,000ギル）。Lower Jeuno の EXP Guide が使える。",
+     "who": "npc:Andrus"
+    }
+   ]
+  },
+  "Blast to the Past": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Batallia Downs [S] (H-5) の Ash に話しかける。なくしたページを探すよう頼まれる。",
+     "at": "Batallia Downs [S]|H-5",
+     "who": "npc:Ash",
+     "note": "近くの Lv60 以上のゴブリンに注意。1枚見つけるたびに Ash に戻る必要はない。 開始 NPC の欄では (G-5)、手順とシートでは (H-5)。ここは (H-5) にしている（未確認）。"
+    },
+    {
+     "t": "西の (G-5) にある Torn Page を調べる（1枚目）。",
+     "at": "Batallia Downs [S]|G-5",
+     "who": "obj:Torn Page"
+    },
+    {
+     "t": "南の (H-6)、道が交わる所のすぐ北にある Tattered Page を調べる（2枚目）。",
+     "at": "Batallia Downs [S]|H-6",
+     "who": "obj:Tattered Page"
+    },
+    {
+     "t": "南の (H-7) のマスの下のほうにある Shredded Page を調べる（3枚目）。Cockatrice のNM Assassin Coq がわく。",
+     "at": "Batallia Downs [S]|H-7",
+     "who": "obj:Shredded Page",
+     "note": "Lv60シンクの戦い。始まるとフェイスは消える。強化は引き継がれる。"
+    },
+    {
+     "t": "Assassin Coq を倒す。",
+     "at": "Batallia Downs [S]|H-7",
+     "who": "mob:Assassin Coq"
+    },
+    {
+     "t": "Ash に戻るとクエスト完了（5,000ギル）。Ru'Lude Gardens の EXP Guide (S) が使える。",
+     "who": "npc:Ash"
+    }
+   ]
+  },
+  "A Crystal Prelude (San d'Oria)": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（この先の手順は Wiki に無い）",
+   "steps": [
+    {
+     "t": "East Ronfaure から King Ranperre's Tomb に入る。",
+     "at": "King Ranperre's Tomb"
+    },
+    {
+     "t": "(J-6) の中央の東側の隅に立っている Robineaux に話しかける。",
+     "at": "King Ranperre's Tomb|J-6",
+     "who": "npc:Robineaux",
+     "note": "この先の手順は Wiki に書かれていない（未確認）。"
+    }
+   ]
+  },
+  "Ring Around the Roses": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_ring_around_the_roses.lua（Flower Bed の名前）",
+   "steps": [
+    {
+     "t": "Southern San d'Oria (M-8) の Aeolia に話しかける。",
+     "at": "Southern San d'Oria|M-8",
+     "who": "npc:Aeolia"
+    },
+    {
+     "t": "Northern San d'Oria (I-8) の噴水の隣にある Flower Bed（花壇）を調べる。",
+     "at": "Northern San d'Oria|I-8",
+     "who": "obj:Flower Bed"
+    },
+    {
+     "t": "Aeolia に戻ると報酬（{サンドリアリング}）がもらえる。",
+     "who": "npc:Aeolia"
+    }
+   ]
+  },
+  "Hungry Customer": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_hungry_customer.lua",
+   "steps": [
+    {
+     "t": "Southern San d'Oria の宿屋 Lion Springs の中にいる Couquillard に話しかける。",
+     "at": "Southern San d'Oria|K-6",
+     "who": "npc:Couquillard"
+    },
+    {
+     "t": "Couquillard に{野兎の肉}を3個トレードする（500ギル）。",
+     "who": "npc:Couquillard",
+     "trade": [
+      [
+       "野兎の肉",
+       3
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "In Sheep's Clothing": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_in_sheeps_clothing.lua",
+   "steps": [
+    {
+     "t": "Northern San d'Oria (C-9) の Chilly Wolf に話しかける。",
+     "at": "Northern San d'Oria|C-9",
+     "who": "npc:Chilly Wolf"
+    },
+    {
+     "t": "Chilly Wolf に{大羊の毛皮}を3枚トレードする（250ギル）。",
+     "who": "npc:Chilly Wolf",
+     "trade": [
+      [
+       "大羊の毛皮",
+       3
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "Hatchet Job": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_hatchet_job.lua",
+   "steps": [
+    {
+     "t": "{野兎のグリル}を1個用意する（{野兎の塩焼き}とまちがえないこと）。",
+     "note": "Port San d'Oria の Rusty Anchor にいる Antreneau に{野兎の肉}を5個トレードするクエストでも手に入る。"
+    },
+    {
+     "t": "East Ronfaure (I-7) の北西の隅、木の裏にいる Aesculian に話しかける。",
+     "at": "East Ronfaure|I-7",
+     "who": "npc:Aesculian"
+    },
+    {
+     "t": "Aesculian に{野兎のグリル}をトレードする（{まさかり}x36）。",
+     "who": "npc:Aesculian",
+     "trade": [
+      [
+       "野兎のグリル",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Provenance の Crystal Guide book に話しかけて{フィールドチュニカ}を受け取る。",
+     "note": "Mining My Business と Reaping Rewards も終えているときだけ受け取れる。"
+    }
+   ]
+  },
+  "Fleeing Daylight": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_fleeing_daylight.lua",
+   "steps": [
+    {
+     "t": "Northern San d'Oria の Phoenix Perch Inn の中にいる Tenebraux に話しかける。",
+     "at": "Northern San d'Oria|F-8",
+     "who": "npc:Tenebraux"
+    },
+    {
+     "t": "Leech から{鳥の血}を6個手に入れる。"
+    },
+    {
+     "t": "Tenebraux に{鳥の血}を6個トレードする（報酬は{ディアガ}）。",
+     "who": "npc:Tenebraux",
+     "trade": [
+      [
+       "鳥の血",
+       6
+      ]
+     ]
+    }
+   ]
+  },
+  "On Guard": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（On Guard の手順は Wiki に無い。必要な品だけ書かれている）",
+   "steps": [
+    {
+     "t": "Northern San d'Oria の出口3から行ける見張り塔（West Ronfaure (H-5)）の Somnelius に話しかける。",
+     "at": "West Ronfaure|H-5",
+     "who": "npc:Somnelius"
+    },
+    {
+     "t": "Somnelius に{ネムリタケ}を2個持っていく（報酬は{拳法着}）。",
+     "who": "npc:Somnelius",
+     "trade": [
+      [
+       "ネムリタケ",
+       2
+      ]
+     ],
+     "note": "Wiki の必要条件の品。渡し方は Wiki に書かれていない。"
+    },
+    {
+     "t": "【On Watch】Somnelius にもう一度話しかける。",
+     "who": "npc:Somnelius"
+    },
+    {
+     "t": "West Ronfaure (F-5) の坂道で光っている Orcish Marking を調べる。Lv10に制限され、NM Orcish Watcher がわく。",
+     "at": "West Ronfaure|F-5",
+     "who": "obj:Orcish Marking",
+     "note": "Arm Block を使う。HPは約170。育った MNK/THF なら Hundred Fists なしでもソロできる。"
+    },
+    {
+     "t": "Orcish Watcher を倒す。",
+     "at": "West Ronfaure|F-5",
+     "who": "mob:Orcish Watcher"
+    },
+    {
+     "t": "Orcish Marking をもう一度調べる。",
+     "who": "obj:Orcish Marking"
+    },
+    {
+     "t": "Somnelius に戻ると報酬（{ブラスサイフォス}）がもらえる。",
+     "who": "npc:Somnelius"
+    }
+   ]
+  },
+  "Counting Lost Sheep": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Southern San d'Oria (E-7) の Frerehn に話しかける（East Ronfaure の騒ぎを調べる）。",
+     "at": "Southern San d'Oria|E-7",
+     "who": "npc:Frerehn"
+    },
+    {
+     "t": "East Ronfaure (J-6) の Wool Clump を調べる。",
+     "at": "East Ronfaure|J-6",
+     "who": "obj:Wool Clump"
+    },
+    {
+     "t": "East Ronfaure (G-8〜G-9) の Wool Clump を調べる。",
+     "at": "East Ronfaure|G-8"
+    },
+    {
+     "t": "East Ronfaure (J-10) の Wool Clump を調べる。犬のNM Faarwulv がわく。",
+     "at": "East Ronfaure|J-10"
+    },
+    {
+     "t": "Faarwulv を倒す（レベル制限なし。HPは180未満）。",
+     "at": "East Ronfaure|J-10",
+     "who": "mob:Faarwulv"
+    },
+    {
+     "t": "Frerehn に戻ると報酬（{クロスボウ}・600ギル）がもらえる。",
+     "who": "npc:Frerehn"
+    }
+   ]
+  },
+  "Staying Afloat": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_staying_afloat.lua",
+   "steps": [
+    {
+     "t": "Northern San d'Oria (F-6) の Archimedes に話しかける。",
+     "at": "Northern San d'Oria|F-6",
+     "who": "npc:Archimedes"
+    },
+    {
+     "t": "West Ronfaure か East Ronfaure で伐採かチョコボ掘りをして{どんぐり}を12個集める。"
+    },
+    {
+     "t": "Archimedes に{どんぐり}を12個トレードする（800ギル）。",
+     "who": "npc:Archimedes",
+     "trade": [
+      [
+       "どんぐり",
+       12
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "Rambling Around": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_rambling_around.lua（Ram Wool・Wild Ram の名前）",
+   "steps": [
+    {
+     "t": "Southern San d'Oria の Rosel's Armour の中にいる Glenda に2回話しかけ、クエストを受ける。",
+     "at": "Southern San d'Oria|K-8",
+     "who": "npc:Glenda"
+    },
+    {
+     "t": "West Ronfaure の南 (H-11) で光っている Ram Wool を調べる。Wild Ram がわく。",
+     "at": "West Ronfaure|H-11",
+     "who": "obj:Ram Wool",
+     "note": "夜は音に反応する Tainted Hound に注意。"
+    },
+    {
+     "t": "Wild Ram を倒す（レベル制限なし。HPは約474、Great Bleat を使う）。",
+     "at": "West Ronfaure|H-11",
+     "who": "mob:Wild Ram"
+    },
+    {
+     "t": "Glenda に戻ると報酬（1500ギル）がもらえる。",
+     "who": "npc:Glenda"
+    },
+    {
+     "t": "【Rambling Around II】Glenda に{ラノリン}を2個トレードする（1800ギル）。",
+     "who": "npc:Glenda",
+     "trade": [
+      [
+       "ラノリン",
+       2
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "Saving My Hide": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Southern San d'Oria (D-8) の Leathercrafters' Guild のバルコニーにいる Alutanie に2回話しかける（チャットに Quest Accepted と出る）。",
+     "at": "Southern San d'Oria|D-8",
+     "who": "npc:Alutanie"
+    },
+    {
+     "t": "Jugner Forest (I-6) の湖のほとりの Tiger Tracks を調べ、「はい」を選んで戦いを始める。Greater Tiger がわく。",
+     "at": "Jugner Forest|I-6",
+     "who": "obj:Tiger Tracks",
+     "note": "レベル制限なし。フェイスも使える。"
+    },
+    {
+     "t": "Greater Tiger を倒す（HPは約500）。",
+     "at": "Jugner Forest|I-6",
+     "who": "mob:Greater Tiger"
+    },
+    {
+     "t": "Tiger Tracks をもう一度調べて、a hide of the greater tiger を受け取る。",
+     "who": "obj:Tiger Tracks"
+    },
+    {
+     "t": "Alutanie に戻ると報酬（{リザードベルト}）がもらえる。",
+     "who": "npc:Alutanie"
+    }
+   ]
+  },
+  "A Matter of Trust (San d'Oria)": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Port San d'Oria の Rusty Anchor の中 (G-8) にいる Keenajaques に話しかける。",
+     "at": "Port San d'Oria|G-8",
+     "who": "npc:Keenajaques"
+    },
+    {
+     "t": "La Theine Plateau (L-8〜L-9) の Crag of Holla の裏にある cermet の建物で Crystal Anomaly を調べ、選択肢を選んで戦いを始める。",
+     "at": "La Theine Plateau|L-8",
+     "who": "obj:Crystal Anomaly",
+     "note": "Lv10シンク。"
+    },
+    {
+     "t": "Crystal Weapon を倒す（HPは約265）。",
+     "at": "La Theine Plateau|L-8",
+     "who": "mob:Crystal Weapon"
+    },
+    {
+     "t": "Crystal Anomaly をもう一度調べてイベントを見る。",
+     "who": "obj:Crystal Anomaly"
+    },
+    {
+     "t": "Keenajaques に戻ると、フェイスの枠1つとフェイス：クリルラ・{グローブ}がもらえる。",
+     "who": "npc:Keenajaques"
+    },
+    {
+     "t": "【A Matter of Trust II】Keenajaques にもう一度話しかける。",
+     "who": "npc:Keenajaques"
+    },
+    {
+     "t": "La Theine Plateau (F-7) から Ordelle's Caves に入り、Map 1 の (I-3) にいる Vertiumaix を探す。",
+     "at": "Ordelle's Caves|I-3|1",
+     "who": "npc:Vertiumaix"
+    },
+    {
+     "t": "フェイスを出して戦える状態で Vertiumaix に話しかける。ゴブリンの Snoring Somatix がわく。",
+     "who": "npc:Vertiumaix"
+    },
+    {
+     "t": "Snoring Somatix を倒す（HPは約400）。",
+     "at": "Ordelle's Caves|I-3|1",
+     "who": "mob:Snoring Somatix"
+    },
+    {
+     "t": "Vertiumaix にもう一度話しかける。",
+     "who": "npc:Vertiumaix",
+     "note": "戦いのあと Vertiumaix が消えていることが多い。50ヤルム離れるかエリアを出入りすると戻る。"
+    },
+    {
+     "t": "Vertiumaix の目の前の光っている場所を調べて、piece of bedrock（岩盤の破片）を受け取る。",
+     "at": "Ordelle's Caves|I-3|1"
+    },
+    {
+     "t": "Keenajaques に戻って岩盤を渡すと完了（報酬は{コットンゲートル}）。A Matter of Trust II を3つとも終えると{ダッシューズ}ももらえる。",
+     "who": "npc:Keenajaques"
+    },
+    {
+     "t": "【A Matter of Trust III】Keenajaques にもう一度話しかける。Valkurm Dunes の{バルクルムの太陽砂}を頼まれる。",
+     "who": "npc:Keenajaques"
+    },
+    {
+     "t": "土の天候のときに Valkurm Dunes (H-9) の舟を調べて{バルクルムの太陽砂}を手に入れる。",
+     "at": "Valkurm Dunes|H-9"
+    },
+    {
+     "t": "Keenajaques に{バルクルムの太陽砂}をトレードする。Davoi へ行くよう言われる。",
+     "who": "npc:Keenajaques",
+     "trade": [
+      [
+       "バルクルムの太陽砂",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Davoi (H-9) の崖の上にある Rendezvous Point を調べる。コウモリ（3匹組）のNMが2組わく。",
+     "at": "Davoi|H-9",
+     "who": "obj:Rendezvous Point",
+     "note": "Lv40シンク。道中に Lv45〜49 の Orc が多いので先に倒しておく。(I-10) の橋から1〜2体ずつ倒して進む方法がある。アライアンスなら全員が達成扱い。"
+    },
+    {
+     "t": "コウモリのNMをすべて倒す。",
+     "at": "Davoi|H-9"
+    },
+    {
+     "t": "Rendezvous Point をもう一度調べてイベントを見る。",
+     "who": "obj:Rendezvous Point"
+    },
+    {
+     "t": "Keenajaques に戻ると報酬（{サンドリアのフェイス使用許可証}・フェイス：エグセニミル・{ラムマント}）。フェイスの枠が2つになる。",
+     "who": "npc:Keenajaques"
+    }
+   ]
+  },
+  "Chasing the Light": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Sea Serpent Grotto の Map）",
+   "steps": [
+    {
+     "t": "Northern San d'Oria (M-8) の大聖堂の地下にいる Megasolus に話しかける。",
+     "at": "Northern San d'Oria|M-8",
+     "who": "npc:Megasolus",
+     "note": "Wiki の必要条件に{獣人金貨}と Dynamis Lord の撃破がある。白魔道士Lv75のみ。 開始 NPC の欄とシートでは (M-6)、手順では (M-8)。どちらが正しいかは未確認。"
+    },
+    {
+     "t": "Sea Serpent Grotto の Map 1 (I-14) の Gold Door を通って先へ進む。",
+     "at": "Sea Serpent Grotto|I-14|1"
+    },
+    {
+     "t": "Map 4 (H-11) の Charybdis の部屋で Thief's Tracks を調べる。",
+     "at": "Sea Serpent Grotto|H-11|4",
+     "who": "obj:Thief's Tracks"
+    },
+    {
+     "t": "Megasolus にもう一度話しかける。",
+     "who": "npc:Megasolus"
+    },
+    {
+     "t": "Misareaux Coast (G-5) の Vortex から Escha - Ru'Aun へ入る。",
+     "at": "Misareaux Coast|G-5",
+     "who": "obj:Vortex",
+     "note": "Dynamis Lord を倒している必要がある。"
+    },
+    {
+     "t": "Escha - Ru'Aun (H-10) の Dremi の隣にある Thief's Tracks を調べる。",
+     "at": "Escha - Ru'Aun|H-10",
+     "who": "obj:Thief's Tracks"
+    },
+    {
+     "t": "(I-10) の Crystal Casing を調べる。Eschan Gorger がわく。",
+     "at": "Escha - Ru'Aun|I-10",
+     "who": "obj:Crystal Casing"
+    },
+    {
+     "t": "Eschan Gorger を倒す。",
+     "at": "Escha - Ru'Aun|I-10",
+     "who": "mob:Eschan Gorger"
+    },
+    {
+     "t": "Megasolus に戻ると報酬（{エンライト}）がもらえる。",
+     "who": "npc:Megasolus"
+    }
+   ]
+  },
+  "A Crystal Prelude (Bastok)": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（手順は Wiki に無い）",
+   "steps": [
+    {
+     "t": "Dangruf Wadi (G-8) の Iron Wolf に話しかける。",
+     "at": "Dangruf Wadi|G-8",
+     "who": "npc:Iron Wolf",
+     "note": "この先の手順は Wiki に書かれていない（未確認）。"
+    }
+   ]
+  },
+  "Running Rings Around": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_running_rings_around.lua",
+   "steps": [
+    {
+     "t": "Bastok Markets (K-9) の Verona に話しかける。",
+     "at": "Bastok Markets|K-9",
+     "who": "npc:Verona"
+    },
+    {
+     "t": "Carmelide's Jewelry store の西 (I-8) にいる Julberg に話しかける。",
+     "at": "Bastok Markets|I-8",
+     "who": "npc:Julberg"
+    },
+    {
+     "t": "Verona に戻る。{バストゥークリング}がもらえるまで Julberg と Verona の間を何度も行き来する。",
+     "who": "npc:Verona"
+    }
+   ]
+  },
+  "Bug Report": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_bug_report.lua",
+   "steps": [
+    {
+     "t": "Port Bastok (K-6) の Bardus に話しかける。",
+     "at": "Port Bastok|K-6",
+     "who": "npc:Bardus"
+    },
+    {
+     "t": "Bardus に{虫の翅}を4個トレードする（300ギル）。",
+     "who": "npc:Bardus",
+     "trade": [
+      [
+       "虫の翅",
+       4
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "Birdsearch": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_birdsearch.lua",
+   "steps": [
+    {
+     "t": "Bastok Markets (H-9) の Neavias に話しかける。",
+     "at": "Bastok Markets|H-9",
+     "who": "npc:Neavias"
+    },
+    {
+     "t": "Neavias に{鳥の羽根}を4個トレードする（400ギル）。",
+     "who": "npc:Neavias",
+     "trade": [
+      [
+       "鳥の羽根",
+       4
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Mining My Business": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_mining_my_business.lua",
+   "steps": [
+    {
+     "t": "Zeruhn Mines (J-9) の北西の隅にいる Iron Digger に話しかける。{スィートリザード}を頼まれる。",
+     "at": "Zeruhn Mines|J-9",
+     "who": "npc:Iron Digger",
+     "note": "{スィートリザード}は Gulldago のチュートリアル中に手に入る。"
+    },
+    {
+     "t": "Iron Digger に{スィートリザード}をトレードする（{つるはし}x36）。",
+     "who": "npc:Iron Digger",
+     "trade": [
+      [
+       "スィートリザード",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Provenance の Crystal Guide book に話しかけて{フィールドチュニカ}を受け取る。",
+     "note": "Hatchet Job と Reaping Rewards も終えているときだけ。"
+    }
+   ]
+  },
+  "Earthen Echoes": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_earthen_echoes.lua",
+   "steps": [
+    {
+     "t": "Bastok Mines (I-7) の路地の奥にいる Rumbling Valley に話しかける。",
+     "at": "Bastok Mines|I-7",
+     "who": "npc:Rumbling Valley"
+    },
+    {
+     "t": "{火打石}を60個集める。",
+     "note": "King Ranperre's Tomb の (H-6) と (K-6〜K-7) の Rock Eater が必ず落とす（24%で2個目も）。"
+    },
+    {
+     "t": "Rumbling Valley に{火打石}を60個トレードする（報酬は{ストンスキン}）。",
+     "who": "npc:Rumbling Valley",
+     "trade": [
+      [
+       "火打石",
+       60
+      ]
+     ]
+    }
+   ]
+  },
+  "Buzz Off": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Bastok Mines (K-6) の最上階にいる Sinister Moon に話しかける。",
+     "at": "Bastok Mines|K-6",
+     "who": "npc:Sinister Moon"
+    },
+    {
+     "t": "Sinister Moon に{蜂の一刺し}を1個トレードする（報酬は{レザーベスト}）。",
+     "who": "npc:Sinister Moon",
+     "trade": [
+      [
+       "蜂の一刺し",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "【Buzz Kill】Sinister Moon にもう一度話しかける。Vomp Hill の Sickly Sap を探して Horrid Hornet を見つけるよう頼まれる。",
+     "who": "npc:Sinister Moon"
+    },
+    {
+     "t": "South Gustaberg の Vomp Hill の3段目（全4段）の (I-8) へ行き、木の根元で光っている Sickly Sap を調べる。Lv10に制限され、NM Horrid Hornet がわく。",
+     "at": "South Gustaberg|I-8",
+     "who": "obj:Sickly Sap"
+    },
+    {
+     "t": "Horrid Hornet を倒す（HPは約175、Pollen を使う）。",
+     "at": "South Gustaberg|I-8",
+     "who": "mob:Horrid Hornet",
+     "note": "育った MNK/WAR なら Hundred Fists なしでもソロできる。"
+    },
+    {
+     "t": "Sickly Sap をもう一度調べる。",
+     "who": "obj:Sickly Sap"
+    },
+    {
+     "t": "Sinister Moon に戻ると報酬（{ブラススピア}）がもらえる。",
+     "who": "npc:Sinister Moon"
+    }
+   ]
+  },
+  "A Little Courage": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（報酬の受け取り方は Wiki に無い）",
+   "steps": [
+    {
+     "t": "Bastok Mines (I-7) の最上階にいる Zorvah に話しかける（Gustaberg の丘で迷子の Galka を探す）。",
+     "at": "Bastok Mines|I-7",
+     "who": "npc:Zorvah"
+    },
+    {
+     "t": "South Gustaberg (H-9)、Vomp Hill への南の坂のふもとにある Tiny Breadcrum を調べる。",
+     "at": "South Gustaberg|H-9",
+     "who": "obj:Tiny Breadcrum"
+    },
+    {
+     "t": "South Gustaberg (J-8)、次の段への坂のふもとにある Tiny Breadcrum を調べる。",
+     "at": "South Gustaberg|J-8"
+    },
+    {
+     "t": "South Gustaberg (G-8) の丘の上にある Tiny Breadcrum を調べる。Quadav のNM Duadav Dougher がわく。",
+     "at": "South Gustaberg|G-8"
+    },
+    {
+     "t": "Duadav Dougher を倒す（レベル制限なし。HPは180未満）。",
+     "at": "South Gustaberg|G-8",
+     "who": "mob:Duadav Dougher"
+    },
+    {
+     "t": "(G-8) の Tiny Breadcrum をもう一度調べる。",
+     "at": "South Gustaberg|G-8",
+     "note": "このあとの報酬（{アッシュポール}・600ギル）の受け取り方は Wiki に書かれていない。"
+    }
+   ]
+  },
+  "Chasing Tails": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_chasing_tails.lua",
+   "steps": [
+    {
+     "t": "Bastok Mines (K-7) の Shining Stone（Galkachemist）に話しかける。",
+     "at": "Bastok Mines|K-7",
+     "who": "npc:Shining Stone"
+    },
+    {
+     "t": "Shining Stone に{トカゲの尻尾}を12個トレードする（600ギル）。",
+     "who": "npc:Shining Stone",
+     "trade": [
+      [
+       "トカゲの尻尾",
+       12
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "That's All Folks": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_thats_all_folks.lua（Hare Tracks・Gustaberg Hare の名前）",
+   "steps": [
+    {
+     "t": "Port Bastok (E-6) の Conchata-Potata に話しかける。",
+     "at": "Port Bastok|E-6",
+     "who": "npc:Conchata-Potata"
+    },
+    {
+     "t": "South Gustaberg (D-8) の The Fumaroles へ行き、Hare Tracks を調べる。Gustaberg Hare がわく。",
+     "at": "South Gustaberg|D-8",
+     "who": "obj:Hare Tracks"
+    },
+    {
+     "t": "Gustaberg Hare を倒す（HPは約100〜120）。",
+     "at": "South Gustaberg|D-8",
+     "who": "mob:Gustaberg Hare"
+    },
+    {
+     "t": "Conchata-Potata に戻ると報酬（1500ギル）がもらえる。",
+     "who": "npc:Conchata-Potata"
+    },
+    {
+     "t": "【In a Bucket】Conchata-Potata に{陸ガニの甲殻}を3個トレードする（1800ギル）。",
+     "who": "npc:Conchata-Potata",
+     "trade": [
+      [
+       "陸ガニの甲殻",
+       3
+      ]
+     ],
+     "note": "繰り返しできる。渡した数は記録される。"
+    }
+   ]
+  },
+  "Wanting Ore": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Metalworks の Blacksmiths' Guild の1階にいる Ferredec に2回話しかけ、\"Let's get wet\" を選ぶ。",
+     "at": "Metalworks|F-9",
+     "who": "npc:Ferredec"
+    },
+    {
+     "t": "Pashhow Marshlands (I-7) の池のふちにある Soft Spot を調べる。カニのNM Swamp Scylla がわく。",
+     "at": "Pashhow Marshlands|I-7",
+     "who": "obj:Soft Spot"
+    },
+    {
+     "t": "Swamp Scylla を倒す（防御力が高い）。",
+     "at": "Pashhow Marshlands|I-7",
+     "who": "mob:Swamp Scylla"
+    },
+    {
+     "t": "Soft Spot をもう一度調べて{沼鉄鉱}を受け取る。",
+     "who": "obj:Soft Spot"
+    },
+    {
+     "t": "Ferredec に戻ると報酬（{プレートベルト}）がもらえる。",
+     "who": "npc:Ferredec"
+    }
+   ]
+  },
+  "A Matter of Trust (Bastok)": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Beadeaux の Map）",
+   "steps": [
+    {
+     "t": "Bastok Markets (H-5) の Reisle に話しかける。Konschtat Highlands で手伝うよう頼まれる。",
+     "at": "Bastok Markets|H-5",
+     "who": "npc:Reisle"
+    },
+    {
+     "t": "Konschtat Highlands の K-5 と L-6 の境目（南東）、mesa の裏の cermet の建物の横にある Crystal Anomaly を調べる。NM Crystal Weapon がわく。",
+     "at": "Konschtat Highlands|K-5",
+     "who": "obj:Crystal Anomaly",
+     "note": "近くにふつうの poltergeist がいるので、魔法に注意。"
+    },
+    {
+     "t": "Crystal Weapon を倒す。",
+     "at": "Konschtat Highlands|K-5",
+     "who": "mob:Crystal Weapon"
+    },
+    {
+     "t": "Crystal Anomaly をもう一度調べてイベントを見る。",
+     "who": "obj:Crystal Anomaly"
+    },
+    {
+     "t": "Reisle に戻ると完了（フェイス：フォルカー・{ブラスミトン}、フェイスの枠1つ）。",
+     "who": "npc:Reisle"
+    },
+    {
+     "t": "【A Matter of Trust II】Gusgen Mines (J-7) の Upturned Minecart を調べる。スケルトンのNM Fear Apparition がわく。",
+     "at": "Gusgen Mines|J-7",
+     "who": "obj:Upturned Minecart"
+    },
+    {
+     "t": "Fear Apparition を倒す。",
+     "at": "Gusgen Mines|J-7",
+     "who": "mob:Fear Apparition"
+    },
+    {
+     "t": "Upturned Minecart をもう一度調べる。",
+     "who": "obj:Upturned Minecart"
+    },
+    {
+     "t": "Reisle に戻ると報酬（{グリーヴ}）。A Matter of Trust II を3つとも終えると{ダッシューズ}ももらえる。",
+     "who": "npc:Reisle"
+    },
+    {
+     "t": "【A Matter of Trust III】Reisle にもう一度話しかける。{ダングルフの奇岩石}を頼まれる。",
+     "who": "npc:Reisle"
+    },
+    {
+     "t": "Reisle に{ダングルフの奇岩石}をトレードする。Beadeaux の見張り小屋を調べるよう言われる。",
+     "who": "npc:Reisle",
+     "trade": [
+      [
+       "ダングルフの奇岩石",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Beadeaux の上の階 (E-7) の Guard House（見張り小屋）を調べる。Quadav のNMが2体わく。",
+     "at": "Beadeaux|E-7|1",
+     "who": "obj:Guard House",
+     "note": "Lv40シンク。フェイスは使えないので仲間を多めに。"
+    },
+    {
+     "t": "Quadav のNM 2体を倒す。Reisle が現れるイベントがある。",
+     "at": "Beadeaux|E-7|1"
+    },
+    {
+     "t": "Bastok Markets の Reisle に戻ると報酬（{バストゥークのフェイス使用許可証}・フェイス：ナジ・{アースマント}）。フェイスの枠が2つになる。",
+     "who": "npc:Reisle"
+    }
+   ]
+  },
+  "A Crystal Prelude (Windurst)": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Toraimarai Canal は MAP 2）",
+   "steps": [
+    {
+     "t": "Toraimarai Canal (H-8) の Erudu-Faludu に話しかけ、{草刈鎌}を受け取る。",
+     "at": "Toraimarai Canal|H-8|2",
+     "who": "npc:Erudu-Faludu",
+     "note": "Crystal Warrior のクエストは動きを止めずに会話が流れるので、何も起きていないように見えることがある。"
+    },
+    {
+     "t": "大理石の扉の先の西の部屋の Dangling Roots に{草刈鎌}をトレードし、Revival Tree Root を受け取る。",
+     "at": "Toraimarai Canal",
+     "note": "入ってすぐ左に見え、ターゲットできる。"
+    },
+    {
+     "t": "Erudu-Faludu に Revival Tree Root をトレードする。ジョブごとの初期武器がもらえる。",
+     "who": "npc:Erudu-Faludu"
+    },
+    {
+     "t": "Erudu-Faludu にもう一度話しかけ、本探しの手伝いを引き受ける。",
+     "who": "npc:Erudu-Faludu"
+    },
+    {
+     "t": "部屋のまわりの本を順に調べる。そのうち Dusty Tome がわく。",
+     "at": "Toraimarai Canal"
+    },
+    {
+     "t": "Dusty Tome を倒す。",
+     "who": "mob:Dusty Tome",
+     "at": "Toraimarai Canal"
+    },
+    {
+     "t": "Erudu-Faludu に話しかける。Adventurer Coupon を受け取り、East Sarutabaruta へ送られる。",
+     "who": "npc:Erudu-Faludu"
+    },
+    {
+     "t": "Windurst Woods (F-8) の Jack of Spades に Adventurer Coupon をトレードする。",
+     "at": "Windurst Woods|F-8",
+     "who": "npc:Jack of Spades"
+    }
+   ]
+  },
+  "Give Me a Ring": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_give_me_a_ring.lua（Abu Dabudabu が報酬を渡す）",
+   "steps": [
+    {
+     "t": "Windurst Woods (K-11) の Moyeyo に話しかける。",
+     "at": "Windurst Woods|K-11",
+     "who": "npc:Moyeyo",
+     "note": "動きを止めずに会話が流れる。"
+    },
+    {
+     "t": "Windurst Walls (I-4) の Dim Sparkle を調べる（坂を下りた、House of Heroes の近くの水辺）。",
+     "at": "Windurst Walls|I-4",
+     "who": "obj:Dim Sparkle"
+    },
+    {
+     "t": "Moyeyo に戻ってもう一度話しかける。",
+     "who": "npc:Moyeyo"
+    },
+    {
+     "t": "Windurst Woods (H-9) のホームポイントの近くにいる Abu Dabudabu に話しかけると、報酬（{ウィンダスリング}）がもらえる。",
+     "at": "Windurst Woods|H-9",
+     "who": "npc:Abu Dabudabu"
+    }
+   ]
+  },
+  "Only the Dose": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_only_the_dose.lua",
+   "steps": [
+    {
+     "t": "Windurst Woods (J-8) の Perah Celehsi に話しかける。",
+     "at": "Windurst Woods|J-8",
+     "who": "npc:Perah Celehsi"
+    },
+    {
+     "t": "Perah Celehsi に{蜂の一刺し}をトレードする（300ギル）。",
+     "who": "npc:Perah Celehsi",
+     "trade": [
+      [
+       "蜂の一刺し",
+       1
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Reaping Rewards": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_reaping_rewards.lua",
+   "steps": [
+    {
+     "t": "West Sarutabaruta (G-9) の崖の上にいる Fha Mhakyaa に話しかける。{ハニーエッグ}を頼まれる。",
+     "at": "West Sarutabaruta|G-9",
+     "who": "npc:Fha Mhakyaa",
+     "note": "坂の登り口は (G-6)・(G-7) あたり。"
+    },
+    {
+     "t": "{ハニーエッグ}を調理で作る（調理3：{水のクリスタル}・{蜂蜜}・{鳥の卵}）。",
+     "note": "材料は Selele の最初の課題で手に入る。"
+    },
+    {
+     "t": "Fha Mhakyaa に{ハニーエッグ}をトレードする（{草刈鎌}x36）。",
+     "who": "npc:Fha Mhakyaa",
+     "trade": [
+      [
+       "ハニーエッグ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Provenance の Crystal Guide に話しかけて{フィールドチュニカ}を受け取る。",
+     "note": "Mining My Business と Hatchet Job も終えているときだけ。"
+    }
+   ]
+  },
+  "Rustling Feathers": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Port Windurst (B-4) の Puluki-Culuki に話しかける。",
+     "at": "Port Windurst|B-4",
+     "who": "npc:Puluki-Culuki"
+    },
+    {
+     "t": "Yagudo を倒して{ヤグードの羽根}を4個集める。"
+    },
+    {
+     "t": "Puluki-Culuki に{ヤグードの羽根}を4個トレードする（150ギル）。",
+     "who": "npc:Puluki-Culuki",
+     "trade": [
+      [
+       "ヤグードの羽根",
+       4
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Down to Earth": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_down_to_earth.lua・dev/catseye/location_overrides.json（Windurst Waters の北は MAP 1）",
+   "steps": [
+    {
+     "t": "Windurst Waters（北）の Optistery の西の屋根にいる Hermin-Harmon に話しかける。",
+     "at": "Windurst Waters|F-7|1",
+     "who": "npc:Hermin-Harmon"
+    },
+    {
+     "t": "Starfall Hillock の Crawler を倒して{隕石}を手に入れる。"
+    },
+    {
+     "t": "Hermin-Harmon に{隕石}をトレードする。取り出した鉱石（{銅鉱}・{亜鉛鉱}・{金鉱}・{白金鉱}のどれか）がもらえる。",
+     "who": "npc:Hermin-Harmon",
+     "trade": [
+      [
+       "隕石",
+       1
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Say Peas": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Perara は Windurst Waters MAP 1）",
+   "steps": [
+    {
+     "t": "Windurst Waters（北）(E-9) の Perara に話しかける。",
+     "at": "Windurst Waters|E-9|1",
+     "who": "npc:Perara"
+    },
+    {
+     "t": "Perara に{ララブのしっぽ}を5個トレードする（200ギル・{ローブ}）。",
+     "who": "npc:Perara",
+     "trade": [
+      [
+       "ララブのしっぽ",
+       5
+      ]
+     ]
+    },
+    {
+     "t": "【Get Cracking】Perara にもう一度話しかける。",
+     "who": "npc:Perara"
+    },
+    {
+     "t": "West Sarutabaruta (H-8) の木の下に落ちた巣を調べる。Lv10にシンクされ、Angry Bird がわく。",
+     "at": "West Sarutabaruta|H-8"
+    },
+    {
+     "t": "Angry Bird を倒す。",
+     "at": "West Sarutabaruta|H-8",
+     "who": "mob:Angry Bird"
+    },
+    {
+     "t": "巣をもう一度調べて卵を取る。",
+     "at": "West Sarutabaruta|H-8"
+    },
+    {
+     "t": "Perara に卵を返すと報酬（200ギル・{ホリースタッフ}）がもらえる。",
+     "who": "npc:Perara"
+    }
+   ]
+  },
+  "Slowing Down": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_slowing_down.lua",
+   "steps": [
+    {
+     "t": "Windurst Woods (I-6) の Temimi に話しかける。",
+     "at": "Windurst Woods|I-6",
+     "who": "npc:Temimi"
+    },
+    {
+     "t": "Yagudo Initiate から{スカルローカスト}を4個手に入れる。",
+     "note": "West Sarutabaruta で1%、West Sarutabaruta [S] で15%。West Sarutabaruta と Giddeus の HELM でも取れる。"
+    },
+    {
+     "t": "Temimi に{スカルローカスト}を4個トレードする（報酬は{スロウ}）。",
+     "who": "npc:Temimi",
+     "trade": [
+      [
+       "スカルローカスト",
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  "Fowl Tales": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Doi-Boi は Windurst Waters MAP 1）",
+   "steps": [
+    {
+     "t": "Windurst Walls (E-7) の Koru-Moru's Manor の屋根の上にいる Hoi-Boi に話しかける（3兄弟のおじさんの金貨を取り戻す）。",
+     "at": "Windurst Walls|E-7",
+     "who": "npc:Hoi-Boi"
+    },
+    {
+     "t": "Windurst Waters (K-4) の Acolyte Hostel の裏にいる Doi-Boi に話しかける。",
+     "at": "Windurst Waters|K-4|1",
+     "who": "npc:Doi-Boi"
+    },
+    {
+     "t": "Windurst Woods (G-9) の Manustery の前の草むらにいる Loi-Boi に話しかける。",
+     "at": "Windurst Woods|G-9",
+     "who": "npc:Loi-Boi"
+    },
+    {
+     "t": "Giddeus (F-4) の Buried Treasure を調べる。Yagudo のNM Yagudo Pilferer がわく。",
+     "at": "Giddeus|F-4",
+     "who": "obj:Buried Treasure"
+    },
+    {
+     "t": "Yagudo Pilferer を倒す（レベル制限なし。HPは180未満）。",
+     "at": "Giddeus|F-4",
+     "who": "mob:Yagudo Pilferer"
+    },
+    {
+     "t": "Buried Treasure をもう一度調べて、金貨の袋を手に入れる。",
+     "who": "obj:Buried Treasure"
+    },
+    {
+     "t": "Hoi-Boi に戻ると報酬（{サパラ}・600ギル）がもらえる。",
+     "who": "npc:Hoi-Boi"
+    }
+   ]
+  },
+  "Neck and Neck": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_neck_and_neck.lua（Dhalmel Bones・Ghost Dhalmel・パパカ草 x2）",
+   "steps": [
+    {
+     "t": "Windurst Woods (G-8) の Erbelie に話しかけ、昔の Dhalmel の証拠探しを手伝う。",
+     "at": "Windurst Woods|G-8",
+     "who": "npc:Erbelie"
+    },
+    {
+     "t": "West Sarutabaruta (I-4〜I-5) の木の隣にある Dhalmel Bones を調べる。Ghost Dhalmel がわく。",
+     "at": "West Sarutabaruta|I-4",
+     "who": "obj:Dhalmel Bones"
+    },
+    {
+     "t": "Ghost Dhalmel を倒す。",
+     "at": "West Sarutabaruta|I-4",
+     "who": "mob:Ghost Dhalmel"
+    },
+    {
+     "t": "Erbelie に戻ると報酬（1500ギル）がもらえる。",
+     "who": "npc:Erbelie"
+    },
+    {
+     "t": "【Neck and Neck II】Erbelie に{パパカ草}を2個トレードする（800ギル）。",
+     "who": "npc:Erbelie",
+     "trade": [
+      [
+       "パパカ草",
+       2
+      ]
+     ],
+     "note": "繰り返しできる。Wiki の本文は「3束」だが、必要条件と公開版 LQS は2個。"
+    }
+   ]
+  },
+  "Feather Forecast": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Windurst Woods (G-12) の Pennana に話しかけ、手伝う。Meriphataud Mountains に羽根のきれいな鳥が来ると言われる。",
+     "at": "Windurst Woods|G-12",
+     "who": "npc:Pennana"
+    },
+    {
+     "t": "Meriphataud Mountains (G-10) の Shiny Rock を調べる。Shrill Jubub がわく。",
+     "at": "Meriphataud Mountains|G-10",
+     "who": "obj:Shiny Rock"
+    },
+    {
+     "t": "Shrill Jubub を倒す。",
+     "at": "Meriphataud Mountains|G-10",
+     "who": "mob:Shrill Jubub"
+    },
+    {
+     "t": "Shiny Rock をもう一度調べる。",
+     "who": "obj:Shiny Rock"
+    },
+    {
+     "t": "Pennana に戻ると報酬（{銀の帯}）がもらえる。",
+     "who": "npc:Pennana",
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "A Matter of Trust (Windurst)": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Windurst Walls (K-6) の Jeuno 領事館の近くにいる Sharara に話しかける（ログにクエストを受けたと出る）。",
+     "at": "Windurst Walls|K-6",
+     "who": "npc:Sharara"
+    },
+    {
+     "t": "Sharara にもう一度話しかけ、クエストを受ける選択肢を選ぶ。",
+     "who": "npc:Sharara"
+    },
+    {
+     "t": "Tahrongi Canyon の Crag of Mea の北側 (I-5) にある Crystal Anomaly を調べる。NM Crystal Weapon がわく。",
+     "at": "Tahrongi Canyon|I-5",
+     "who": "obj:Crystal Anomaly"
+    },
+    {
+     "t": "Crystal Weapon を倒す。",
+     "at": "Tahrongi Canyon|I-5",
+     "who": "mob:Crystal Weapon"
+    },
+    {
+     "t": "Crystal Anomaly をもう一度調べてイベントを見る。",
+     "who": "obj:Crystal Anomaly"
+    },
+    {
+     "t": "Sharara に戻ると完了（フェイス：アジドマルジド・{リネンカフス}、フェイスの枠1つ）。",
+     "who": "npc:Sharara"
+    },
+    {
+     "t": "【A Matter of Trust II】Sharara にもう一度話しかけ、\"Certainly!\" を選ぶ。",
+     "who": "npc:Sharara"
+    },
+    {
+     "t": "Tahrongi Canyon から Maze of Shakhrami に入り、Map 1 (F-8) の Odd Emanation を調べる。NMがわく。",
+     "at": "Maze of Shakhrami|F-8|1",
+     "who": "obj:Odd Emanation"
+    },
+    {
+     "t": "わいたNMを倒す。",
+     "at": "Maze of Shakhrami|F-8|1"
+    },
+    {
+     "t": "Odd Emanation をもう一度調べて、測った値を集める。",
+     "who": "obj:Odd Emanation"
+    },
+    {
+     "t": "Sharara に戻ると報酬（{サンダル}）。A Matter of Trust II を3つとも終えると{ダッシューズ}ももらえる。",
+     "who": "npc:Sharara"
+    },
+    {
+     "t": "【A Matter of Trust III】Sharara にもう一度話しかけ、手伝う。",
+     "who": "npc:Sharara"
+    },
+    {
+     "t": "West Sarutabaruta の Twinkle Tree から{流星の涙}を手に入れる。",
+     "at": "West Sarutabaruta",
+     "note": "木と取引するには、クエスト「星降る丘」を始めておく必要がある。"
+    },
+    {
+     "t": "Sharara に{流星の涙}を持っていく。Castle Oztroja の地下へ行きたいと言われる。",
+     "who": "npc:Sharara",
+     "trade": [
+      [
+       "流星の涙",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Castle Oztroja (I-8) へ行き、偽のレバーを動かして下に落ちる。",
+     "at": "Castle Oztroja|I-8",
+     "note": "Lv40シンクのグループ戦。6人をすすめる。"
+    },
+    {
+     "t": "洞窟の床にあるふた（名前なし）を調べて地下へ落ちる。",
+     "at": "Castle Oztroja"
+    },
+    {
+     "t": "地下の Yagudo とコウモリを先にすべて倒しておく（TPはトンネルの外でためる）。",
+     "at": "Castle Oztroja"
+    },
+    {
+     "t": "Low Point を調べる。NMの Yagudo Sage と Yagudo Koga (NIN) がわく。",
+     "at": "Castle Oztroja",
+     "who": "obj:Low Point"
+    },
+    {
+     "t": "Yagudo Sage と Yagudo Koga を倒す。",
+     "at": "Castle Oztroja"
+    },
+    {
+     "t": "Low Point をもう一度調べて最後のイベントを見る。",
+     "who": "obj:Low Point"
+    },
+    {
+     "t": "Sharara に戻ると報酬（{ウィンダスのフェイス使用許可証}・フェイス：クピピ・{ツンドラマント}）。フェイスの枠が2つになる。",
+     "who": "npc:Sharara"
+    }
+   ]
+  },
+  "Leg Day": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Port Jeuno (G-8) の Pedro に話しかけ、研究の助手になる。",
+     "at": "Port Jeuno|G-8",
+     "who": "npc:Pedro"
+    },
+    {
+     "t": "Davoi (J-11) の River Bank（川岸）を調べて土のサンプルを取る。",
+     "at": "Davoi|J-11",
+     "who": "obj:River Bank"
+    },
+    {
+     "t": "Pedro に戻る（800ギル）。",
+     "who": "npc:Pedro"
+    },
+    {
+     "t": "【Leg Day II】Beadeaux (G-7) の Beadeaux Sludge を調べる。",
+     "at": "Beadeaux|G-7",
+     "who": "obj:Beadeaux Sludge"
+    },
+    {
+     "t": "Pedro に戻る（1,600ギル）。",
+     "who": "npc:Pedro"
+    },
+    {
+     "t": "【Leg Day III】Castle Oztroja の Map 5 (I-8)、NM Quu Domi the Gallant と同じ部屋にある Gravel Sample を調べる。",
+     "at": "Castle Oztroja|I-8|5",
+     "who": "obj:Gravel Sample"
+    },
+    {
+     "t": "Pedro に戻る（2,400ギル）。",
+     "who": "npc:Pedro"
+    },
+    {
+     "t": "【Leg Work】Qufim Island (G-6) の Qufim Source を調べて装置を置く。人形がわく。",
+     "at": "Qufim Island|G-6",
+     "who": "obj:Qufim Source"
+    },
+    {
+     "t": "わいた人形を倒す。",
+     "at": "Qufim Island|G-6"
+    },
+    {
+     "t": "Pedro に戻る（2,400ギル・{シルバーホーズ}）。",
+     "who": "npc:Pedro"
+    },
+    {
+     "t": "【Leg Work II】Lower Delkfutt's Tower に入り、最初の角を左に曲がって階段を上る。",
+     "at": "Lower Delkfutt's Tower"
+    },
+    {
+     "t": "Map 2 (E-8) の Delkfutt's Source を調べる。pot がわく。",
+     "at": "Lower Delkfutt's Tower|E-8|2",
+     "who": "obj:Delkfutt's Source"
+    },
+    {
+     "t": "わいた pot を倒す。",
+     "at": "Lower Delkfutt's Tower|E-8|2"
+    },
+    {
+     "t": "Pedro に戻る（2,400ギル・{ビロードスロップス}）。",
+     "who": "npc:Pedro",
+     "note": "Leg Work・Leg Work II は繰り返しできる。"
+    }
+   ]
+  },
+  "Decrypting Antiquity": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Upper Jeuno (F-7) の Lectilas に話しかけ、手伝う。",
+     "at": "Upper Jeuno|F-7",
+     "who": "npc:Lectilas"
+    },
+    {
+     "t": "{羊皮紙}を1枚用意する。",
+     "note": "合成で作るか、Mhaura の Pikini-Mikini で買う。"
+    },
+    {
+     "t": "Batallia Downs (I-10) の正面入口から The Eldieme Necropolis に入る。",
+     "at": "Batallia Downs|I-10"
+    },
+    {
+     "t": "The Eldieme Necropolis (J-8) の Ancient Text に{羊皮紙}をトレードして碑文を写す。",
+     "at": "The Eldieme Necropolis|J-8",
+     "who": "obj:Ancient Text",
+     "trade": [
+      [
+       "羊皮紙",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Lectilas に戻ると報酬（3,000ギル）がもらえる。",
+     "who": "npc:Lectilas"
+    },
+    {
+     "t": "【Decrypting Antiquity II】The Eldieme Necropolis で{古代魔法のパピルス}を1個手に入れる。",
+     "at": "The Eldieme Necropolis",
+     "note": "限界1「限界への挑戦」のクリアが必要。"
+    },
+    {
+     "t": "Lectilas に{古代魔法のパピルス}をトレードすると、魔法のスクロールが1つ（ランダム）もらえる。",
+     "who": "npc:Lectilas",
+     "trade": [
+      [
+       "古代魔法のパピルス",
+       1
+      ]
+     ],
+     "note": "繰り返しできる。Ephemeral Box／Gramateus かかばんに同じスクロールがあると、それは出ない。"
+    }
+   ]
+  },
+  "Harboring Fugitives": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Dafoe は Castle Zvahl Baileys MAP 2）",
+   "steps": [
+    {
+     "t": "Lower Jeuno (J-7) の Agent M97 に話しかける。Castle Zvahl Baileys の Dafoe を探すよう頼まれる。",
+     "at": "Lower Jeuno|J-7",
+     "who": "npc:Agent M97",
+     "note": "毎日（日本時間0時）再受注できる。"
+    },
+    {
+     "t": "Castle Zvahl Baileys (E-8)、Castle Zvahl Keep への境目にいる Dafoe を調べる。Lv50制限の Quadav Excision M-72 がわく（強化とフェイスは消える）。",
+     "at": "Castle Zvahl Baileys|E-8|2",
+     "who": "npc:Dafoe"
+    },
+    {
+     "t": "Excision M-72 を倒す。",
+     "at": "Castle Zvahl Baileys|E-8|2",
+     "who": "mob:Excision M-72"
+    },
+    {
+     "t": "Dafoe をもう一度調べる（\"I... can't... go on much longer...\" と出る）。",
+     "who": "npc:Dafoe",
+     "note": "Dafoe が出ないときは、50ヤルム離れて戻るか、階段の上でエリアを出入りする。"
+    },
+    {
+     "t": "アーティファクトの素材がほしいジョブに着替え、Agent M97 に戻って2回話しかける。",
+     "who": "npc:Agent M97"
+    },
+    {
+     "t": "沈黙の誓いに「はい」と答え、Treasure Coffer を調べる。アーティファクトのクエストの素材か{ランペール戦記}（または両方）がもらえる。",
+     "at": "Lower Jeuno|J-7",
+     "note": "もらえるのは合成用の品だけ。"
+    }
+   ]
+  },
+  "Empty Handed": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・ゲームの日本語 DAT（Startling Memory＝番号1610「輝かしき記憶の残滓」。シートの「輝きしき」は誤字とみなさず、品の名前は DAT のもの）",
+   "steps": [
+    {
+     "t": "Ru'Lude Gardens (H-7) の Faded Footprint を調べる。",
+     "at": "Ru'Lude Gardens|H-7",
+     "who": "obj:Faded Footprint",
+     "note": "Promyvion はホラ → デム → メアの順で回る。"
+    },
+    {
+     "t": "Promyvion - Holla の1階 (H-6) の南西の隅にある Echo を調べる。thinker のNM Dwelling Memory がわく。",
+     "at": "Promyvion - Holla|H-6"
+    },
+    {
+     "t": "Dwelling Memory を倒し、Echo をもう一度調べる。",
+     "at": "Promyvion - Holla|H-6"
+    },
+    {
+     "t": "Promyvion - Dem の1階 (K-12) の木の裏にある Echo を調べる。gorger のNM Bursting Memory がわく。",
+     "at": "Promyvion - Dem|K-12"
+    },
+    {
+     "t": "Bursting Memory を倒し、Echo をもう一度調べる。",
+     "at": "Promyvion - Dem|K-12"
+    },
+    {
+     "t": "Promyvion - Mea の1階 (F-4) の Echo を調べる。craver のNM Piercing Memory がわく。",
+     "at": "Promyvion - Mea|F-4"
+    },
+    {
+     "t": "Piercing Memory を倒し、Echo をもう一度調べる。壊れた装備を受け取る。",
+     "at": "Promyvion - Mea|F-4",
+     "note": "Cassus から、Mhaura の Smithing Guild の Steel Teeth に直してもらうよう言われる。"
+    },
+    {
+     "t": "Mhaura の Smithing Guild の Steel Teeth に{哀しき記憶の残滓}2個と{忌わしき記憶の残滓}2個をトレードし、{シェードティアラ}を直してもらう。",
+     "at": "Mhaura",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "哀しき記憶の残滓",
+       2
+      ],
+      [
+       "忌わしき記憶の残滓",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{眩しき記憶の残滓}2個と{激しき記憶の残滓}2個をトレードし、{シェードハーネス}を直してもらう。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "眩しき記憶の残滓",
+       2
+      ],
+      [
+       "激しき記憶の残滓",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{楽しき記憶の残滓}2個と{悪しき記憶の残滓}2個をトレードし、{シェードミトン}を直してもらう。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "楽しき記憶の残滓",
+       2
+      ],
+      [
+       "悪しき記憶の残滓",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{空しき記憶の残滓}2個と{輝かしき記憶の残滓}2個をトレードし、{シェードタイツ}を直してもらう。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "空しき記憶の残滓",
+       2
+      ],
+      [
+       "輝かしき記憶の残滓",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{悪しき記憶の残滓}2個と{空しき記憶の残滓}2個をトレードし、{シェードレギンス}を直してもらう。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "悪しき記憶の残滓",
+       2
+      ],
+      [
+       "空しき記憶の残滓",
+       2
+      ]
+     ],
+     "note": "合計：{空しき記憶の残滓}4個・{悪しき記憶の残滓}4個、ほかは2個ずつ。"
+    }
+   ]
+  },
+  "Imperial Vault": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Al Zahbi (F-6) の西門の近くにいる Vault Keeper に話しかける。",
+     "at": "Al Zahbi|F-6",
+     "who": "npc:Vault Keeper"
+    },
+    {
+     "t": "Jade Idol・Carved Runestone・Coral Relic・Imperial Urn（どれも日本語名未確認）を集める。",
+     "note": "Coral Relic は Arrapago Reef の Incursion、Imperial Urn はどの Imperial Incursion でも。Jade Idol と Carved Runestone の入手先は Wiki で「???」。"
+    },
+    {
+     "t": "Vault Keeper に4つの品をトレードする（300 Vault Points）。",
+     "who": "npc:Vault Keeper"
+    }
+   ]
+  },
+  "Insult to Gingery": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_insult_to_gingery.lua",
+   "steps": [
+    {
+     "t": "Aht Urhgan Whitegate (I-10) の Gordo-Bordo に話しかける。",
+     "at": "Aht Urhgan Whitegate|I-10",
+     "who": "npc:Gordo-Bordo"
+    },
+    {
+     "t": "Bhaflau Thickets か Wajaom Woodlands で収穫して{茗荷}を4個集める（ごくまれ）。"
+    },
+    {
+     "t": "Gordo-Bordo に{茗荷}を4個トレードする（600ギル・{シパーヒターバン}）。",
+     "who": "npc:Gordo-Bordo",
+     "trade": [
+      [
+       "茗荷",
+       4
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Pecking Battles": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_pecking_battles.lua・ゲームの日本語 DAT（Colibri Beak＝コリブリの嘴）",
+   "steps": [
+    {
+     "t": "Bhaflau Thickets (I-10) の Vermali に話しかける。",
+     "at": "Bhaflau Thickets|I-10",
+     "who": "npc:Vermali"
+    },
+    {
+     "t": "Colibri を倒して{コリブリの嘴}を6個集める。"
+    },
+    {
+     "t": "Vermali に{コリブリの嘴}を6個トレードする（初回1800ギル）。",
+     "who": "npc:Vermali",
+     "trade": [
+      [
+       "コリブリの嘴",
+       6
+      ]
+     ],
+     "note": "繰り返しできる。合計100個渡すと{ウィヴルマスク}がもらえる。"
+    }
+   ]
+  },
+  "The Purse Strings": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Halvung の Troll Cache は MAP 1）",
+   "steps": [
+    {
+     "t": "からくり士で Aht Urhgan Whitegate (I-6) の Carlo に話しかける（このあとはジョブを変えてよい）。",
+     "at": "Aht Urhgan Whitegate|I-6",
+     "who": "npc:Carlo"
+    },
+    {
+     "t": "Bhaflau Thickets (F-8) の Entrance 2 から Halvung に入る。",
+     "at": "Bhaflau Thickets|F-8",
+     "note": "Bhaflau と Halvung ではスニークとインビジが要る。"
+    },
+    {
+     "t": "Halvung (L-5) の Decorative Bronze Gate の近くにある Troll Cache を調べる。Troll Treasurer がわく。",
+     "at": "Halvung|L-5|1",
+     "who": "obj:Troll Cache",
+     "note": "Lv10制限。わくとフェイスは消える。"
+    },
+    {
+     "t": "Troll Treasurer を倒す（HPは約100〜150）。",
+     "at": "Halvung|L-5|1",
+     "who": "mob:Troll Treasurer"
+    },
+    {
+     "t": "Troll Cache をもう一度調べる。",
+     "who": "obj:Troll Cache"
+    },
+    {
+     "t": "Carlo に戻り、オートマトンのフレームの品から好きなものを選ぶ。",
+     "who": "npc:Carlo",
+     "note": "もらえるのは品だけ（皇国軍戦績や貨幣はもらえない）。繰り返しできる。"
+    }
+   ]
+  },
+  "X Marks the Spot": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "コルセアLv75で Nashmau (G-7) の Captain Farrell に2回話しかけ、クエストを受ける（このあとはジョブを変えてよい）。",
+     "at": "Nashmau|G-7",
+     "who": "npc:Captain Farrell"
+    },
+    {
+     "t": "Arrapago Reef の Map 2 (G-8) で地図を取ってくる。",
+     "at": "Arrapago Reef|G-8|2",
+     "note": "Ilrusi Atoll Staging Point を使うと近い。"
+    },
+    {
+     "t": "Captain Farrell に戻ってもう一度話しかける。",
+     "who": "npc:Captain Farrell"
+    },
+    {
+     "t": "Talacca Cove（Caedarva Mire の HP）の coffer を調べる。Lamia のNMがわく。",
+     "at": "Talacca Cove",
+     "note": "このゾーンの地図はない。水ぎわの右の道を進む。"
+    },
+    {
+     "t": "Lamia のNMを倒し、coffer をもう一度調べる。",
+     "at": "Talacca Cove"
+    },
+    {
+     "t": "Captain Farrell に戻ると{唱首のダイス}がもらえる。",
+     "who": "npc:Captain Farrell"
+    },
+    {
+     "t": "【X Marks the Spot II】コルセアLv75で Captain Farrell に2回話しかけ、クエストを受ける。",
+     "who": "npc:Captain Farrell"
+    },
+    {
+     "t": "Mhaura から Al Zahbi 行きの船に乗り、船首の artifact を調べる。Kraken のNMがわく。"
+    },
+    {
+     "t": "Kraken のNMを倒し、artifact をもう一度調べる。"
+    },
+    {
+     "t": "Captain Farrell に戻ると{走者のダイス}がもらえる。",
+     "who": "npc:Captain Farrell"
+    }
+   ]
+  },
+  "The Way of Wadi": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Dangruf Wadi (I-12) の部屋の南西の隅にある Galka Footprint を調べ、Passing Sunrise と話す。",
+     "at": "Dangruf Wadi|I-12|1",
+     "who": "obj:Galka Footprint",
+     "pos": [
+      -145.86,
+      -178.79,
+      3.28
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Galka Footprint、ID 17561604、番号 1796、座標 x=-145.86 y=-178.79 z=3.28、MAP 1:I-12（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "同じ部屋の北西の隅 (H-11) の Sunken Junk を調べる。Weary Crab がわく。",
+     "at": "Dangruf Wadi|H-11|1",
+     "who": "obj:Sunken Junk",
+     "pos": [
+      -231.45,
+      -108.07,
+      4.41
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Sunken Junk、ID 17561605、番号 1797、座標 x=-231.45 y=-108.07 z=4.41、MAP 1:H-11（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Weary Crab を倒し、Sunken Junk をもう一度調べて Shattered Sword を受け取る。",
+     "at": "Dangruf Wadi|H-11|1",
+     "who": "obj:Sunken Junk",
+     "pos": [
+      -231.45,
+      -108.07,
+      4.41
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Sunken Junk、ID 17561605、番号 1797、座標 x=-231.45 y=-108.07 z=4.41、MAP 1:H-11（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Galka Footprint に戻る。ほかの欠片を探すよう言われる。",
+     "at": "Dangruf Wadi|I-12|1",
+     "who": "obj:Galka Footprint",
+     "pos": [
+      -145.86,
+      -178.79,
+      3.28
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Galka Footprint、ID 17561604、番号 1796、座標 x=-145.86 y=-178.79 z=3.28、MAP 1:I-12（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "部屋から南へのトンネル (H-13) の Damaged Debris を調べる。Weary Hare がわく。",
+     "at": "Dangruf Wadi|H-13|1",
+     "who": "obj:Damaged Debris",
+     "pos": [
+      -212.25,
+      -217.42,
+      -0.21
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Damaged Debris、ID 17561606、番号 1798、座標 x=-212.25 y=-217.42 z=-0.21、MAP 1:H-13（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Weary Hare を倒し、Damaged Debris をもう一度調べて haggard hilt を受け取る。",
+     "at": "Dangruf Wadi|H-13|1",
+     "who": "obj:Damaged Debris",
+     "pos": [
+      -212.25,
+      -217.42,
+      -0.21
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Damaged Debris、ID 17561606、番号 1798、座標 x=-212.25 y=-217.42 z=-0.21、MAP 1:H-13（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Galka Footprint に戻る。",
+     "at": "Dangruf Wadi|I-12|1",
+     "who": "obj:Galka Footprint",
+     "pos": [
+      -145.86,
+      -178.79,
+      3.28
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Galka Footprint、ID 17561604、番号 1796、座標 x=-145.86 y=-178.79 z=3.28、MAP 1:I-12（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "部屋の中央 (J-13) の Dusty Rust を調べる。Weary Worm がわく。",
+     "at": "Dangruf Wadi|J-13|1",
+     "who": "obj:Dusty Rust",
+     "pos": [
+      -63.36,
+      -218.18,
+      4.58
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Dusty Rust、ID 17561607、番号 1799、座標 x=-63.36 y=-218.18 z=4.58、MAP 1:J-13（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Weary Worm を倒し、Dusty Rust をもう一度調べて broken blade（日本語名未確認）を受け取る。",
+     "at": "Dangruf Wadi|J-13|1",
+     "who": "obj:Dusty Rust",
+     "pos": [
+      -63.36,
+      -218.18,
+      4.58
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Dusty Rust、ID 17561607、番号 1799、座標 x=-63.36 y=-218.18 z=4.58、MAP 1:J-13（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Galka Footprint に戻る。Gobby Grindalox がわく。",
+     "at": "Dangruf Wadi|I-12|1",
+     "who": "obj:Galka Footprint",
+     "pos": [
+      -145.86,
+      -178.79,
+      3.28
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Galka Footprint、ID 17561604、番号 1796、座標 x=-145.86 y=-178.79 z=3.28、MAP 1:I-12（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Gobby Grindalox を倒し、Galka Footprint をもう一度調べて{オニオンソード}を受け取る。",
+     "at": "Dangruf Wadi|I-12|1",
+     "who": "obj:Galka Footprint",
+     "pos": [
+      -145.86,
+      -178.79,
+      3.28
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-29",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Galka Footprint、ID 17561604、番号 1796、座標 x=-145.86 y=-178.79 z=3.28、MAP 1:I-12（Tsukasa さんが現地へ行きターゲット）"
+     }
+    },
+    {
+     "t": "Metalworks の Darksteel Forge (G-9) にいる Brave Fang に話しかけ、オーグメント付きの{デーゲン}を受け取る。",
+     "at": "Metalworks|G-9",
+     "who": "npc:Brave Fang"
+    }
+   ]
+  },
+  "Soup of the Day": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Selbina (J-9) の Cokhe-Lokhe に話しかける。",
+     "at": "Selbina|J-9",
+     "who": "npc:Cokhe-Lokhe"
+    },
+    {
+     "t": "Cokhe-Lokhe に{陸ガニのふんどし}をトレードする（500ギル）。",
+     "who": "npc:Cokhe-Lokhe",
+     "trade": [
+      [
+       "陸ガニのふんどし",
+       1
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Head First": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_head_first.lua",
+   "steps": [
+    {
+     "t": "Konschtat Highlands (L-8) の Hume Footprint を調べる。",
+     "at": "Konschtat Highlands|L-8",
+     "who": "obj:Hume Footprint"
+    },
+    {
+     "t": "Gusgen Mines の Ghoul から{呪われたサレコウベ}を手に入れる。",
+     "at": "Gusgen Mines"
+    },
+    {
+     "t": "Hume Footprint に{呪われたサレコウベ}をトレードする（{リザードマント}）。",
+     "who": "obj:Hume Footprint",
+     "trade": [
+      [
+       "呪われたサレコウベ",
+       1
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Likely Tails": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・公開版 LQS lqs_likely_tails.lua（Mithra Tracks・Shu Rhuli）",
+   "steps": [
+    {
+     "t": "Tahrongi Canyon (J-8) の Mithra Tracks を調べる。ミスラの Shu Rhuli が現れ、{野兎の尻尾}を頼まれる。",
+     "at": "Tahrongi Canyon|J-8",
+     "who": "obj:Mithra Tracks"
+    },
+    {
+     "t": "Buburimu Peninsula の Mighty Rarab を倒して{野兎の尻尾}を手に入れる。",
+     "at": "Buburimu Peninsula"
+    },
+    {
+     "t": "Mithra Tracks に{野兎の尻尾}をトレードする（{コットンケープ}）。",
+     "who": "obj:Mithra Tracks",
+     "trade": [
+      [
+       "野兎の尻尾",
+       1
+      ]
+     ],
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Helping Hands": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Selbina の Shepherd's Muster の中にいる Manusiel に話しかける。{ガガンボの腹虫}を頼まれる。",
+     "at": "Selbina|J-9",
+     "who": "npc:Manusiel"
+    },
+    {
+     "t": "Manusiel に{ガガンボの腹虫}をトレードする。今度は damselfly の卵を頼まれる。",
+     "who": "npc:Manusiel",
+     "trade": [
+      [
+       "ガガンボの腹虫",
+       1
+      ]
+     ],
+     "note": "渡した腹虫はなくなる。"
+    },
+    {
+     "t": "Valkurm Dunes (G-7) の北の壁ぎわの小さなくぼみ（ゴブリンたちの奥）で、フェイスを出して卵を調べる。damselfly が3体わく。",
+     "at": "Valkurm Dunes|G-7"
+    },
+    {
+     "t": "damselfly 3体を倒し、卵をもう一度調べてサンプルを取る。",
+     "at": "Valkurm Dunes|G-7"
+    },
+    {
+     "t": "Manusiel に戻ると報酬（{リザードグローブ}）がもらえる。",
+     "who": "npc:Manusiel",
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Rolling With Punches": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Mhaura (I-9) の Raving Fist に話しかける。{ダルメルの唾液}を頼まれる。",
+     "at": "Mhaura|I-9",
+     "who": "npc:Raving Fist"
+    },
+    {
+     "t": "(I-7) の Mating Ground を調べる。Dhalmel が3体わき、まわりの Dhalmel ともリンクする。",
+     "note": "Wiki にゾーン名が書かれていない。近くのゴブリンにも注意。"
+    },
+    {
+     "t": "Dhalmel を倒し、Mating Ground をもう一度調べる。"
+    },
+    {
+     "t": "Raving Fist に戻ると報酬（{木綿の手甲}）がもらえる。",
+     "who": "npc:Raving Fist",
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Running on the Range": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "East Ronfaure (K-4) の Ranguemont Pass への境目のすぐ横にいる Nefari に話しかける。",
+     "at": "East Ronfaure|K-4",
+     "who": "npc:Nefari",
+     "note": "スニークとインビジがあると楽。"
+    },
+    {
+     "t": "East Ronfaure (K-5) のマスの右下の隅にある Roasted Remains を調べる。ワームのNM The Malignant Worm がわく。",
+     "at": "East Ronfaure|K-5",
+     "who": "obj:Roasted Remains",
+     "note": "Ranguemont Pass ではなく East Ronfaure。"
+    },
+    {
+     "t": "The Malignant Worm を倒す（Lv30でもフェイスを出せば楽）。",
+     "at": "East Ronfaure|K-5",
+     "who": "mob:The Malignant Worm"
+    },
+    {
+     "t": "Nefari に戻る。Ranguemont Pass の5つの遺品を1つずつ取ってくるよう頼まれる（順番どおり、1つごとに Nefari に戻る）。",
+     "who": "npc:Nefari"
+    },
+    {
+     "t": "Ranguemont Pass (F-9) のマスの右上、トンネルの東側の水の中にある Dented Crown を調べる。",
+     "at": "Ranguemont Pass|F-9",
+     "who": "obj:Dented Crown"
+    },
+    {
+     "t": "Nefari に戻って渡す。",
+     "who": "npc:Nefari"
+    },
+    {
+     "t": "Ranguemont Pass (J-8) のマップの東側、部屋の池の中にある Ragged Mitts を調べる。",
+     "at": "Ranguemont Pass|J-8",
+     "who": "obj:Ragged Mitts"
+    },
+    {
+     "t": "Nefari に戻って渡す。",
+     "who": "npc:Nefari"
+    },
+    {
+     "t": "Ranguemont Pass (J-10)、前の部屋の南の部屋の池の中にある Ragged Slacks を調べる。",
+     "at": "Ranguemont Pass|J-10",
+     "who": "obj:Ragged Slacks"
+    },
+    {
+     "t": "Nefari に戻って渡す。",
+     "who": "npc:Nefari"
+    },
+    {
+     "t": "Ranguemont Pass (D-5) のマップの北西の部屋にある Ragged Pumps を調べる。",
+     "at": "Ranguemont Pass|D-5",
+     "who": "obj:Ragged Pumps"
+    },
+    {
+     "t": "Nefari に戻って渡す。",
+     "who": "npc:Nefari"
+    },
+    {
+     "t": "Ranguemont Pass (H-6) の中央・北の部屋にある Ragged Tunic を調べる。",
+     "at": "Ranguemont Pass|H-6",
+     "who": "obj:Ragged Tunic"
+    },
+    {
+     "t": "Nefari に戻って渡すとクエスト完了。Selbina の Renovio に直してもらうよう言われる。",
+     "who": "npc:Nefari"
+    },
+    {
+     "t": "Selbina の Weaver's Guild (H-9) の Renovio に{クァールの髭}1・{血糸}1・{甲虫のアゴ}1をトレードし、{ガリシュクラウン}を受け取る。",
+     "at": "Selbina|H-9",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "クァールの髭",
+       1
+      ],
+      [
+       "血糸",
+       1
+      ],
+      [
+       "甲虫のアゴ",
+       1
+      ]
+     ],
+     "note": "{血糸}は Beaucedine Glacier (G-9) の独自のモンスター Frost Diremites（Lv24）が落とす。"
+    },
+    {
+     "t": "Renovio に{羊毛}4・{血糸}1・{大羊のなめし革}1をトレードし、{ガリシュチュニック}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "羊毛",
+       4
+      ],
+      [
+       "血糸",
+       1
+      ],
+      [
+       "大羊のなめし革",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{サルタ綿花}2・{血糸}1をトレードし、{ガリシュミトン}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "サルタ綿花",
+       2
+      ],
+      [
+       "血糸",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{絹糸}2・{血糸}1・{大羊のなめし革}1をトレードし、{ガリシュズボン}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "絹糸",
+       2
+      ],
+      [
+       "血糸",
+       1
+      ],
+      [
+       "大羊のなめし革",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{大羊のなめし革}2・{血糸}1をトレードし、{ガリシュパンプス}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "大羊のなめし革",
+       2
+      ],
+      [
+       "血糸",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "Searching the Citadel": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Garlaige Citadel の Map）",
+   "steps": [
+    {
+     "t": "Garlaige Citadel の最初の Banishing Gate のすぐ裏にいる Cramp に話しかける。",
+     "at": "Garlaige Citadel|G-8|2",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "Garlaige Citadel の Map 1 (G-8) で{程よい重さの石}を手に入れる（これで Banishing Gate を1人で開けられる）。",
+     "at": "Garlaige Citadel|G-8|1"
+    },
+    {
+     "t": "Sauromugue Champaign (I-9) の Creature Tracks を調べる。raptor のNMがわく。",
+     "at": "Sauromugue Champaign|I-9",
+     "who": "obj:Creature Tracks",
+     "note": "仲間を連れていくのがおすすめ。thunderbolt のブレスは Lv50 のクリルラに500以上のダメージを与えることがある。"
+    },
+    {
+     "t": "raptor のNMを倒す。",
+     "at": "Sauromugue Champaign|I-9"
+    },
+    {
+     "t": "Cramp に戻る。Citadel の Scrap Pile に散らばった防具を1つずつ集めるよう頼まれる（1つ渡すごとに次の場所を教えてくれる）。",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "Map 4 (I-8) の Serket の部屋の Scrap Pile を調べる（1つ目）。",
+     "at": "Garlaige Citadel|I-8|4"
+    },
+    {
+     "t": "Cramp に戻って渡す。",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "Map 3 (F-8) の Banishing Gate #2 のすぐ裏の Scrap Pile を調べる（2つ目）。",
+     "at": "Garlaige Citadel|F-8|3"
+    },
+    {
+     "t": "Cramp に戻って渡す。",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "Map 2 (G-6) の Banishing Gate #3 のすぐ裏の Scrap Pile を調べる（3つ目）。",
+     "at": "Garlaige Citadel|G-6|2"
+    },
+    {
+     "t": "Cramp に戻って渡す。",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "Map 2 (I-7) の Scrap Pile を調べる（4つ目）。",
+     "at": "Garlaige Citadel|I-7|2"
+    },
+    {
+     "t": "Cramp に戻って渡す。",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "裏口から出た Sauromugue Champaign (J-10) の Scrap Pile を調べる（5つ目）。",
+     "at": "Sauromugue Champaign|J-10"
+    },
+    {
+     "t": "Cramp に戻る。傷みがひどいので Selbina の Renovio に直してもらうよう言われる。",
+     "who": "npc:Cramp"
+    },
+    {
+     "t": "Selbina の Weaver's Guild (H-9) の Renovio に{骨くず}2個をトレードし、{シアークラウン}を受け取る。",
+     "at": "Selbina|H-9",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "骨くず",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{木綿布}1個をトレードし、{シアーチュニック}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "木綿布",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{サルタ綿花}2個をトレードし、{シアーミトン}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "サルタ綿花",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{草布}1個をトレードし、{シアーズボン}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "草布",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{草糸}1個をトレードし、{シアーパンプス}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "草糸",
+       1
+      ]
+     ],
+     "note": "オーグメントの付いた品と素材をトレードすると HQ（+1）にできる：{シアークラウン+1}は{トカゲの抜け殻}x2、{シアーチュニック+1}は{毛織物}x4、{シアーミトン+1}は{毛糸}x2、{シアーズボン+1}は{毛織物}x4、{シアーパンプス+1}は{毛糸}x2。"
+    }
+   ]
+  },
+  "Navigating the Nest": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（調べる場所の名前は Wiki の「Buried ～」）",
+   "steps": [
+    {
+     "t": "Crawlers' Nest (J-9) の Bella に話しかける。すぐに Lv40制限でトカゲのNM Larping Larzy との戦いになる。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "npc:Bella",
+     "note": "NMは弱いが、まわりのトカゲがリンクしやすい。",
+     "pos": [
+      130.96,
+      -70.07,
+      -32.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9"
+     }
+    },
+    {
+     "t": "Larping Larzy を倒し、Bella にもう一度話しかける。壊れた装備5つを1つずつ持ってくるよう頼まれる（1つ渡すごとに次の場所を教えてくれる）。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "mob:Larping Larzy",
+     "accept": true,
+     "accept_source_ja": "実機のチャット 2026-11-28 06:15：Larping Larzy を倒したあとの Bella の会話（The first piece can be found nearby...）の直後に「Quest Accepted: Navigating the Nest」",
+     "pos": [
+      140.84,
+      -85.61,
+      -32.81
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Larping Larzy、ID 17586184、番号 1800、座標 x=140.84 y=-85.61 z=-32.81、MAP 2:J-9。Bella はこの手順でもすぐそば（MAP 2:J-9）"
+     }
+    },
+    {
+     "t": "Bella の北、scorpion の部屋 (J-7) の Buried Beret を調べる（1つ目）。",
+     "at": "Crawlers' Nest|J-7|2",
+     "who": "obj:Buried Beret",
+     "pos": [
+      121.95,
+      37.03,
+      -32.57
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り、06:35 JST、Tsukasa がその場にいて MAP 2 と確認）：Buried Beret、ID 17586186、番号 1802、座標 x=121.95 y=37.03 z=-32.57、MAP 2:J-7。前のマス目 I-7 はどの MAP にも合わないので J-7 にした"
+     },
+     "note": "スニークで襲われない。"
+    },
+    {
+     "t": "Bella に戻って渡す。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "npc:Bella",
+     "pos": [
+      130.96,
+      -70.07,
+      -32.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9。手順1と同じ Bella（2026-11-29 18:40 JST の読み取りでも同じ座標 x=130.96 y=-70.07 z=-32.86、ゲームの階の判定で MAP 2）"
+     }
+    },
+    {
+     "t": "Bella の北西から2つ目のマップへ行き、最初のトカゲの部屋の段差の下 (I-8) の Buried Gloves を調べる（2つ目）。",
+     "at": "Crawlers' Nest|I-8|3",
+     "who": "obj:Buried Gloves",
+     "pos": [
+      49.99,
+      187.91,
+      -0.73
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り、06:35 JST、まだ行っていない）：Buried Gloves、ID 17586187、番号 1803、座標 x=49.99 y=187.91 z=-0.73。マス目は MAP 1:I-2／MAP 2:I-5／MAP 3:I-8／MAP 4:I-2。前のマス目 I-8 に合う MAP 3 にした。MAP 3 は 2026-11-29 18:43 JST に Tsukasa がゲームで確認（Gloves・Brais・Boots 全部 MAP 3）。同じ日のゲームの階の判定でもこの座標は MAP 3"
+     }
+    },
+    {
+     "t": "Bella に戻って渡す。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "npc:Bella",
+     "pos": [
+      130.96,
+      -70.07,
+      -32.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9。手順1と同じ Bella（2026-11-29 18:40 JST の読み取りでも同じ座標 x=130.96 y=-70.07 z=-32.86、ゲームの階の判定で MAP 2）"
+     }
+    },
+    {
+     "t": "Gloves のトカゲの部屋の北の beetle の部屋 (H-7) の段差の下の Buried Brais を調べる（3つ目）。",
+     "at": "Crawlers' Nest|H-7|3",
+     "who": "obj:Buried Brais",
+     "pos": [
+      17.09,
+      286.9,
+      -0.53
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り、06:35 JST、まだ行っていない）：Buried Brais、ID 17586188、番号 1804、座標 x=17.09 y=286.90 z=-0.53。マス目は MAP 2:H-4／MAP 3:H-7。前のマス目 H-7 に合う MAP 3 にした。MAP 3 は 2026-11-29 18:43 JST に Tsukasa がゲームで確認（Gloves・Brais・Boots 全部 MAP 3）。同じ日のゲームの階の判定でもこの座標は MAP 3"
+     },
+     "note": "Beetle は見て襲ってくる。インビジが切れたらすぐかけ直す。"
+    },
+    {
+     "t": "Bella に戻って渡す。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "npc:Bella",
+     "pos": [
+      130.96,
+      -70.07,
+      -32.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9。手順1と同じ Bella（2026-11-29 18:40 JST の読み取りでも同じ座標 x=130.96 y=-70.07 z=-32.86、ゲームの階の判定で MAP 2）"
+     }
+    },
+    {
+     "t": "beetle の部屋のすぐ南西の soldier crawler の部屋 (G-7) の段差の下の Buried Boots を調べる（4つ目）。",
+     "at": "Crawlers' Nest|G-7|3",
+     "who": "obj:Buried Boots",
+     "pos": [
+      -62.98,
+      247.01,
+      -0.52
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り、07:23 JST、Tsukasa が 5 ヤルムのところで見えている）：Buried Boots、ID 17586189、番号 1805、座標 x=-62.98 y=247.01 z=-0.52。マス目は MAP 1:G-1／MAP 2:G-5／MAP 3:G-7／MAP 4:G-1。前のマス目 G-7 に合う MAP 3 にした。MAP 3 は 2026-11-29 18:43 JST に Tsukasa がゲームで確認（Gloves・Brais・Boots 全部 MAP 3）。同じ日のゲームの階の判定でもこの座標は MAP 3"
+     }
+    },
+    {
+     "t": "Bella に戻って渡す。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "npc:Bella",
+     "pos": [
+      130.96,
+      -70.07,
+      -32.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9。手順1と同じ Bella（2026-11-29 18:40 JST の読み取りでも同じ座標 x=130.96 y=-70.07 z=-32.86、ゲームの階の判定で MAP 2）"
+     }
+    },
+    {
+     "t": "洞窟の奥（段差の部屋3つの北東の出口）から Rolanberry Fields へ出て、湖のそば (D-11) の Buried Doublet を調べる。NM Misurgh がわく。",
+     "at": "Rolanberry Fields|D-11",
+     "who": "obj:Buried Doublet",
+     "pos": [
+      -698.62,
+      -404.01,
+      -26.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り、07:40 JST、Tsukasa が 07:39 に調べた）：Buried Doublet、ID 17229831、番号 1799、座標 x=-698.62 y=-404.01 z=-26.86。Astertrail のマス目は D-11（前のデータと同じ）"
+     }
+    },
+    {
+     "t": "Misurgh を倒し、Buried Doublet をもう一度調べる（5つ目）。",
+     "at": "Rolanberry Fields|D-11",
+     "who": "obj:Buried Doublet",
+     "pos": [
+      -698.62,
+      -404.01,
+      -26.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り、07:40 JST、Tsukasa が 07:39 に調べた）：Buried Doublet、ID 17229831、番号 1799、座標 x=-698.62 y=-404.01 z=-26.86。Astertrail のマス目は D-11（前のデータと同じ）。手順11と同じ Buried Doublet"
+     }
+    },
+    {
+     "t": "Bella に戻って渡す。Selbina の Renovio に直してもらうよう言われる。",
+     "at": "Crawlers' Nest|J-9|2",
+     "who": "npc:Bella",
+     "note": "洞窟に戻れば GoV の本からスニーク・インビジがもらえる。",
+     "pos": [
+      130.96,
+      -70.07,
+      -32.86
+     ],
+     "pos_source": {
+      "via": "in-game memory read 2026-11-28",
+      "fact_ja": "実機の読み込み中の本体（MCP 読み取り）：Bella、ID 17586185、番号 1801、座標 x=130.96 y=-70.07 z=-32.86、MAP 2:J-9。手順1と同じ Bella（2026-11-29 18:40 JST の読み取りでも同じ座標 x=130.96 y=-70.07 z=-32.86、ゲームの階の判定で MAP 2）"
+     }
+    },
+    {
+     "t": "Selbina の Weaver's Guild (H-9) の Renovio に{チョコボの羽根}2・{亜麻}2をトレードし、{ノクトベレー}を受け取る。",
+     "at": "Selbina|H-9",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "チョコボの羽根",
+       2
+      ],
+      [
+       "亜麻",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{サルタ綿花}3・{大羊のなめし革}1をトレードし、{ノクトダブレット}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "サルタ綿花",
+       3
+      ],
+      [
+       "大羊のなめし革",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{サルタ綿花}2・{亜麻}2をトレードし、{ノクトグローブ}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "サルタ綿花",
+       2
+      ],
+      [
+       "亜麻",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{亜麻}6をトレードし、{ノクトブレー}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "亜麻",
+       6
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{大羊のなめし革}2をトレードし、{ノクトゲートル}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "大羊のなめし革",
+       2
+      ]
+     ],
+     "note": "合計：{チョコボの羽根}2・{亜麻}10・{サルタ綿花}5・{大羊のなめし革}3。"
+    }
+   ]
+  },
+  "Negotiating the Necropolis": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・現行データ（燭台の部屋は Map 2）",
+   "steps": [
+    {
+     "t": "Batallia Downs (I-10) から The Eldieme Necropolis の正面入口に入る。",
+     "at": "Batallia Downs|I-10",
+     "note": "Wiki は I-10 とだけ書いている。"
+    },
+    {
+     "t": "The Eldieme Necropolis (J-8) の Aletta に話しかける。外の Batallia Downs で恋人を探すよう頼まれる。",
+     "at": "The Eldieme Necropolis|J-8",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "Batallia Downs (J-11) の海岸の Scarred Remains を調べる。ハチのNM Osu がわく。",
+     "at": "Batallia Downs|J-11",
+     "who": "obj:Scarred Remains",
+     "note": "HPは約700、レベル制限なし。"
+    },
+    {
+     "t": "Osu を倒し、Scarred Remains をもう一度調べる。",
+     "who": "obj:Scarred Remains"
+    },
+    {
+     "t": "Aletta に戻る。散らばった防具を1つずつ持ってくるよう頼まれる（1つ渡すごとに次の場所を教えてくれる）。",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "南東の燭台の部屋 (H-9) で1つ目（破損したサリット）を手に入れる。",
+     "at": "The Eldieme Necropolis|H-9|2",
+     "note": "調べる物の名前は未確認。"
+    },
+    {
+     "t": "Aletta に戻って渡す。",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "南西の燭台の部屋 (F-9) で2つ目（破損したガントレット）を手に入れる。",
+     "at": "The Eldieme Necropolis|F-9|2"
+    },
+    {
+     "t": "Aletta に戻って渡す。",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "北西の燭台の部屋 (F-7) で3つ目（破損したホーズ）を手に入れる。",
+     "at": "The Eldieme Necropolis|F-7|2"
+    },
+    {
+     "t": "Aletta に戻って渡す。",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "北東の燭台の部屋 (H-7) で4つ目（破損したグリーヴ）を手に入れる。",
+     "at": "The Eldieme Necropolis|H-7|2"
+    },
+    {
+     "t": "Aletta に戻って渡す。",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "中央の落とし穴Aの下の部屋 (G-8) で最後の1つ（破損した胸甲）を手に入れる。",
+     "at": "The Eldieme Necropolis|G-8",
+     "note": "扉を開けるのを手伝うもう1人のプレイヤーか、{魔法の天文盤}（Windurst Waters の目の院の屋上 (F-8) の Churano-Shurano から10,000ギル）が要る。"
+    },
+    {
+     "t": "Aletta に戻って渡す。Mhaura の Steel Teeth に直してもらうよう言われる。",
+     "who": "npc:Aletta"
+    },
+    {
+     "t": "Mhaura の鍛冶ギルドの Steel Teeth に{鉄鉱}2個をトレードし、{アイゼンシャレル}を受け取る。",
+     "at": "Mhaura",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "鉄鉱",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{火打石}3個をトレードし、{アイゼンブルスト}を受け取る。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "火打石",
+       3
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{錆びたバケツ}2個をトレードし、{アイゼンヘンツェ}を受け取る。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "錆びたバケツ",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{にかわ}1個をトレードし、{アイゼンディヒリン}を受け取る。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "にかわ",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Steel Teeth に{木綿布}1個をトレードし、{アイゼンシュー}を受け取る。",
+     "who": "npc:Steel Teeth",
+     "trade": [
+      [
+       "木綿布",
+       1
+      ]
+     ],
+     "note": "オーグメント実装前に受け取った人は Nemosyne でオーグメント付きを取り直せる。"
+    }
+   ]
+  },
+  "Horutoto Hakken": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・dev/catseye/location_overrides.json（Gan-Ban は Map 4 H-8、Rose Tower North＝Map 4、Beetle's Burrow＝Map 2）・in-game target info 2026-11-28 by Tsukasa（Gan-Ban の座標、Buried Headband・Buried Tekko・Buried Kyahan・Earth Key・Switch の名前と座標）",
+   "steps": [
+    {
+     "t": "East Sarutabaruta (J-7) から Inner Horutoto Ruins に入る。",
+     "at": "East Sarutabaruta|J-7",
+     "note": "Toraimarai Canal のサバイバルガイドへワープしてから入ると早い。"
+    },
+    {
+     "t": "Three Mage Gate を通りぬける。",
+     "note": "CatsEye では{魔封門の札}がなくても開けられる。"
+    },
+    {
+     "t": "Inner Horutoto Ruins (H-8) の Gan-Ban に話しかける。装備の欠片を1つずつ持ってくるよう頼まれる（1つごとに Gan-Ban に戻る）。",
+     "at": "Inner Horutoto Ruins|H-8|4",
+     "who": "npc:Gan-Ban",
+     "pos": [
+      -262.77,
+      3.32,
+      0.0
+     ],
+     "pos_source": {
+      "via": "in-game target info 2026-11-28 by Tsukasa",
+      "fact_ja": "/target：Gan-Ban、ID 17565696、番号 1792、座標 x=-262.77 y=3.32 z=0.00、MAP 4:H-8（MAP 2:D-8、MAP 3:H-8 にも重なる）。x の符号は実機の読み込み中の本体（MCP 読み取り）で -262.77 と確認"
+     }
+    },
+    {
+     "t": "Beetle's Burrow のマップ (D-12) の Buried Headband を調べて、1つ目の欠片を手に入れる。",
+     "at": "Inner Horutoto Ruins|D-12|2",
+     "who": "obj:Buried Headband",
+     "pos": [
+      -260.0,
+      -267.0,
+      0.4
+     ],
+     "pos_source": {
+      "via": "in-game target info 2026-11-28 by Tsukasa",
+      "fact_ja": "/target：Buried Headband、ID 17565697、番号 1793、座標 x=-260.00 y=-267.00 z=0.40、MAP 2:D-12（MAP 3:H-12、MAP 4:H-12 にも重なる）"
+     }
+    },
+    {
+     "t": "Gan-Ban に戻って渡す。",
+     "who": "npc:Gan-Ban"
+    },
+    {
+     "t": "Beetle's Burrow のマップ (F-9)、Maltha が出るあたりの Buried Tekko を調べて、2つ目の欠片を手に入れる。",
+     "at": "Inner Horutoto Ruins|F-9|2",
+     "who": "obj:Buried Tekko",
+     "pos": [
+      -62.54,
+      -50.49,
+      7.07
+     ],
+     "pos_source": {
+      "via": "in-game target info 2026-11-28 by Tsukasa",
+      "fact_ja": "/target：Buried Tekko、ID 17565698、番号 1794、座標 x=-62.54 y=-50.49 z=7.07、MAP 2:F-9（MAP 1:C-10、MAP 3:K-9、MAP 4:K-9 にも重なる）"
+     }
+    },
+    {
+     "t": "Gan-Ban に戻って渡す。",
+     "who": "npc:Gan-Ban"
+    },
+    {
+     "t": "同じマップ (G-8) の Mahogany Door のそばの Buried Kyahan を調べて、3つ目の欠片を手に入れる。",
+     "at": "Inner Horutoto Ruins|G-8|2",
+     "who": "obj:Buried Kyahan",
+     "pos": [
+      -2.18,
+      13.86,
+      0.55
+     ],
+     "pos_source": {
+      "via": "in-game target info 2026-11-28 by Tsukasa",
+      "fact_ja": "/target：Buried Kyahan、ID 17565699、番号 1795、座標 x=-2.18 y=13.86 z=0.55、MAP 2:G-8（MAP 1:C-9、MAP 3:K-8、MAP 4:K-8 にも重なる）"
+     }
+    },
+    {
+     "t": "Gan-Ban に戻って渡す。残りの2つは Gate of Earth の奥にあり、扉には鍵が2つ要ると言われる（1つは Gan-Ban が持っている）。",
+     "who": "npc:Gan-Ban"
+    },
+    {
+     "t": "Rose Tower North のマップ (G-7)、Gate of Thunder のすぐ前の Earth Key を調べて鍵を手に入れる。fomor の黒魔道士（Lv27、レベル制限なし）との戦いになる。",
+     "at": "Inner Horutoto Ruins|G-7|4",
+     "who": "obj:Earth Key",
+     "pos": [
+      -336.0,
+      138.13,
+      0.09
+     ],
+     "pos_source": {
+      "via": "in-game target info 2026-11-28 by Tsukasa",
+      "fact_ja": "/target：Earth Key、ID 17565700、番号 1796、座標 x=-336.00 y=138.13 z=0.09、MAP 4:G-7（MAP 2:C-7、MAP 3:G-7 にも重なる）。Gate of Thunder のすぐ前"
+     }
+    },
+    {
+     "t": "fomor の黒魔道士を倒す。",
+     "at": "Inner Horutoto Ruins|G-7|4"
+    },
+    {
+     "t": "Gan-Ban に戻る。もう1つの鍵を渡してくれる。",
+     "who": "npc:Gan-Ban"
+    },
+    {
+     "t": "Gate of Earth (I-7) を開けて小部屋に入り、奥の Switch を入れる。Cardian（Lv30、レベル制限なし）が現れる。",
+     "at": "Inner Horutoto Ruins|I-7|4",
+     "who": "obj:Switch",
+     "pos": [
+      -228.0,
+      151.1,
+      -0.9
+     ],
+     "pos_source": {
+      "via": "in-game target info 2026-11-28 by Tsukasa",
+      "fact_ja": "/target：Switch、ID 17563904、番号 256、座標 x=-228.00 y=151.10 z=-0.90、MAP 4:I-7（MAP 1:A-7、MAP 2:D-7、MAP 3:I-7 にも重なる）。Gate of Earth の中"
+     }
+    },
+    {
+     "t": "Cardian を倒し、最後の2つの欠片を受け取る。",
+     "at": "Inner Horutoto Ruins|I-7|4"
+    },
+    {
+     "t": "Gan-Ban に戻る。Selbina の Renovio に直してもらうよう言われる。",
+     "who": "npc:Gan-Ban"
+    },
+    {
+     "t": "Selbina の Weaver's Guild (H-9) の Renovio に{亜麻糸}2個をトレードし、{大地の鉢巻}を受け取る。",
+     "at": "Selbina|H-9",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "亜麻糸",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{亜麻糸}1個と{草糸}2個をトレードし、{大地の衣}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "亜麻糸",
+       1
+      ],
+      [
+       "草糸",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{ラワン材}2個をトレードし、{大地の手甲}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "ラワン材",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{毛糸}1個をトレードし、{大地の下ばき}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "毛糸",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Renovio に{木綿糸}2個をトレードし、{大地の脚絆}を受け取る。",
+     "who": "npc:Renovio",
+     "trade": [
+      [
+       "木綿糸",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  "All Thine Heart": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "Northern San d'Oria (M-7) の大聖堂の扉 Door: Chantry を調べる。扉の向こうの声に、Batallia Downs の洞窟に住む隠者を探すよう頼まれる。",
+     "at": "Northern San d'Oria|M-7",
+     "who": "obj:Door: Chantry"
+    },
+    {
+     "t": "Batallia Downs (K-7) の洞窟の中にいる隠者に話しかける。Davoi から本を取ってくるよう頼まれる。",
+     "at": "Batallia Downs|K-7",
+     "note": "隠者の名前は未確認。"
+    },
+    {
+     "t": "Davoi (H-8) の川ぞいの Abandoned Campsite にある Hiding Spot を調べて本を手に入れる。",
+     "at": "Davoi|H-8",
+     "who": "obj:Hiding Spot"
+    },
+    {
+     "t": "Batallia Downs (K-7) の隠者に本を返す。イベントのあと、防具と大聖堂に返す本がもらえる。",
+     "at": "Batallia Downs|K-7"
+    },
+    {
+     "t": "Door: Chantry をもう一度調べて、扉の向こうの声に話しかけるとクエスト完了（{イカロスウィング}・{ホーリーブレスト}）。",
+     "who": "obj:Door: Chantry",
+     "note": "繰り返しできる。"
+    }
+   ]
+  },
+  "Runic Insurrection": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・現行データ（Ifrit's Cauldron の Molten Rift は Map 7）",
+   "steps": [
+    {
+     "t": "Lv75のジョブで Bastok Markets (F-10)（Dragon's Claws の上）の Octavien に話しかける。",
+     "at": "Bastok Markets|F-10",
+     "who": "npc:Octavien"
+    },
+    {
+     "t": "Chateau d'Oraguille (H-9) の Prince Regent's Room の中の Hetfield に話しかける。",
+     "at": "Chateau d'Oraguille|H-9",
+     "who": "npc:Hetfield"
+    },
+    {
+     "t": "Northern San d'Oria の出口から Carpenters' Landing (H-7) へ行き、Fireflower を調べる。サンドワームのNM Diabolos Minion がわく。",
+     "at": "Carpenters' Landing|H-7",
+     "note": "レベル制限なし。フェイスは消えない。"
+    },
+    {
+     "t": "Diabolos Minion を倒す。",
+     "at": "Carpenters' Landing|H-7",
+     "who": "mob:Diabolos Minion"
+    },
+    {
+     "t": "Hetfield に戻る。",
+     "who": "npc:Hetfield"
+    },
+    {
+     "t": "Fort Karugo-Narugo [S] (J-8) の外の右上の隅にある Sun Gate を調べる。NM Diabolos Zealot がわく。",
+     "at": "Fort Karugo-Narugo [S]|J-8|1",
+     "who": "obj:Sun Gate",
+     "note": "レベル制限なし。フェイスは消えない。"
+    },
+    {
+     "t": "Diabolos Zealot を倒し、Sun Gate をもう一度調べる（Hetfield に報告するよう出る）。",
+     "who": "obj:Sun Gate"
+    },
+    {
+     "t": "Hetfield に戻って話しかける。",
+     "who": "npc:Hetfield"
+    },
+    {
+     "t": "Prince Regent's Room の出口の扉を調べる。{ソビロクレイモア}・{フォイル}・{ジョブエモーション：魔導剣士}がもらえる。",
+     "at": "Chateau d'Oraguille|H-9",
+     "note": "すでに{ソビロクレイモア}を持っているときは、先に捨てておく。"
+    },
+    {
+     "t": "【Forged in Frost and Flame】魔導剣士Lv40以上で Octavien に話しかける。",
+     "who": "npc:Octavien",
+     "note": "Runic Insurrection を終えずに魔導剣士になった人は、先にそちらを終える。"
+    },
+    {
+     "t": "Metalworks (F-8) の1階、HP2の近くの Yestin-Ovestin に話しかける。",
+     "at": "Metalworks|F-8",
+     "who": "npc:Yestin-Ovestin"
+    },
+    {
+     "t": "{炎の石印}を手に入れる（クエストをする全員が要る）。"
+    },
+    {
+     "t": "Ifrit's Cauldron の Map 7 (E-7)（\"H\" の近く）の Molten Rift に{炎の石印}をトレードする。raptor のいる所を回りこみ、炎の噴き出し口を通って行く。",
+     "at": "Ifrit's Cauldron|E-7|7",
+     "who": "obj:Molten Rift",
+     "trade": [
+      [
+       "炎の石印",
+       1
+      ]
+     ],
+     "note": "全員がトレードしないと、戦いをやり直すことになる。"
+    },
+    {
+     "t": "全員のイベントが終わったら Molten Rift を調べる。火の敵がわく（レベルは自分に合わせて変わるようだ）。",
+     "who": "obj:Molten Rift"
+    },
+    {
+     "t": "火の敵を倒す。",
+     "who": "obj:Molten Rift",
+     "note": "両手剣WSのフリーズバイトかフロストバイトでひるませると、ブレイズスパイクが消えて防御も下がるようだ。"
+    },
+    {
+     "t": "Molten Rift をもう一度調べて宝石を手に入れる。",
+     "who": "obj:Molten Rift"
+    },
+    {
+     "t": "Metalworks の Yestin-Ovestin に戻る。",
+     "who": "npc:Yestin-Ovestin"
+    },
+    {
+     "t": "Octavien に戻って報酬（{ベオルクソード}）をもらう。",
+     "who": "npc:Octavien"
+    }
+   ]
+  },
+  "The Way of the Blade": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（Runic Ingot は CatsEye 独自の品で日本語名は未確認）",
+   "steps": [
+    {
+     "t": "魔導剣士Lv50以上で Lower Jeuno (H-10) の Gems by Kshama の中にいる Vaulrien に話しかける。",
+     "at": "Lower Jeuno|H-10",
+     "who": "npc:Vaulrien",
+     "note": "先に Forged in Frost and Flame を終えておく。"
+    },
+    {
+     "t": "Vaulrien に Runic Ingot・{ダークインゴット}・{クァールの毛皮}x2 をトレードし、{ブレイドダンサーシューズ}を受け取る。",
+     "who": "npc:Vaulrien",
+     "trade": [
+      [
+       "ダークインゴット",
+       1
+      ],
+      [
+       "クァールの毛皮",
+       2
+      ]
+     ],
+     "note": "Runic Ingot は日本語名がわからないため、持ち物チェックに入れていない。"
+    },
+    {
+     "t": "Vaulrien に話しかけて次へ進む。",
+     "who": "npc:Vaulrien"
+    },
+    {
+     "t": "Vaulrien に Runic Ingot・{ダークインゴット}・{金糸} をトレードし、{ブレイドダンサーグローブ}を受け取る。",
+     "who": "npc:Vaulrien",
+     "trade": [
+      [
+       "ダークインゴット",
+       1
+      ],
+      [
+       "金糸",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Vaulrien に話しかけて次へ進む（Rune Wraith を倒すよう言われる）。",
+     "who": "npc:Vaulrien"
+    },
+    {
+     "t": "Xarcabard (F-8) の Runic Gate を調べる。Rune Wraith がわく。",
+     "at": "Xarcabard|F-8",
+     "who": "obj:Runic Gate",
+     "note": "Lv60の魔導剣士とフェイス2体で楽に倒せる。"
+    },
+    {
+     "t": "Rune Wraith を倒す。",
+     "at": "Xarcabard|F-8",
+     "who": "mob:Rune Wraith"
+    },
+    {
+     "t": "Vaulrien に戻って{ブレイドダンサーバンダナ}を受け取る。",
+     "who": "npc:Vaulrien"
+    },
+    {
+     "t": "Vaulrien に話しかけて次へ進む。",
+     "who": "npc:Vaulrien"
+    },
+    {
+     "t": "Vaulrien に Runic Ingot x2・{ダークインゴット}・{賢者の石} をトレードし、{ブレイドダンサートラウザ}を受け取る。",
+     "who": "npc:Vaulrien",
+     "trade": [
+      [
+       "ダークインゴット",
+       1
+      ],
+      [
+       "賢者の石",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Vaulrien に話しかけて次へ進む（Demon Hexbinder を倒すよう言われる）。",
+     "who": "npc:Vaulrien"
+    },
+    {
+     "t": "Castle Zvahl Baileys の Map 2 (H-7) の Runic Circle を調べる。Demon Hexbinder がわく。",
+     "at": "Castle Zvahl Baileys|H-7|2",
+     "who": "obj:Runic Circle"
+    },
+    {
+     "t": "Demon Hexbinder を倒す。",
+     "at": "Castle Zvahl Baileys|H-7|2",
+     "who": "mob:Demon Hexbinder"
+    },
+    {
+     "t": "Vaulrien に戻って{ブレイドダンサージャーキン}を受け取るとクエスト完了。",
+     "who": "npc:Vaulrien",
+     "note": "持ち物がいっぱいで受け取れなかったときは、1つ空けてエリアを出入りし、もう一度話しかける。"
+    }
+   ]
+  },
+  "The Unnamed Way": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp・現行データ（Master Lao は Windurst Waters Map 2、Ifrit's Cauldron の Lindwurm Map＝Map 5、Sea Serpent Grotto Map 2）",
+   "steps": [
+    {
+     "t": "{海亀の甲羅}を用意する（競売所の素材→骨材、または Windurst Woods の骨工ギルド）。"
+    },
+    {
+     "t": "Lv75のジョブで Windurst Waters (South) (K-8)、HP#3、鼻の院の裏の桟橋の先にいる Master Lao に話しかける。",
+     "at": "Windurst Waters|K-8|2",
+     "who": "npc:Master Lao"
+    },
+    {
+     "t": "Master Lao に{海亀の甲羅}をトレードする。このあと4体の属性NMを順に倒す（レベル制限なし）。",
+     "who": "npc:Master Lao",
+     "trade": [
+      [
+       "海亀の甲羅",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Ifrit's Cauldron の Lindwurm Map（Map 5）(G-9) の溶岩の穴の Scorched Earth を調べる。Baelfyr がわく。",
+     "at": "Ifrit's Cauldron|G-9|5",
+     "note": "近道（スニーク・インビジ）：サバイバルガイド → 地図の K → L → (G-9)。先にまわりの敵を倒しておく。"
+    },
+    {
+     "t": "Baelfyr を倒す（サイレス耐性）。",
+     "at": "Ifrit's Cauldron|G-9|5",
+     "who": "mob:Baelfyr"
+    },
+    {
+     "t": "Western Altepa Desert (E-9)、Oasis of Hubol の北の Dry crumbled earth を調べる。Byrgen がわく。",
+     "at": "Western Altepa Desert|E-9",
+     "note": "近道：Eastern Altepa のサバイバルガイドで Western Altepa (E-9) 側へ入る。"
+    },
+    {
+     "t": "Byrgen を倒す。",
+     "at": "Western Altepa Desert|E-9",
+     "who": "mob:Byrgen"
+    },
+    {
+     "t": "Uleguerand Range の (D-8) と (E-8) の境目の Frozen earth を調べる。Gefyrst がわく。",
+     "at": "Uleguerand Range|D-8",
+     "note": "Xarcabard から入り、左下のトンネルを通れば遠回りしなくてよい。"
+    },
+    {
+     "t": "Gefyrst を倒す（サイレス・パライズ耐性）。",
+     "at": "Uleguerand Range|D-8",
+     "who": "mob:Gefyrst"
+    },
+    {
+     "t": "Cape Teriggan (G-6) の南西の隅、Frostmane へのトンネルの手前の Scattered Earth を調べる。Ungeweder がわく。",
+     "at": "Cape Teriggan|G-6",
+     "note": "近道：HP#1から。G-7 の北西の隅と考えるとわかりやすい。"
+    },
+    {
+     "t": "Ungeweder を倒す（スリプルIIで始められる）。",
+     "at": "Cape Teriggan|G-6",
+     "who": "mob:Ungeweder"
+    },
+    {
+     "t": "Master Lao に戻る。{マータレベル}・{インデポイズン}・{ジョブエモーション：風水士}・{羅盤}がもらえる。",
+     "who": "npc:Master Lao",
+     "note": "すでに{マータレベル}を持っているときは、先に捨てておく。"
+    },
+    {
+     "t": "【The Earth Holds Its Breath】風水士Lv40以上で（過去ではなく現代の）Master Lao に話しかける。",
+     "who": "npc:Master Lao",
+     "note": "The Unnamed Way を終えずに風水士になった人は先にそちらを終える。Lv1の{マータレベル}は捨てなくてよい（捨てたら Sylvie から5kで買える）。geo/indi 系の弱体があると楽になる。"
+    },
+    {
+     "t": "Norg の Captain's Hallway へ続く足場の上にいる Vestavius に話しかける。",
+     "at": "Norg",
+     "who": "npc:Vestavius"
+    },
+    {
+     "t": "{獣人銀貨}を手に入れ（競売所）、Sea Serpent Grotto へ行く。",
+     "note": "Silver Door を通るのに使う。"
+    },
+    {
+     "t": "Silver Door の先、(K-10) の小部屋の Corrupted Earth を調べる。Deranged Morbol がわく。",
+     "at": "Sea Serpent Grotto|K-10|2",
+     "who": "obj:Corrupted Earth",
+     "note": "風水士の弱体がかかっていないと即死のブレスを使う。強さは自分のレベルに合わせて変わる。"
+    },
+    {
+     "t": "Deranged Morbol を倒す。",
+     "at": "Sea Serpent Grotto|K-10|2",
+     "who": "mob:Deranged Morbol"
+    },
+    {
+     "t": "（任意）Norg の Vestavius に話しかけると短い会話がある。",
+     "who": "npc:Vestavius"
+    },
+    {
+     "t": "Master Lao に戻って報酬（{ダウザーワンド}・{フィリエベル}）をもらう。",
+     "who": "npc:Master Lao"
+    }
+   ]
+  },
+  "Echoes of the Earth": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp（Geoweave Thread は CatsEye 独自の品で日本語名は未確認）",
+   "steps": [
+    {
+     "t": "風水士Lv50以上で Lower Jeuno (H-9) の Othon's Garments の中にいる Nahele に話しかける。",
+     "at": "Lower Jeuno|H-9",
+     "who": "npc:Nahele",
+     "note": "先に The Earth Holds Its Breath を終えておく。"
+    },
+    {
+     "t": "Nahele に Geoweave Thread x2・{絹布}・{サーメットチップス} をトレードし、{テルリストクラコウ}を受け取る。",
+     "who": "npc:Nahele",
+     "trade": [
+      [
+       "絹布",
+       1
+      ],
+      [
+       "サーメットチップス",
+       1
+      ]
+     ],
+     "note": "Geoweave Thread は日本語名がわからないため、持ち物チェックに入れていない。"
+    },
+    {
+     "t": "Nahele に話しかけて次へ進む。",
+     "who": "npc:Nahele"
+    },
+    {
+     "t": "Nahele に Geoweave Thread x2・{ビロード}・{金糸} をトレードし、{テルリストグローブ}を受け取る。",
+     "who": "npc:Nahele",
+     "trade": [
+      [
+       "ビロード",
+       1
+      ],
+      [
+       "金糸",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Nahele に話しかけて次へ進む（Stormtalon を倒すよう言われる）。",
+     "who": "npc:Nahele"
+    },
+    {
+     "t": "The Sanctuary of Zi'Tah で Stormtalon を倒す。",
+     "at": "The Sanctuary of Zi'Tah",
+     "note": "わく場所は Wiki に書かれていない。"
+    },
+    {
+     "t": "Nahele に戻って{テルリストスロップス}を受け取る。",
+     "who": "npc:Nahele"
+    },
+    {
+     "t": "Nahele に話しかけて次へ進む。",
+     "who": "npc:Nahele"
+    },
+    {
+     "t": "Nahele に Geoweave Thread x2・{絹布}・{カーネリアン} をトレードし、{テルリストハット}を受け取る。",
+     "who": "npc:Nahele",
+     "trade": [
+      [
+       "絹布",
+       1
+      ],
+      [
+       "カーネリアン",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Nahele に話しかけて次へ進む（Petrified Spirit を倒すよう言われる）。",
+     "who": "npc:Nahele"
+    },
+    {
+     "t": "Ro'Maeve で Petrified Spirit を倒す。",
+     "at": "Ro'Maeve",
+     "note": "わく場所は Wiki に書かれていない。"
+    },
+    {
+     "t": "Nahele に戻って{テルリストコート}を受け取るとクエスト完了。",
+     "who": "npc:Nahele"
+    }
+   ]
+  },
+  "Daddy Issues": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "踊り子Lv66以上で Upper Jeuno (G-7) の Brittany に話しかける。",
+     "at": "Upper Jeuno|G-7",
+     "who": "npc:Brittany"
+    },
+    {
+     "t": "Brittany に{偉大な踊り子の証}をトレードして話を聞く。",
+     "who": "npc:Brittany",
+     "trade": [
+      [
+       "偉大な踊り子の証",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Jugner Forest [S] (K-9) の Mindy に話しかける。",
+     "at": "Jugner Forest [S]|K-9",
+     "who": "npc:Mindy",
+     "note": "ワイドスキャンでは Coyote coffer と出ることがある。"
+    },
+    {
+     "t": "準備できたら「はい」と答え、Malboro のNM Daddy を倒す。",
+     "at": "Jugner Forest [S]|K-9"
+    },
+    {
+     "t": "戦いのあと、Mindy にもう一度話しかける。",
+     "who": "npc:Mindy"
+    },
+    {
+     "t": "Brittany に戻るとレベル上限が75になる。",
+     "who": "npc:Brittany"
+    }
+   ]
+  },
+  "Immortal Kombat!": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "青魔道士Lv66以上で Aht Urhgan Whitegate (J-10) の Nandiyah に話しかける。",
+     "at": "Aht Urhgan Whitegate|J-10",
+     "who": "npc:Nandiyah"
+    },
+    {
+     "t": "Nandiyah に{偉大な青魔道士の証}をトレードする。",
+     "who": "npc:Nandiyah",
+     "trade": [
+      [
+       "偉大な青魔道士の証",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Wajaom Woodlands (F-11) から Aydeewa Subterrane に入り、Map 7 (F-11) の Razhud に話しかける。",
+     "at": "Aydeewa Subterrane|F-11|7",
+     "who": "npc:Razhud"
+    },
+    {
+     "t": "Razhud にもう一度話しかけて戦いを始め、勝つ。",
+     "who": "npc:Razhud"
+    },
+    {
+     "t": "戦いのあと、Razhud にもう一度話しかける。",
+     "who": "npc:Razhud"
+    },
+    {
+     "t": "Nandiyah に戻るとレベル上限が75になる。",
+     "who": "npc:Nandiyah"
+    }
+   ]
+  },
+  "Master of Puppets": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "からくり士Lv66以上で Bastok Markets (F-9) の Kirk に話しかける。",
+     "at": "Bastok Markets|F-9",
+     "who": "npc:Kirk"
+    },
+    {
+     "t": "Kirk に{偉大な絡繰士の証}をトレードする。",
+     "who": "npc:Kirk",
+     "trade": [
+      [
+       "偉大な絡繰士の証",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Arrapago Reef の Map 1 (J-6) の出口から Caedarva Mire へ入り、Map 1 (K-5) の Lars に話しかける。",
+     "at": "Caedarva Mire|K-5|1",
+     "who": "npc:Lars",
+     "note": "岩礁を通るには{ラミアの牙のカギ}が要る。"
+    },
+    {
+     "t": "Lars にもう一度話しかけて戦いを始め、勝つ。",
+     "who": "npc:Lars"
+    },
+    {
+     "t": "戦いのあと、Lars にもう一度話しかける。",
+     "who": "npc:Lars"
+    },
+    {
+     "t": "Kirk に戻るとレベル上限が75になる。",
+     "who": "npc:Kirk"
+    }
+   ]
+  },
+  "Missing Rum": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "コルセアLv66以上で Aht Urhgan Whitegate (J-12) の Jacquotte に話しかける。",
+     "at": "Aht Urhgan Whitegate|J-12",
+     "who": "npc:Jacquotte"
+    },
+    {
+     "t": "Jacquotte に{偉大なコルセアの証}をトレードする。",
+     "who": "npc:Jacquotte",
+     "trade": [
+      [
+       "偉大なコルセアの証",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Arrapago Reef の Map 5 (H-8) の Morgan に話しかける。",
+     "at": "Arrapago Reef|H-8|5",
+     "who": "npc:Morgan"
+    },
+    {
+     "t": "Morgan にもう一度話しかけて戦いを始め、勝つ。",
+     "who": "npc:Morgan"
+    },
+    {
+     "t": "戦いのあと、Morgan にもう一度話しかける。",
+     "who": "npc:Morgan"
+    },
+    {
+     "t": "Jacquotte に戻るとレベル上限が75になる。",
+     "who": "npc:Jacquotte"
+    }
+   ]
+  },
+  "Revenge of the Nerds": {
+   "sources_ja": "BG Wiki・seesaawiki catseyejp",
+   "steps": [
+    {
+     "t": "学者Lv66以上で The Eldieme Necropolis [S] (J-8) の Lewis に話しかける。",
+     "at": "The Eldieme Necropolis [S]|J-8",
+     "who": "npc:Lewis"
+    },
+    {
+     "t": "Lewis に{偉大な学者の証}をトレードする。",
+     "who": "npc:Lewis",
+     "trade": [
+      [
+       "偉大な学者の証",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Pashhow Marshlands [S] の G-5/G-6 の角の隠し通路から入り、(H-5) の Poindexter に話しかける。",
+     "at": "Pashhow Marshlands [S]|H-5",
+     "who": "npc:Poindexter"
+    },
+    {
+     "t": "Poindexter にもう一度話しかけて戦いを始める。本の敵がわくので倒す。",
+     "who": "npc:Poindexter",
+     "note": "50〜70の物理攻撃と400〜500の大ダメージの技、静寂を使う。{やまびこ薬}を持っていく。ストンスキン・ブリンク・アクアベールは必須。"
+    },
+    {
+     "t": "戦いのあと、Poindexter にもう一度話しかける。",
+     "who": "npc:Poindexter"
+    },
+    {
+     "t": "Lewis に戻るとレベル上限が75になる。",
+     "who": "npc:Lewis"
+    }
+   ]
+  }
+ }
+}

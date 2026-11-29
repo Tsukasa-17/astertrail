@@ -1,5 +1,5 @@
 {
-"version": "1.1.327",
+"version": "1.1.356",
 "files": [
 {
 "path": "LICENSE",
@@ -7,11 +7,11 @@
 },
 {
 "path": "NOTICE.md",
-"sha256": "b27ff6dd08d124e1639526e0fa00624af83a6a47bf4aeb0dde4b87b7bba7433a"
+"sha256": "a60359e1973324cde446dc9d069b5dec5c10014ab34cbd12b57341abb94e4170"
 },
 {
 "path": "README.md",
-"sha256": "34edf52aa151d672a4015dd75632d401c7ce803568148327b117fa8a096b60ef"
+"sha256": "31fc0e80efcb19799e8de93a8f3d867a842d86fa6b46fc29dbdc68f9ba664bed"
 },
 {
 "path": "TECH_VALIDATION.md",
@@ -19,7 +19,19 @@
 },
 {
 "path": "astertrail.lua",
-"sha256": "515d4d01812860cc3e89000174ae9217e32d283eccba794520ad45abd0d4c062"
+"sha256": "14c50480f67bb8df4e3970862eba7115684d2d2944b7b8f90bd3eb2c18a39e8f"
+},
+{
+"path": "assets/icons/ce_ace_32.png",
+"sha256": "d06002ab62e40517c58ee22ae2aefcc353e2a2531ab6fb28bbb294fe957b7c1a"
+},
+{
+"path": "assets/icons/ce_cw_32.png",
+"sha256": "64259191a6895b3db06c56bf4370565cd5d837f3dae55c1526d93c08057589d5"
+},
+{
+"path": "assets/icons/ce_wew_32.png",
+"sha256": "031edad1245d21f7f81eab046ddf3fa7b03f888250b36b25c75fd79e589a4164"
 },
 {
 "path": "assets/maps/z242_1.png",
@@ -39,11 +51,83 @@
 },
 {
 "path": "assets/marks/README.txt",
-"sha256": "bc3d1f621374e7e35c2ce7a9c6b55f90991cf438b14219d606af312c6ca3d086"
+"sha256": "e615bdacc9045710984c9a9e931f09b2700c6947a630f62877310016458769f3"
 },
 {
 "path": "assets/marks/example/blocked.png",
 "sha256": "a605d700d133ec42112c6ab754444791ca3b635e1390f32b47abed46ecf74f49"
+},
+{
+"path": "assets/marks/example/ce_ace.png",
+"sha256": "08e83eb53ef8e652c350af9b33f6bf519bdfb25cc3b4f95d40d4835435920c2c"
+},
+{
+"path": "assets/marks/example/ce_ace_blocked.png",
+"sha256": "1ee6afd7177ed2ec6d3cc949259acc5a5f6d3ce69b170b0ade2c3bbd7cb65ebf"
+},
+{
+"path": "assets/marks/example/ce_ace_complete.png",
+"sha256": "2844a8d9d0c97dcbaccd5a1da6e8e1b56203ae2577fedf45b5d41e78998f234b"
+},
+{
+"path": "assets/marks/example/ce_ace_progress.png",
+"sha256": "b4a94b9892ae6d52b3f6df6d9151c61263484dfb1aeb5c2783e61411916ab217"
+},
+{
+"path": "assets/marks/example/ce_ace_repeat.png",
+"sha256": "f73fa2865bf7b166451a90e2997ced4a68cecdca62dbd85f8684bd778627c69b"
+},
+{
+"path": "assets/marks/example/ce_ace_unavailable.png",
+"sha256": "12b01b22ce5be494a6fbcc29d99308d48dc9be72cec3151246aa75578cde69e3"
+},
+{
+"path": "assets/marks/example/ce_cw.png",
+"sha256": "90415385cd726fd0277388678129df5cd960cd3dc440e2687c4bc82e734e6490"
+},
+{
+"path": "assets/marks/example/ce_cw_blocked.png",
+"sha256": "9663ef4745602c65521d124946cc4d21d294940ee36634daa9dc2bb660888bae"
+},
+{
+"path": "assets/marks/example/ce_cw_complete.png",
+"sha256": "71e0e71e9a21df639161028d4f675738cf89312f5c68b3a8e77d3413b66f513a"
+},
+{
+"path": "assets/marks/example/ce_cw_progress.png",
+"sha256": "25ab9ba72f502477bdd92e8ea7093de1d9fdad8ca29983bde0efa27264bdb019"
+},
+{
+"path": "assets/marks/example/ce_cw_repeat.png",
+"sha256": "69ef2b6abb806bc1c22fd444e5859b4de4079235ef5d581201512d41643d18e2"
+},
+{
+"path": "assets/marks/example/ce_cw_unavailable.png",
+"sha256": "e01d358f2193e2854fd7ba2351a639ed5502a722f893e354254cd2a6cee49d69"
+},
+{
+"path": "assets/marks/example/ce_wew.png",
+"sha256": "2d10884ea1d111c810a605627f18509490b08bb3ed4eb70e437946b4caf05d18"
+},
+{
+"path": "assets/marks/example/ce_wew_blocked.png",
+"sha256": "119bb645719a9f2e9c05d9bebf7e915639f043519ee1e479b091238f08e4b49e"
+},
+{
+"path": "assets/marks/example/ce_wew_complete.png",
+"sha256": "232c2a4554debd03aec9672f214ca1a22282f9da065b5182a6b27b4f0e94bb4c"
+},
+{
+"path": "assets/marks/example/ce_wew_progress.png",
+"sha256": "d797365965427cb32c8379ce7d4d64121573fad230bb845d1715ea0d8f0c7328"
+},
+{
+"path": "assets/marks/example/ce_wew_repeat.png",
+"sha256": "8b785e76d5d3e11b4dbf88a1a6c4e03ba0ef805c65d87ba5201346144e1d1131"
+},
+{
+"path": "assets/marks/example/ce_wew_unavailable.png",
+"sha256": "5b4f78023303994371d4d456d50cff62a079ab19dbc21ad6887f49f52b2c65a6"
 },
 {
 "path": "assets/marks/example/complete.png",
@@ -127,7 +211,7 @@
 },
 {
 "path": "data/manifest.json",
-"sha256": "5bbf904545e939daa0922e23a2dae6dde9aaad39e56ae22a8ac6d6b552a2dab6"
+"sha256": "1c1b591c14668bf505d2b951208f93ca0921f58b2b31139ecb2e7988c7bd53e7"
 },
 {
 "path": "data/maps.json",
@@ -148,6 +232,10 @@
 {
 "path": "data/zones.json",
 "sha256": "5f293de2d9a5ade901020e9ea1f5e7d5adffb040f2dcd78ef23d0a350cdb7c67"
+},
+{
+"path": "data/guides/catseye_steps.json",
+"sha256": "99457742c3cacf363f213ece50c1f22feff1db0ec78c93af0dbb83688b67fc24"
 },
 {
 "path": "data/guides/step_map.json",
@@ -238,6 +326,10 @@
 "sha256": "4e80a9ad6ca73ea1ba3575f19b56ed7ebcc8c41792ef8a3647f925ef19e76633"
 },
 {
+"path": "data/quests/catseye.json",
+"sha256": "92759494a6a8384ad541a357454ef672edb63660bafb14e89c070dace690379b"
+},
+{
 "path": "data/quests/jeuno.json",
 "sha256": "a5a7ba0d73c9524a74df1e3cb6f8a8923f313744cf9ff1639a589d0b48ed42d9"
 },
@@ -295,19 +387,23 @@
 },
 {
 "path": "locales/en.json",
-"sha256": "4bbc63c54120fbd5acbfc11c7e5c1cdfd9e255f7a9f7763b792a8a399bbb5f84"
+"sha256": "1e09450ea73b4e48b5218d8f4c4dcae5f953706e521edf31c8182b4b5505a4cd"
 },
 {
 "path": "locales/ja.json",
-"sha256": "a6d7d89467b1d010036434537cf66e44d3c340140a5de56ca5ed89abe823c24c"
+"sha256": "35080f46f6827e73ca6c9e5b31a1b0d3167f00708603654b01ff2fe887cd1238"
 },
 {
 "path": "src/app.lua",
-"sha256": "5c7f3646282cdd3d0557fd11aa056918257fcb04fac2df1436f87d4a4b9ced77"
+"sha256": "153d29c99f46dabd1959f7395ad73e1053b29ce0026547da32f3b0ee5af2793b"
 },
 {
 "path": "src/build_flags.lua",
 "sha256": "39a392d74884d21858461c5d4cb43d6a0418f64e9bbe74896fe4724c6309fcff"
+},
+{
+"path": "src/core/catseye.lua",
+"sha256": "fa71658042874c69fc5d06cf77ee4517956d08057281072881a94d5357d33491"
 },
 {
 "path": "src/core/compass.lua",
@@ -315,11 +411,15 @@
 },
 {
 "path": "src/core/data.lua",
-"sha256": "3a68617d640c5f18621afdc1399453f44487b6135bddc70504684e89ee00c212"
+"sha256": "5d1c94f0beddaddf8c55734520c0dbf82a287c9aaee61f3b8034ae68f9f2994f"
 },
 {
 "path": "src/core/diagnostics.lua",
 "sha256": "78798338bc3966e2788b6d7165ebca1d3b78c8e5969d4b5f6a1eaa408b8eb8df"
+},
+{
+"path": "src/core/event_watch.lua",
+"sha256": "07c66fa760491671f579fed17ad76486c18112c4c491d41a884e0c1f7c9d0f39"
 },
 {
 "path": "src/core/exits.lua",
@@ -359,7 +459,7 @@
 },
 {
 "path": "src/core/marks.lua",
-"sha256": "ab9c3ce1000a028a81c2cda56b33de883a2dfa014dbd15ec59ae4a09df746f1c"
+"sha256": "cf0fe5dda1c81b2648b02901645312402da1c770978b394649f7f8fe0e8f4714"
 },
 {
 "path": "src/core/perf.lua",
@@ -375,7 +475,7 @@
 },
 {
 "path": "src/core/progress.lua",
-"sha256": "7b18e863618dd5fddb70a1ca3496597edbd5fa0f70bf6f0a778502301a4bf7bf"
+"sha256": "37db4eb812857639feecebac9f0e154dcdf680082bdcb054291bae4d7ae6c1b3"
 },
 {
 "path": "src/core/project.lua",
@@ -391,7 +491,7 @@
 },
 {
 "path": "src/core/settings.lua",
-"sha256": "ce365bff9bfb443fff704da3d9dc1acf2aab3bad354784f5b4e9af12b92c94f7"
+"sha256": "877b8be8136289efa28d189c3a21e57e00538cad8cdefc34e54c4778f77c230d"
 },
 {
 "path": "src/core/shortcut.lua",
@@ -431,7 +531,7 @@
 },
 {
 "path": "src/platform/ashita.lua",
-"sha256": "d2f3ca8c8aeab06609f1eefbd705896fb3027774996a89f6670d4a477f5f4a96"
+"sha256": "4afda76486aa7273a8efd20d2024d3f9e50ce1daca53b3c670b266214f9eface"
 },
 {
 "path": "src/platform/cp932.lua",
@@ -439,19 +539,19 @@
 },
 {
 "path": "src/platform/vanacore_ext.lua",
-"sha256": "bec46a75bb957618de7ac1a9c881300eb4c022ef594829b047f457a5cd26d40c"
+"sha256": "5adad825cfffa1ba1133f6a8455eb9110453b9bc651b3a32308e322f429af83e"
 },
 {
 "path": "src/ui/book.lua",
-"sha256": "c8e8c28b5216ef0c48fd0c1725b9831ca1c35b68621c6cdc05e364d6abd3d76f"
+"sha256": "24e8e310d1058ea742bfbf54b15fcb3b1f1e759dd04932a07e567f52bb2da075"
 },
 {
 "path": "src/ui/book_sf.lua",
-"sha256": "a52f604bb9e9f145b439c0d41870ad148befd552a0d53181066f2e3911117287"
+"sha256": "da9e9fa64dbecc2806f5282f85b28ebac158e073305af56b95af4e0b4fb396c4"
 },
 {
 "path": "src/ui/colored_text.lua",
-"sha256": "5809ed40494cc3d151f1ff9cd630dbd423713554f16b780e8a16494ec266a698"
+"sha256": "3701906aca7f094985fe502ee7238ac52b32dc9b0c9f6b1f619c54d6dd35dbd3"
 },
 {
 "path": "src/ui/compass.lua",
@@ -471,7 +571,7 @@
 },
 {
 "path": "src/ui/detail.lua",
-"sha256": "47e25c6c696f0861ead7c68deb254ad14b51abaaca31fa81392ab0d18b640a60"
+"sha256": "07030755a2fe15d649d6944c97ee9367b251f4bc30d5ea3f32c348d92561dbb1"
 },
 {
 "path": "src/ui/detail_win_sf.lua",
@@ -483,7 +583,7 @@
 },
 {
 "path": "src/ui/eminence_sf.lua",
-"sha256": "6dcf295287e4431c5bb8df31f3ee85f5d1672a009f9fa8fd6a41983642bfac88"
+"sha256": "9b5fa32815f8cf2f0a1c4d99d2b4e7aef311075626699b641d8e689f1ff566db"
 },
 {
 "path": "src/ui/eminence_win_sf.lua",
@@ -511,23 +611,23 @@
 },
 {
 "path": "src/ui/item_tip.lua",
-"sha256": "5f3da47f80f50a55e60e79902acf2aaa43c92275d6945dfb4a411853bcb794b0"
+"sha256": "e5dedff68496698f945d4792905d416f7e8d68d9de8872e28461e5e5793a1f92"
 },
 {
 "path": "src/ui/labels.lua",
-"sha256": "92307095065471ca9c766437c37fb09c278fe1ef8c5a495fd1ede8304754ef98"
+"sha256": "fe7e2290beb5039179f343bd06b4a121c1344870084ab95ca150444d9c17b0f1"
 },
 {
 "path": "src/ui/map_sf.lua",
-"sha256": "a2d7cb1e68fe820a67039e2593d741f22b7019da01af71fcceec04031bec1f33"
+"sha256": "037c087d140c5592db9449356c2c338dce7b6a9ef9214d5ce1b34ff7cb316a13"
 },
 {
 "path": "src/ui/map_view.lua",
-"sha256": "a1db475a959d637a0edfb8b9f6c5f5b567699d92227e992f9944dd8d26ac0f23"
+"sha256": "06d141be198277458b43295deb80981bacd50698bb6c546ad763ce8b93c7f25c"
 },
 {
 "path": "src/ui/marks.lua",
-"sha256": "eaf561b80cd6fd17f9d242fcbb10b64b0b960931e8aa664d227d043a7c60173b"
+"sha256": "e715f9564eacc5f5a3c165cd75f3370a237d03b4cd464e651e9d2f81a82526c8"
 },
 {
 "path": "src/ui/notices.lua",
@@ -543,7 +643,7 @@
 },
 {
 "path": "src/ui/settings_sf.lua",
-"sha256": "1f8a440e49bfcf267f4127bfbeb1ca0022b2a1776391a76b9ff843a445668f55"
+"sha256": "9ea63f83854a67774714efaa2144bf87f225ea501d784f769223aa397b2abacc"
 },
 {
 "path": "src/ui/settings_ui.lua",
@@ -555,7 +655,7 @@
 },
 {
 "path": "src/ui/theme.lua",
-"sha256": "9eca78f643f0fae3dacee205cbcee6a3ef1330228415c5912c847d0fc8963151"
+"sha256": "214eb2b5ad88228201c755c0d115988cb98571c7d4a7303af5e4be2f61f5a018"
 },
 {
 "path": "src/ui/title_close.lua",
@@ -563,11 +663,11 @@
 },
 {
 "path": "src/ui/tracker.lua",
-"sha256": "b398f04a76990ab7a5f19b72dc1ab88704fd37cc8cb6f9e868ebc03be2121d32"
+"sha256": "fa4277f1b999c7e9c7a45fad70797012be729a64ac9cd9a10b596608a86d1619"
 },
 {
 "path": "src/ui/tracker_sf.lua",
-"sha256": "40c8a09d96b669951d973b0af21d7e0466f90ced725c718cccae34d2eeb87394"
+"sha256": "2beeed97cc14541290a1989b41ca091b32bdc9b552b74e58c8b169374131e5ee"
 },
 {
 "path": "src/ui/update_panel_ui.lua",
@@ -579,7 +679,7 @@
 },
 {
 "path": "src/ui/widgets.lua",
-"sha256": "b0304b94e292750acb53401c18d5568af2e9d197f071bc53738fc2c65edc65fc"
+"sha256": "761cbe1b62b091692f8c93b78c80893c757276348349fc7585f49ba27d09e4a3"
 },
 {
 "path": "src/ui/window.lua",

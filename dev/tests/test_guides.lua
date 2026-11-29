@@ -15,16 +15,18 @@ for _, q in ipairs(D.quests) do
         n_guides = n_guides + 1
         eq(q.steps_draft, nil, 'no draft kept in memory ' .. q.id)
         for _, s in ipairs(q.steps) do
-            check(s.id:find('#g'), 'new id ' .. s.id)
+            -- 0.1.333〜：CatsEye は書き直した手順（#rNN）
+            check(s.id:find(q.category == 'catseye' and '#r' or '#g'), 'new id ' .. s.id)
             eq(D:quest_of_step(s.id), q, 'step quest ' .. s.id)
             check(s.next_line_ja and s.next_line_ja ~= '', 'line ' .. s.id)
-            check(not s.next_line_ja:find('→'), 'one action per step (no arrows) ' .. s.id)
+            -- 0.1.328〜：CatsEye のシートの手順は、道順の「→」もシートのまま
+            if q.category ~= 'catseye' then check(not s.next_line_ja:find('→'), 'one action per step (no arrows) ' .. s.id) end
             for _, n in ipairs(s.next) do check(D:step(n), 'next ' .. n) end
             if s.target then check(D:target(s.target), 'target ' .. s.target) end
         end
     end
 end
-eq(n_guides, 1829, 'all guides')
+eq(n_guides, 1911, 'all guides (0.1.328: +82 Catseye)')
 
 -- 対応表：古い id 1168件。どれも新しい手順（同じクエスト）に当たり、古い id は手順として出てこない
 local map_doc = json.decode(io.open(ROOT .. '/data/guides/step_map.json'):read('*a'))

@@ -25,7 +25,7 @@ eq(util.utf8_cut('あいうえお', 3), 'あいう…', 'utf8_cut'); eq(util.utf
 local fs = posix_fs()
 local D = data_mod.load(fs, ROOT .. '/data/')
 eq(#D.errors, 0, 'data errors: ' .. json.encode(D.errors, true))
-eq(#D:list('quest'), 1168, 'quests'); eq(#D:list('mission'), 661, 'missions')
+eq(#D:list('quest'), 1250, 'quests (0.1.328: +82 Catseye)'); eq(#D:list('mission'), 661, 'missions')
 eq(D.version, '2026.11.20-125', 'data version')
 local q = D:quest('quest.sandoria.001'); check(q, 'quest')
 eq(q.name_en, "The Merchant's Bidding", 'english name')
@@ -34,10 +34,17 @@ local loc = D:location_text(s1, function (k) return k end)
 check(loc:find('E%-8'), 'grid in location: ' .. loc)
 for _, qq in ipairs(D.quests) do
     for _, st in ipairs(qq.steps) do
-        check(st.text_status == (qq.guide and 'guide_v1' or 'draft_from_sheet'), 'text status ' .. st.id)
+        -- 0.1.328〜：CatsEye独自クエストの手順は CatsEye のシートから（catseye_sheet）
+        -- 0.1.333〜：すべて書き直し（catseye_rewrite）
+        local want = qq.category == 'catseye' and 'catseye_rewrite' or (qq.guide and 'guide_v1' or 'draft_from_sheet')
+        check(st.text_status == want, 'text status ' .. st.id)
         for _, n in ipairs(st.next or {}) do check(D:step(n), 'next exists ' .. n) end
     end
-    check(qq.sources and qq.sources[1] and qq.sources[1].url:find('^https://wiki%.ffo%.jp/'), 'source url ' .. qq.id)
+    if qq.category == 'catseye' then
+        check(qq.sources and qq.sources[1] and qq.sources[1].url:find('^https://docs%.google%.com/spreadsheets/'), 'catseye source ' .. qq.id)
+    else
+        check(qq.sources and qq.sources[1] and qq.sources[1].url:find('^https://wiki%.ffo%.jp/'), 'source url ' .. qq.id)
+    end
 end
 
 -- progress

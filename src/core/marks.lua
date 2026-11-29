@@ -35,6 +35,32 @@ marks.ICON_RANK = {
 }
 marks.ICONS = { 'main', 'sub', 'repeat', 'unavailable', 'progress', 'blocked', 'complete', 'hunt', 'guard', 'fame' }
 
+-- 0.1.353〜（T-28）：CatsEye 独自のクエストの見た目。icon（状態のアイコンの名前）はそのまま判定に使い、
+-- 描くときだけモードの絵にする。未受注（sub）はモードの絵だけ、ほかの状態はモードの絵の右下に状態の小さな札。
+-- 討伐・名声・ゲートガード・ミッションなどはそのまま。base は 'ce_ace' など（catseye.mode_look）
+marks.CE_STATES = { progress = true, complete = true, blocked = true, unavailable = true, ['repeat'] = true }
+function marks.ce_look(icon, base)
+    if type(icon) ~= 'string' then return icon end
+    base = base or 'ce_ace'
+    if icon == 'sub' then return base end
+    if marks.CE_STATES[icon] then return base .. '_' .. icon end
+    return icon
+end
+-- 見た目の名前から、絵の元（'ce_ace' など）と状態（無ければ 'sub'）。CatsEye の見た目でなければ nil
+function marks.ce_parts(look)
+    if type(look) ~= 'string' then return nil end
+    local base, st = look:match('^(ce_%a+)_(%a+)$')
+    if base and marks.CE_STATES[st] then return base, st end
+    if look:match('^ce_%a+$') then return look, 'sub' end
+    return nil
+end
+-- 説明（marks.icon.*）に使う状態の名前
+function marks.look_state(look)
+    local base, st = marks.ce_parts(look)
+    if base then return st end
+    return look
+end
+
 function marks.rank_of(w)
     if not w then return 99 end
     return marks.ICON_RANK[w.icon or ''] or (10 + (marks.ROLE_RANK[w.role] or 89))
@@ -765,6 +791,21 @@ local function role_of(step, tg)
     return nil
 end
 
+-- 0.1.348〜：手順（なければ相手）の分かっている座標。同じゾーンのものだけ
+function marks.known_pos(sloc, tloc)
+    local function p_of(loc)
+        local p = type(loc) == 'table' and loc.pos
+        if type(p) == 'table' and tonumber(p.x) and tonumber(p.y) then
+            return { x = tonumber(p.x), y = tonumber(p.y), z = tonumber(p.z) }
+        end
+        return nil
+    end
+    local p = p_of(sloc)
+    if p then return p end
+    if sloc and tloc and sloc.zone_id and tloc.zone_id and sloc.zone_id ~= tloc.zone_id then return nil end
+    return p_of(tloc)
+end
+
 local function wanted_from_target(tg, role, q, step)
     if not tg or not tg.name_en then return nil end
     -- 手順にマスが無くても、同じゾーンの対象に分かっているマスがあればそれを使う
@@ -804,6 +845,10 @@ local function wanted_from_target(tg, role, q, step)
         step_id = step and step.id or nil,
         target_id = tg.id,
         server_id = server_id,
+        -- 0.1.348〜：分かっている座標（手順か相手の location.pos）と、CatsEye 独自のクエストか。
+        -- 名前の出ない相手（???）を代わりに使うときの決まりに使う
+        pos = marks.known_pos(sloc, tloc),
+        catseye = (q and q.category == 'catseye') or nil,
     }
 end
 
@@ -957,13 +1002,16 @@ function marks.wanted(data, progress, opts)
             -- デバッグONのとき、完了していても選んだ「今」の手順に印を出す（0.1.191〜）
             if opts.debug then
                 local step = progress:current_step(q.id)
+                -- 0.1.354〜：完了して icon が無いクエストも、完了の印を付ける（前は印なしで名前だけになった）。
+                -- CatsEye 独自のクエストはモードの絵＋完了の札になる
+                local dicon = icon or 'complete'
                 if step then
                     if step.target then
                         local tg = data:target(step.target)
                         local role = role_of(step, tg)
-                        add_wanted(role and with_icon(wanted_from_target(tg, role, q, step), icon))
+                        add_wanted(role and with_icon(wanted_from_target(tg, role, q, step), dicon))
                     end
-                    marks.add_extra_targets(data, q, step, icon, add_wanted, with_icon)
+                    marks.add_extra_targets(data, q, step, dicon, add_wanted, with_icon)
                     marks.add_step_mobs(data, q, step, add_wanted)
                 end
             end
@@ -1110,6 +1158,7 @@ end
 
 -- 見えている相手と照合する。画面外は呼び出し側で落とす。
 -- ctx: { zone_id, grid_of(ent, wanted) -> grid or nil }
+marks.EXAMINE_STANDIN_YALMS = 5
 function marks.match(wanted_list, entities, ctx)
     ctx = ctx or {}
     local placed = {} -- key=entity identity -> { entity, roles = {wanted...}, rank }
@@ -1209,12 +1258,23 @@ function marks.match(wanted_list, entities, ctx)
         elseif w.same_name and not w.moves and w.grid then
             -- 同名で座標がある（require_grid と同じだが、上で既に処理）
         end
-        -- 調べる対象：名前で見つからなければ、同じマス（と隣）の名前が出ない相手も候補にする
-        if w.role == 'examine' and #cands == 0 and w.grid and not w.server_id then
+        -- 調べる対象：名前で見つからなければ、同じマス（と隣）の名前が出ない相手も候補にする。
+        -- 0.1.348〜（t1083u）：座標が分かっている相手は、その座標のそば（EXAMINE_STANDIN_YALMS 以内）の相手だけ。
+        -- CatsEye 独自のクエストは、座標が分からなければ使わない（独自の物は名前が出る。名前の見えない間に
+        -- 近くの別の ??? に印が付いていた：Navigating the Nest の Buried Brais が、Gloves のそばの ??? に付いた）
+        local standin = w.role == 'examine' and #cands == 0 and w.grid and not w.server_id
+        if standin and w.catseye and not w.pos then standin = false end
+        if standin then
             local exact, near = {}, {}
             for _, ent in ipairs(entities or {}) do
                 local n = marks.norm_name(ent and ent.name)
-                if n == nil or n == '???' then
+                local at_pos = true
+                if w.pos then
+                    local ex, ey = tonumber(ent and ent.x), tonumber(ent and ent.y)
+                    at_pos = ex ~= nil and ey ~= nil
+                        and ((ex - w.pos.x) ^ 2 + (ey - w.pos.y) ^ 2) <= marks.EXAMINE_STANDIN_YALMS ^ 2
+                end
+                if (n == nil or n == '???') and at_pos then
                     local g = nil
                     if ctx.grid_of then
                         g = ctx.grid_of(ent, w)
@@ -1285,6 +1345,7 @@ end
 
 -- 近くの調べるオブジェクト（0.1.58〜、設定でオン）。クエストに関係ないものにも名前だけを出す。
 -- 対象：読み込まれている NPC のうち、??? か、動かない見た目の相手（type 2）・扉など（type 3）。
+-- 名前と位置は読み込まれている本体（メモリ）から読む。公式の NPC 一覧・DAT の名前は使わない（独自の相手も出る）。
 -- type は VanaCore の vana.game.entity の type（docs/addons/04-game-data.md）。Ashita の GetType も同じ値。
 -- 印を付けている相手、死んでいる相手、モンスター・PC、名前の無い相手、遠い相手は外す。
 -- opts: { skip = { [index] = true }, px, py（自分の位置）, radius（ヤルム）, info = function(ent) → { type, targetable, name_shown } }
@@ -1301,7 +1362,9 @@ function marks.nearby_objects(ents, opts)
         local name = marks.norm_name(ent.name)
         local ok = idx ~= nil and not skip[idx] and name ~= nil and not ent.dead
             and ent.kind ~= 'mob' and ent.kind ~= 'pc'
-            and tonumber(idx) < 0x400
+            -- 0x400〜0x6FF は PC。0x700〜 はサーバーがあとから出す相手（0.1.342〜：CatsEye 独自の
+            -- Buried Tekko＝0x702 など。前は < 0x400 で外していて名前が出なかった）。種類は下の type で見る
+            and (tonumber(idx) < 0x400 or tonumber(idx) >= 0x700)
             and ent.x ~= nil and ent.y ~= nil
         local d2
         if ok and px and py then

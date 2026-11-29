@@ -64,7 +64,7 @@ local FALLBACK = {
     ImGuiTableBgTarget_RowBg0 = 1, ImGuiTableBgTarget_RowBg1 = 2,
     ImGuiChildFlags_Borders = 1,
     ImGuiCond_Always = 1, ImGuiCond_FirstUseEver = 4,
-    ImGuiMouseCursor_ResizeEW = 4,
+    ImGuiMouseCursor_ResizeNS = 3, ImGuiMouseCursor_ResizeEW = 4,
     ImGuiHoveredFlags_ChildWindows = 1, ImGuiHoveredFlags_AnyWindow = 4,
     ImGuiFocusedFlags_ChildWindows = 1, ImGuiFocusedFlags_RootAndChildWindows = 3,
 }
@@ -136,6 +136,7 @@ theme.palette = {
     ic_done    = { 0.36, 0.84, 0.46 },   -- 目標達成：若葉色
     ic_bad     = { 0.90, 0.28, 0.26 },   -- 受けられない・進められない：赤
     ic_fame    = { 0.86, 0.36, 0.84 },   -- 名声を教えてくれる人（0.1.69〜）：赤紫（ほかの印と重ならない色）
+    ic_catseye = { 150 / 255, 110 / 255, 1.00 }, -- CatsEye 独自のクエストのリング（0.1.353〜）：すみれ色 #966EFF（空色と赤紫の間）
     compass_blue = { 0.22, 0.52, 0.96 }, -- 本の上の行のコンパスの絵（0.1.173〜）：🧭 のような青
     star_gold  = { 0.95, 0.75, 0.22 },   -- 本の上の行のトラッカーの星（0.1.177〜）
     star_rim   = { 1.00, 0.91, 0.58 },

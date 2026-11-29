@@ -1279,6 +1279,11 @@ function M.info_for_key(id)
 end
 
 -- 必要品（単一番号だけ詳細。複数番号はグループとして名前だけ）
+-- オーグメントの色（どの見た目でも同じ。品の琥珀色・差し色の金／シアンと見分ける明るい緑。0.1.333〜）
+M.AUGMENT_LABEL = '【オーグメント】'
+M.AUGMENT_HEAD_COLOR = { 0.45, 0.95, 0.50, 1.0 }
+M.AUGMENT_COLOR = { 0.70, 1.00, 0.72, 1.0 }
+
 function M.info_for_need(need)
     if not need or type(need) ~= 'table' then return nil end
     if need.kind == 'key_item' or need.key_item_id or need.key_item_ids then
@@ -1355,10 +1360,51 @@ function M.lines(ui, info)
     if info.description and info.description ~= '' then
         out[#out + 1] = { text = info.description, desc = true }
     end
+    if type(info.augment) == 'string' and info.augment ~= '' then
+        -- CatsEye の報酬に付くオーグメント（シートの文のまま、0.1.333〜）。
+        -- 見出し「【オーグメント】」と本文を、ほかの行と違う緑で出す（区切り線の下。t1040u）
+        out[#out + 1] = { text = M.AUGMENT_LABEL, augment_head = true }
+        out[#out + 1] = { text = info.augment, augment = true }
+    end
     if info.kind == 'item_group' or info.kind == 'key_item_group' then
         out[#out + 1] = { text = t('item_tip.group', { name = info.name or '', n = tostring(#(info.ids or {})) }) }
     end
     return out
+end
+
+-- 設定の「アイテムのツールチップの文字サイズ」（0.1.334〜）。設定が無ければ 100%
+function M.font_scale(ui)
+    local S = ui and ui.settings
+    local ok, smod = pcall(require, 'src.core.settings')
+    if not ok or not smod or type(S) ~= 'table' then return 1.0 end
+    local v = tonumber(smod.font_for(S, 'item_tip')) or 1.0
+    local lo, hi = smod.font_range('item_tip')
+    if v < lo then v = lo elseif v > hi then v = hi end
+    return v
+end
+
+-- ツールチップの窓に文字の大きさを当てる。戻り値：くっきりフォントを積んだか、窓の倍率（見出しの 1.18 倍の元）
+function M.apply_font(ui, k)
+    local imgui = ui and ui.imgui
+    if not imgui then return false, 1.0 end
+    k = tonumber(k) or 1.0
+    local okc, cf = pcall(require, 'src.ui.crisp_font')
+    local base = tonumber(ui._font_base)
+    if okc and cf and cf.active and base and base > 0 and cf.active(ui.settings) then
+        local okp, pushed = pcall(cf.push, imgui, ui.settings, base, k)
+        if okp and pushed then return true, 1.0 end
+    end
+    if not imgui.SetWindowFontScale then return false, 1.0 end
+    pcall(imgui.SetWindowFontScale, 1.0)
+    local ws = k
+    if base and base > 0 and imgui.GetFontSize then
+        local okf, s1 = pcall(imgui.GetFontSize)
+        s1 = okf and tonumber(s1) or nil
+        -- 親の窓で積まれたフォントの大きさを引き継いでいるときは、その分を割り戻す
+        if s1 and s1 > 0 then ws = k / (s1 / base) end
+    end
+    pcall(imgui.SetWindowFontScale, ws)
+    return false, ws
 end
 
 local function begin_tip(imgui)
@@ -1392,7 +1438,8 @@ local function set_cursor_xy(imgui, x, y)
     pcall(imgui.SetCursorScreenPos, { x = x, y = y })
 end
 
-local function push_card_style(imgui)
+local function push_card_style(imgui, k)
+    k = tonumber(k) or 1
     local n_col, n_var = 0, 0
     local function col(name, rgba)
         if not imgui.PushStyleColor then return end
@@ -1418,17 +1465,27 @@ local function push_card_style(imgui)
     col('ImGuiCol_PopupBg', bg)
     col('ImGuiCol_WindowBg', bg)
     col('ImGuiCol_Border', border)
-    var('ImGuiStyleVar_WindowRounding', 8)
-    var('ImGuiStyleVar_PopupRounding', 8, true)
+    var('ImGuiStyleVar_WindowRounding', math.floor(8 * k + 0.5))
+    var('ImGuiStyleVar_PopupRounding', math.floor(8 * k + 0.5), true)
     var('ImGuiStyleVar_WindowBorderSize', 1)
-    var('ImGuiStyleVar_WindowPadding', { 10, 10 })
+    local pad = math.floor(10 * k + 0.5)
+    var('ImGuiStyleVar_WindowPadding', { pad, pad })
     return function ()
         for _ = 1, n_var do pcall(imgui.PopStyleVar, 1) end
         for _ = 1, n_col do pcall(imgui.PopStyleColor, 1) end
     end
 end
 
-local function draw_icon_square(imgui, tex)
+-- アイコンの枠も文字サイズの設定に合わせる（0.1.334〜。48px が 100%）
+function M.icon_sizes(k)
+    k = tonumber(k) or 1
+    local icon = math.floor(ICON * k + 0.5)
+    local box = math.floor(ICON_BOX * k + 0.5)
+    return icon, box
+end
+
+local function draw_icon_square(imgui, tex, k)
+    local ICON, ICON_BOX = M.icon_sizes(k)
     local x, y = cursor_xy(imgui)
     local dl = imgui.GetWindowDrawList and imgui.GetWindowDrawList()
     local accent = theme.is_sf() and 'sf_cyan' or 'accent'
@@ -1450,12 +1507,12 @@ local function draw_icon_square(imgui, tex)
         set_cursor_xy(imgui, x, y)
         if imgui.Dummy then pcall(imgui.Dummy, { ICON_BOX, ICON_BOX }) end
     end
-    if imgui.SameLine then pcall(imgui.SameLine, 0, 10) end
+    if imgui.SameLine then pcall(imgui.SameLine, 0, math.floor(10 * (tonumber(k) or 1) + 0.5)) end
 end
 
-local function draw_wrapped(imgui, col, text)
+local function draw_wrapped(imgui, col, text, k)
     if imgui.PushTextWrapPos then
-        local w = 300
+        local w = math.floor(300 * (tonumber(k) or 1) + 0.5)
         local cx = 0
         if imgui.GetCursorPosX then
             local ok, v = pcall(imgui.GetCursorPosX)
@@ -1488,12 +1545,16 @@ local function draw_tip(ui, info)
         end
         return false
     end
-    local pop_style = push_card_style(imgui)
+    local k = M.font_scale(ui)
+    local pop_style = push_card_style(imgui, k)
     local opened, has = begin_tip(imgui)
     if not opened then
         pop_style()
         return text_only()
     end
+    -- 文字サイズ（0.1.334〜、t1041u）：設定の「アイテムのツールチップ」。ツールチップは新しい窓なので、
+    -- くっきりフォントがあればその大きさで積み、無ければ倍率で合わせる（4K 用の大きい値もそのまま）
+    local crisp_pushed, ws = M.apply_font(ui, k)
     local ok = pcall(function ()
         local tex
         if info.kind == 'item' and info.id and info.icon_bytes then
@@ -1503,14 +1564,14 @@ local function draw_tip(ui, info)
         end
         local has_icon = tex and imgui.Image
         if has_icon or (info.kind == 'item' and info.icon_bytes) then
-            draw_icon_square(imgui, tex)
+            draw_icon_square(imgui, tex, k)
         end
         if imgui.BeginGroup then imgui.BeginGroup() end
         for _, ln in ipairs(lines) do
             if ln.heading then
-                if imgui.SetWindowFontScale then pcall(imgui.SetWindowFontScale, 1.18) end
+                if imgui.SetWindowFontScale then pcall(imgui.SetWindowFontScale, ws * 1.18) end
                 theme.TextColored(imgui, theme.col('heading'), ln.text)
-                if imgui.SetWindowFontScale then pcall(imgui.SetWindowFontScale, 1.0) end
+                if imgui.SetWindowFontScale then pcall(imgui.SetWindowFontScale, ws) end
             elseif ln.tags then
                 local tag = theme.is_sf() and (theme.col('sf_cyan') or theme.col('accent')) or theme.col('accent')
                 theme.TextColored(imgui, tag, ln.text)
@@ -1519,13 +1580,22 @@ local function draw_tip(ui, info)
             elseif ln.stat then
                 theme.TextColored(imgui, theme.col('muted'), ln.text)
             elseif ln.desc then
-                draw_wrapped(imgui, theme.col('text'), ln.text)
+                draw_wrapped(imgui, theme.col('text'), ln.text, k)
+            elseif ln.augment_head then
+                if imgui.Separator then pcall(imgui.Separator) end
+                theme.TextColored(imgui, M.AUGMENT_HEAD_COLOR, ln.text)
+            elseif ln.augment then
+                draw_wrapped(imgui, M.AUGMENT_COLOR, ln.text, k)
             else
                 theme.TextColored(imgui, theme.col('text'), ln.text)
             end
         end
         if imgui.EndGroup then imgui.EndGroup() end
     end)
+    if crisp_pushed then
+        local cf = package.loaded['src.ui.crisp_font']
+        if cf and cf.pop then cf.pop(imgui) end
+    end
     if has then end_tip(imgui) end
     pop_style()
     if not ok then return text_only() end
@@ -1580,6 +1650,13 @@ function M.show_for_need(ui, need)
         elseif (not info.name or info.name == '') and fallback ~= '' then
             info.name = fallback
         end
+        -- CatsEye の報酬のオーグメント（0.1.333〜）。資料の表を書きかえないよう写しに足す
+        if need and type(need.augment) == 'string' and need.augment ~= '' then
+            local c = {}
+            for k, v in pairs(info) do c[k] = v end
+            c.augment = need.augment
+            info = c
+        end
         if (not info.name or info.name == '') and (not info.description or info.description == '') then
             return false
         end
@@ -1607,6 +1684,7 @@ function M.need_from_piece(piece)
         item_ids = piece.item_ids,
         key_item_id = piece.key_item_id,
         key_item_ids = piece.key_item_ids,
+        augment = piece.augment,
     }
     if not n.item_id and not n.item_ids and not n.key_item_id and not n.key_item_ids then
         return nil

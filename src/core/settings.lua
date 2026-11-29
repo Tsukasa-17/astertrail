@@ -33,7 +33,7 @@ function settings.defaults()
         font_scale = 1.0,          -- その他（設定・必要品まとめ・お知らせ・入口アイコン）
         -- 場所ごとの文字の大きさ。窓の大きさは変えない（SetWindowFontScale だけ）。
         -- list（0.1.209〜）：本の一覧（見出しの木と表）だけ。まだ無い保存は「本」の値
-        fonts = { book = 1.0, list = 1.0, detail = 1.0, tracker = 1.0, eminence = 1.0, map = 1.0, overhead_quest = 1.0, overhead_name = 1.0 },
+        fonts = { book = 1.0, list = 1.0, detail = 1.0, tracker = 1.0, eminence = 1.0, map = 1.0, overhead_quest = 1.0, overhead_name = 1.0, item_tip = 1.0 },
         -- 通常メニューの縁取り・影（0.1.236〜）。初期は今までの見た目（縁取り 1px、影あり）
         -- 斜体は使わない（0.1.235 の斜体フォントで日本語が「?」になったため。保存に残っていても無視する）
         font_italic = false,
@@ -232,6 +232,8 @@ function settings.defaults()
             ring_complete = { 92, 214, 117 }, ring_repeat = { 148, 209, 163 }, ring_unavailable = { 230, 71, 66 },
             ring_hunt = { 255, 153, 140 }, ring_main = { 250, 194, 56 }, ring_guard = { 250, 212, 128 },
             ring_fame = { 219, 92, 214 },
+            -- 0.1.353〜（T-28）：CatsEye 独自のクエスト（足元・地図のリング）。すみれ色 #966EFF
+            ring_catseye = { 150, 110, 255 },
         },
         input = { gamepad = true, repeat_ms = 200 },
         -- アップデートのお知らせ（0.1.58〜）。読み込んだあと一回だけ、新しい版があればチャットに1行
@@ -250,6 +252,10 @@ function settings.defaults()
         debug = { state_buttons = false },
         -- 話して覚えた名声（0.1.66〜）。{ sandoria = { level = 3, at = '2026-11-14T...', npc = 'Namonutice' }, ... }
         fame = json.object({}),
+        -- CatsEye独自クエスト（0.1.328〜、設計 §21）。auto_read＝受注・完了のチャットで状態を変える（初期値オン）。
+        -- site＝公式サイトの公開キャラ情報から一度だけ読んだ値 { mode = 0/1/2（accountType）, nation = 0/1/2, charid = , at = }
+        -- fame_auto＝公式サイトの名声を、アドオンを読み込んだとき 1 回読む（0.1.351〜、§21-4。初期値オン）
+        catseye = { auto_read = true, fame_auto = true, site = json.object({}) },
         -- 初期値の改訂（0.1.67 で 2、0.1.69 で 3、0.1.203 で 4 と 5、0.1.204 で 6）。古い保存の「初期値のままの値」を新しい初期値へ移すのに使う
         defaults_rev = 8,
     }
@@ -339,6 +345,11 @@ function settings.merge(loaded)
     if type(merged.gameui) == 'table' and merged.gameui.menu_overlap ~= 'hide' and merged.gameui.menu_overlap ~= 'behind' then
         merged.gameui.menu_overlap = 'hide'
     end
+    -- 0.1.328〜：CatsEye独自クエスト
+    if type(merged.catseye) ~= 'table' then merged.catseye = d.catseye end
+    merged.catseye.auto_read = merged.catseye.auto_read ~= false
+    merged.catseye.fame_auto = merged.catseye.fame_auto ~= false
+    if type(merged.catseye.site) ~= 'table' then merged.catseye.site = json.object({}) end
     -- 斜体は使わない。保存にオンが残っていても無視して、ふつうのフォントに戻す
     merged.font_italic = false
     merged.font_outline = settings.clamp_font_outline(merged.font_outline)
@@ -397,6 +408,11 @@ function settings.merge(loaded)
             merged.book.splits[tab] = util.clamp(tonumber(src[tab]) or inherited or 0.56, 0.2, 0.8)
         end
         merged.book.split = nil
+        -- 0.1.339〜：詳細の手順と REWARD/LOCATION の境目（割合。無ければ中身に合わせる）
+        do
+            local r = tonumber(loaded_book.detail_split)
+            merged.book.detail_split = r and util.clamp(r, 0.15, 0.85) or nil
+        end
         -- 0.1.203〜：一覧の縦位置をタブごとに覚える
         local src_scroll = type(loaded_book.scroll) == 'table' and loaded_book.scroll or {}
         merged.book.scroll = {}
@@ -503,8 +519,11 @@ function settings.merge(loaded)
         for area, e in pairs(lf) do
             local lv = type(e) == 'table' and tonumber(e.level) or nil
             if type(area) == 'string' and lv and lv >= 1 and lv <= 9 then
+                -- 0.1.351〜：サイトから読んだ値は source = 'site' と点数（points）も残す
                 out[area] = { level = math.floor(lv), at = type(e.at) == 'string' and e.at or nil,
-                    npc = type(e.npc) == 'string' and e.npc or nil }
+                    npc = type(e.npc) == 'string' and e.npc or nil,
+                    source = (e.source == 'site') and 'site' or nil,
+                    points = (e.source == 'site') and tonumber(e.points) or nil }
             end
         end
         merged.fame = out
@@ -960,7 +979,8 @@ function settings.normalize_col_widths(src, narrow_max)
     return out
 end
 
-settings.FONT_AREAS = { 'book', 'list', 'detail', 'tracker', 'eminence', 'map', 'overhead_quest', 'overhead_name' }
+-- item_tip（0.1.334〜、t1041u）：アイテムのツールチップ（品の吹き出し）の文字サイズ。まだ無い保存は「その他」の値
+settings.FONT_AREAS = { 'book', 'list', 'detail', 'tracker', 'eminence', 'map', 'overhead_quest', 'overhead_name', 'item_tip' }
 
 -- 頭上の位置の調整（px）
 settings.OFFSET_KEYS = { 'mark_dx', 'mark_dy', 'label_dx', 'label_dy' }          -- そのほか
@@ -1121,7 +1141,7 @@ function settings.ring_strength(marks)
     return settings.clamp_ring_strength(type(marks) == 'table' and marks.ring_strength or nil)
 end
 -- 足元の輪の種類（0.1.171〜）。設定の並び：未受注・進行中・進行できない・目標達成・くり返し・受注できない・討伐・ミッション・ゲートガード・名声
-settings.RING_KINDS = { 'sub', 'progress', 'blocked', 'complete', 'repeat', 'unavailable', 'hunt', 'main', 'guard', 'fame' }
+settings.RING_KINDS = { 'sub', 'progress', 'blocked', 'complete', 'repeat', 'unavailable', 'hunt', 'main', 'guard', 'fame', 'catseye' }
 settings.RING_SIZE_MIN, settings.RING_SIZE_MAX = 0.5, 3.0
 for _, k in ipairs(settings.RING_KINDS) do settings.COLOR_KEYS[#settings.COLOR_KEYS + 1] = 'ring_' .. k end
 -- その種類の輪の色 {r, g, b}

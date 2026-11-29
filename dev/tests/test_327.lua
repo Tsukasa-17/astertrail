@@ -5,9 +5,9 @@ local marks = require('src.ui.marks')
 eq(marks.MATCH_EVERY, 0.25, 'match interval is 0.25s')
 
 local src = io.open(ROOT .. '/astertrail.lua', 'r'):read('*a')
-check(src:find("addon.version = '1.1.327'", 1, true), 'addon.version')
+check(src:find("addon.version = '1.1.356'", 1, true), 'addon.version')
 src = io.open(ROOT .. '/src/app.lua', 'r'):read('*a')
-check(src:find("VERSION = '1.1.327'", 1, true), 'app.VERSION')
+check(src:find("VERSION = '1.1.356'", 1, true), 'app.VERSION')
 
 marks.clear_match_cache()
 

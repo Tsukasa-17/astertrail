@@ -494,7 +494,7 @@ check(book.text_height(th_im, string.rep('あいうえお', 20), 80) > 14, 'long
 local ui_g = { settings = { book = { filters = { area = 'all' } }, language = 'ja' }, data = D, t = function (k) return k end }
 local glist = D:list('quest')
 local gg = book.groups(ui_g, glist)
-eq(#gg, 15, 'quests group into 15 regions (0.1.78: アトルガン, 0.1.82: アルタナ, 0.1.93: アビセア, 0.1.102: アドゥリン, 0.1.115: タブナジア)')
+eq(#gg, 16, 'quests group into 16 regions (0.1.328: Catseye, 0.1.78: アトルガン, 0.1.82: アルタナ, 0.1.93: アビセア, 0.1.102: アドゥリン, 0.1.115: タブナジア)')
 eq(gg[1].label, 'サンドリア', 'first region is サンドリア')
 eq(gg[2].label, 'バストゥーク', 'second region is バストゥーク')
 eq(gg[3].label, 'ウィンダス', 'third region is ウィンダス')

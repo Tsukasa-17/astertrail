@@ -3,7 +3,7 @@ require('fake_env')
 dofile(ROOT .. '/astertrail.lua')
 FAKE.events.load()
 local app = require('src.app')
-eq(app.VERSION, '1.1.327', 'version')
+eq(app.VERSION, '1.1.356', 'version')
 eq(addon.version, app.VERSION, 'addon.version matches')
 
 local settings = require('src.core.settings')

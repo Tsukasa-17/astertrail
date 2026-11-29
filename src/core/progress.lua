@@ -812,6 +812,29 @@ function progress:_uncheck_after(qid, sid, from_self)
     return n
 end
 
+-- 0.1.346〜：ゲームが受注にしたとき（CatsEye の「Quest Accepted」の行）、受注までの手順にチェックを付ける。
+-- sid までの手順（ルートの決まりは _counts_before と同じ）。もうチェックがあるものは触らない。
+-- 今の手順がチェック済みになったら外す（トラッカーが次の未チェックの手順へ進む）。付けた数を返す
+function progress:check_accept_steps(qid, sid)
+    if self.read_only or not (self.doc and self.doc.quests) then return 0 end
+    local q = self.data:quest(qid)
+    local idx = index_of(q, sid)
+    local r = self.doc.quests[qid]
+    if not idx or not r or r.state ~= 'accepted' then return 0 end
+    local now = self.clock.iso(self.clock.now())
+    local n = 0
+    for i, s in ipairs(q.steps) do
+        if i > idx then break end
+        if (i == idx or self:_counts_before(qid, s)) and not (r.steps[s.id] and r.steps[s.id].done) then
+            r.steps[s.id] = { done = true, source = 'accepted', at = now }
+            n = n + 1
+        end
+    end
+    if r.current_step and self:step_done(qid, r.current_step) then r.current_step = nil end
+    if n > 0 then self:_changed('check_step', qid) end
+    return n
+end
+
 -- 手順のチェックを付ける：その手順と、前の手順に全部（画面の □ から）
 function progress:check_through(qid, sid)
     local res = self:check_step(qid, sid, true)

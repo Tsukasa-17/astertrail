@@ -15,6 +15,35 @@ local marks_core = require('src.core.marks')
 local perf = require('src.core.perf')
 local marks = {}
 
+-- 0.1.353〜（T-28）：CatsEye 独自のクエストのモードの絵（32px のテクスチャ）。app が渡す。無ければ形だけで描く
+local ce_tex_fn = nil
+function marks.set_ce_tex(fn) ce_tex_fn = (type(fn) == 'function') and fn or nil end
+-- 絵が読めないときの形の色（宝石の色・黒猫）
+marks.CE_FALLBACK = { ce_ace = { 0.18, 0.72, 0.47 }, ce_cw = { 0.87, 0.65, 0.89 }, ce_wew = { 0.09, 0.09, 0.11 } }
+-- 今のモードの見た目の元（'ce_ace' など）
+function marks.ce_base(ui)
+    if ui and type(ui.catseye_look) == 'function' then
+        local ok, b = pcall(ui.catseye_look)
+        if ok and type(b) == 'string' then return b end
+    end
+    return 'ce_ace'
+end
+-- 探したい相手 1 件の見た目（CatsEye 独自のクエストならモードの絵。ほかは icon のまま）
+function marks.w_look(ui, w, base)
+    if not w then return nil end
+    if w.catseye and w.icon then return marks_core.ce_look(w.icon, base or marks.ce_base(ui)) end
+    return w.icon
+end
+-- 照合した相手の行の見た目（いちばん優先の 1 件で決まる）
+function marks.row_look(ui, row, base)
+    if not row then return nil end
+    local top = row.wanted and row.wanted[1]
+    if top and top.catseye and (row.icon or top.icon) then
+        return marks_core.ce_look(row.icon or top.icon, base or marks.ce_base(ui))
+    end
+    return row.icon or row.role
+end
+
 -- 地図のピン用：照合できた相手の本当の座標を覚えておく（同じゾーンにいるあいだだけ）。
 -- 相手ごと（target_id）に、最後に見えた x, y（水平面）を残す。ゾーンが変わったら捨てる。
 function marks.remember_positions(ui, zone_id, matched)
@@ -438,9 +467,30 @@ local function glyph(dl, kind, x, y, r, col)
 end
 
 -- 印の形と色（role は役割、または 0.1.63〜のアイコンの名前）
+local function ce_shape(dl, base, st, x, y, r)
+    local tex = ce_tex_fn and ce_tex_fn(base) or nil
+    local drew = false
+    if tex and dl.AddImage then
+        -- 絵には少し余白があるので、丸の印より 1 割ほど大きく置く
+        local h = r * 1.5
+        drew = pcall(dl.AddImage, dl, tex, { x - h, y - h }, { x + h, y + h })
+    end
+    if not drew then
+        local c = marks.CE_FALLBACK[base] or marks.CE_FALLBACK.ce_ace
+        local okc, u = pcall(theme.rgba, c[1] * 255, c[2] * 255, c[3] * 255, 1)
+        circle(dl, x, y, r, okc and u or theme.u32('ic_catseye', 1))
+    end
+    if st and st ~= 'sub' then
+        -- 状態の小さな札を右下に（頭上の絵と同じ）
+        marks.draw_shape(dl, st, x + r * 0.70, y + r * 0.70, math.max(2.2, r * 0.48))
+    end
+end
+
 function marks.draw_shape(dl, role, x, y, r)
     if not dl or x == nil or y == nil then return end
     r = r or 7
+    local ce_base, ce_st = marks_core.ce_parts(role)
+    if ce_base then return ce_shape(dl, ce_base, ce_st, x, y, r) end
     if role == 'main' then
         hexagon(dl, x, y, r, theme.u32('ic_main', 1))
     elseif role == 'sub' then
@@ -479,6 +529,11 @@ local function hex(c)
     return string.format('#%02X%02X%02X', c[1], c[2], c[3])
 end
 
+function marks.row_is_catseye(row)
+    local top = row and row.wanted and row.wanted[1]
+    return (top and top.catseye) and true or false
+end
+
 -- matched（marks_core.match の結果）から輪の一覧を作る
 function marks.ground_rings(ui, matched, player)
     local S = ui and ui.settings
@@ -503,6 +558,8 @@ function marks.ground_rings(ui, matched, player)
             end
             local look = row.icon or (row.wanted and row.wanted[1] and row.wanted[1].icon) or row.role
             if look == 'examine' or look == 'talk' then look = 'sub' end
+            -- 0.1.353〜（T-28）：CatsEye 独自のクエストの相手は専用の色（いちばん優先の 1 件で決める）
+            if marks.row_is_catseye(row) then look = 'catseye' end
             local c = settings_mod.ring_color(SM, look)
             if x and y and c then
                 -- 大きさは当たり判定の大きさから（読めなければ 1）。小さすぎ・大きすぎは止める
@@ -549,28 +606,73 @@ function marks.menu_kind(open, info)
     return talk, other
 end
 
--- いまの場面（0.1.296〜）。event＝自分の status 4（カットシーンなど）、combat＝status 1（戦闘中）、
--- menu＝ゲームのメニュー・会話の窓が開いている、chat＝チャット入力中。戻り値: { event=, combat=, menu=, chat= }
+-- イベントの中で、選択肢・メニューの窓に操作が移っているか（0.1.344〜）。セリフの窓（rem4line・rem4li2）と
+-- 入力欄（inline）は数えない（カットシーンのセリフも同じ窓に出るため）
+marks.EVENT_TEXT_WINDOWS = { rem4line = true, rem4li2 = true, inline = true }
+function marks.event_menu(info)
+    if type(info) ~= 'table' or type(info.focused) ~= 'table' then return false end
+    for _, n in ipairs(info.focused) do
+        local k = tostring(n):lower()
+        if k ~= '' and not marks.EVENT_TEXT_WINDOWS[k] then return true end
+    end
+    return false
+end
+
+-- イベントの記録（0.1.337〜、確かめ用。読むだけ）：イベントごとに見えた窓と、カットシーンとみなしたか。最後の 8 件
+marks.EVENT_DIAG_MAX = 8
+marks.event_diag = {}
+local diag_cur = nil
+local function diag_note(ev, cutscene, info, now)
+    if not ev then diag_cur = nil; return end
+    if not diag_cur then
+        diag_cur = { at = os.date('%H:%M:%S'), windows = {}, cutscene_frames = 0, talk_frames = 0 }
+        table.insert(marks.event_diag, diag_cur)
+        while #marks.event_diag > marks.EVENT_DIAG_MAX do table.remove(marks.event_diag, 1) end
+    end
+    if cutscene then diag_cur.cutscene_frames = diag_cur.cutscene_frames + 1
+    else diag_cur.talk_frames = diag_cur.talk_frames + 1 end
+    if type(info) == 'table' and type(info.windows) == 'table' then
+        for _, n in ipairs(info.windows) do diag_cur.windows[n] = (diag_cur.windows[n] or 0) + 1 end
+    end
+end
+
+-- いまの場面（0.1.296〜）。戻り値: { event=, combat=, talk=, menu=, chat= }
+--  event＝イベント中（status 4。0.1.335〜 届いた通信からも）。カットシーンとイベントの会話は見分けられないので
+--        両方ここに入る（0.1.344〜）。イベントの中で選択肢・メニューの窓に操作が移っているときだけ talk。
+--  talk＝イベントでない NPC のセリフの窓、またはイベント中の選択肢・メニューの窓（ホームポイントなど）。
+--  menu＝そのほかのゲームの窓、combat＝status 1、chat＝チャット入力中。
 function marks.scenes_now(ui, need)
     local plat = ui and ui.platform
     local out = {}
     local st
-    if (need.event or need.combat) and plat and plat.self_status then
+    if (need.event or need.combat or need.talk) and plat and plat.self_status then
         local ok, v = pcall(plat.self_status)
         if ok then st = tonumber(v) end
     end
-    out.event = need.event and st == 4 or false
-    out.combat = need.combat and st == 1 or false
-    if need.menu or need.talk then
+    local ev = st == 4
+    local open, info
+    if need.menu or need.talk or ev then
         -- 同じフレームで app が調べ済みならそれを使う（メニュー一覧を二重に読まない）
-        local open, info
         if ui.state and ui.state.game_menu_open ~= nil then
             open, info = ui.state.game_menu_open, ui.state.game_menu_info
         elseif plat and plat.game_menu_state then
             local ok, o, i = pcall(plat.game_menu_state)
             if ok then open, info = o, i end
         end
+    end
+    -- 0.1.344〜：CatsEye（VanaCore）ではカットシーンでもパーティリスト・バフの窓が消えない（2026-11-28 実機、
+    -- Oggbi のイベント中も partywin・buff が出たまま）。窓・通信・チャットの種類・自分の状態のどれでも
+    -- カットシーンとイベントの会話は見分けられなかったので、イベント中（status 4）はカットシーンとして扱う。
+    -- イベントの中で選択肢・メニューの窓に操作が移っているとき（ホームポイントの選択など）だけ会話にする。
+    local cutscene = false
+    if ev then cutscene = not marks.event_menu(info) end
+    diag_note(ev, cutscene, info)
+    out.event = need.event and cutscene or false
+    out.combat = need.combat and st == 1 or false
+    if need.menu or need.talk then
         local talk, menu = marks.menu_kind(open == true, info)
+        -- NPC とのイベント中に出る窓（ホームポイントの選択など）はイベントの一部なので「会話中」にまとめる
+        if ev and not cutscene then talk, menu = true, false end
         out.talk = need.talk and talk or false
         out.menu = need.menu and menu or false
     end
@@ -682,6 +784,8 @@ function marks.inline_icon(ui, icon, opts)
     local imgui = ui and ui.imgui
     if not imgui or not icon then return nil end
     opts = opts or {}
+    -- 0.1.353〜：CatsEye 独自のクエストはモードの絵（opts.catseye）
+    if opts.catseye then icon = marks_core.ce_look(icon, marks.ce_base(ui)) end
     local h = 14
     if imgui.GetTextLineHeight then
         local ok, v = pcall(imgui.GetTextLineHeight)
@@ -707,7 +811,7 @@ function marks.inline_icon(ui, icon, opts)
     if opts.tip ~= false and imgui.IsItemHovered then
         local ok, hov = pcall(imgui.IsItemHovered)
         if ok and hov and imgui.SetTooltip and ui.t then
-            pcall(imgui.SetTooltip, opts.tip_text or ui.t('marks.icon.' .. icon))
+            pcall(imgui.SetTooltip, opts.tip_text or ui.t('marks.icon.' .. tostring(marks_core.look_state(icon))))
         end
     end
     if imgui.SameLine then pcall(imgui.SameLine, 0, gap) end
@@ -957,6 +1061,7 @@ function marks.draw(ui)
     local no_enlarge_near = SM.no_enlarge_near == true
     -- 近くのオブジェクトの名前（0.1.58〜、初期はオフ）。クエストに関係ないものにも名前だけ
     -- 表示の4つ（0.1.59〜）。それぞれ名前のとおりのものだけを動かす
+    local ce_base = marks.ce_base(ui)   -- 0.1.353〜：CatsEye 独自のクエストのモードの絵
     local show_icons = SM.show_icons ~= false           -- アイコン（NPC・モンスター・調べるオブジェクト）
     local show_obj_names = SM.show_object_names ~= false -- クエストのオブジェクト名
     local show_nearby = SM.show_nearby_names == true     -- 近くのオブジェクト名（クエストに関係ないもの）
@@ -1054,7 +1159,7 @@ function marks.draw(ui)
                             no_icon = not with_icon,
                             index = ent.index,
                             role = role,
-                            look = with_icon and w.icon or nil,
+                            look = with_icon and marks.w_look(ui, w, ce_base) or nil,
                             scale = scale,
                             icon = icon_size,
                             label = lab,
@@ -1156,7 +1261,7 @@ function marks.draw(ui)
                                 z = z or 0,
                                 up = up,
                                 role = role,
-                                look = with_icon and w.icon or nil,
+                                look = with_icon and marks.w_look(ui, w, ce_base) or nil,
                                 scale = scale,
                                 under_scale = under_scale,
                                 mark_dx = offs.mark_dx, mark_dy = offs.mark_dy, zoom_follow = zoom_follow,
@@ -1296,7 +1401,7 @@ function marks.draw(ui)
                 projected = projected + 1
                 sy = marks.anchor_y(sy, how, r)
                 if dl then
-                    marks.draw_shape(dl, row.icon or row.role, sx, sy, r)
+                    marks.draw_shape(dl, marks.row_look(ui, row), sx, sy, r)
                 end
                 drawn = drawn + 1
                 if item.body then body_drawn = body_drawn + 1 end

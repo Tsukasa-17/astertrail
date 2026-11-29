@@ -195,11 +195,32 @@ function tracker.owner_of(id, pins)
 end
 
 -- タブ表示（0.1.170〜）：選んでいる件（無い・外れたときは先頭）
+-- 0.1.345〜（t1067u）：選んだ件は設定（キャラごと、いつもの保存）の tracker.tab_selected にも残す。
+-- リロード・エリアチェンジ・ログインし直しで選びが消えたときは、その件がまだトラッカーにあればそれに戻す。
+-- 先頭に戻すのは、その件がもう無いときだけ（先頭に戻したことは保存に書かない）
 function tracker.current_tab(ui, pins)
     local st = ui.state
-    for _, q in ipairs(pins) do if q == st.tracker_tab then return q end end
+    local T = ui.settings and ui.settings.tracker
+    local saved = T and type(T.tab_selected) == 'string' and T.tab_selected or nil
+    for _, want in ipairs({ saved or false, st.tracker_tab or false }) do
+        if want then
+            for _, q in ipairs(pins) do
+                if q == want then st.tracker_tab = q; return q end
+            end
+        end
+    end
     st.tracker_tab = pins[1]
     return pins[1]
+end
+
+-- タブを選ぶ（クリック・LB/RB）。選んだ件は設定にも残す（0.1.345〜）
+function tracker.select_tab(ui, qid)
+    ui.state.tracker_tab = qid
+    local T = ui.settings and ui.settings.tracker
+    if T and type(qid) == 'string' and T.tab_selected ~= qid then
+        T.tab_selected = qid
+        if ui.mark_settings_dirty then ui.mark_settings_dirty() end
+    end
 end
 
 -- 固定幅に入るように名前を「…」で切る。戻り値: 文字, 切ったか
@@ -257,7 +278,7 @@ function tracker.step_tab(ui, pins, dir)
     local idx = 1
     for i, q in ipairs(pins) do if q == cur then idx = i end end
     local ni = ((idx - 1 + dir) % #pins) + 1
-    ui.state.tracker_tab = pins[ni]
+    tracker.select_tab(ui, pins[ni])
     -- パッドの選択も新しい件へ（件の中にいたら中のまま）
     local fc = focus.current('tracker')
     local owner, is_entry = tracker.owner_of(fc, pins)
@@ -367,7 +388,7 @@ function tracker.draw(ui)
                     width = tw, tooltip = cut and full or nil })
                 if nc > 0 then pcall(imgui.PopStyleColor, nc) end
                 if clicked and not on then
-                    st.tracker_tab = pins[i]
+                    tracker.select_tab(ui, pins[i])
                     local fc = focus.current(name)
                     local owner, is_entry = tracker.owner_of(fc, pins)
                     if owner then focus.set(name, (is_entry and 'e_' or 'q_') .. pins[i], true) end
@@ -426,7 +447,7 @@ function tracker.draw(ui)
                     ui.player_status and ui.player_status() or nil,
                     ui.inventory_count))
             end
-            if icon then ui_marks.inline_icon(ui, icon, { tip_text = icon_tip }) end
+            if icon then ui_marks.inline_icon(ui, icon, { tip_text = icon_tip, catseye = q.category == 'catseye' }) end
             local dim = require('src.ui.book').is_marked_unimplemented(S, qid)
             W.line_pass(imgui, function ()
                 if W.link(ui, name, 'q_' .. qid, head, {

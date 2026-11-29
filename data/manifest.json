@@ -120,6 +120,11 @@
       "id": "misc",
       "label_en": "Other",
       "label_ja": "その他"
+    },
+    {
+      "id": "catseye",
+      "label_en": "Catseye",
+      "label_ja": "Catseye"
     }
   ],
   "data_schema": 1,
@@ -159,7 +164,9 @@
     "missions/assault.json",
     "missions/campaign.json",
     "guides/steps_v2.json",
-    "guides/step_map.json"
+    "guides/step_map.json",
+    "quests/catseye.json",
+    "guides/catseye_steps.json"
   ],
   "guides_ja": "手順は guides/steps_v2.json（記事をもとに書き直したもの。出典は各手順の sources）だけを使う。古い下書きはゲーム用データから外した（文はシートにある）。guides/step_map.json は古い手順 id → 新しい id の対応表。",
   "renamed": {},

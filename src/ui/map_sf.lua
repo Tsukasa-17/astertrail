@@ -298,7 +298,8 @@ local function collect(ui)
     end
     local ov = { t = (ui.state and ui.state.now) or os.clock(), reduce = ui.reduce_motion,
                  heading = ui.player and tonumber(ui.player.heading) or nil, exits = {}, cands = cands,
-                 quest_pins = (#talk_pins > 0) and talk_pins or nil }
+                 quest_pins = (#talk_pins > 0) and talk_pins or nil,
+                 catseye = map_view.catseye_pin(ui, q) }   -- 0.1.353〜：CatsEye のピン
     local learned, dat, unplaced = learned_of(ui), dat_of(ui), 0
     if floor and loc and loc.zone_id then
         if #list > 1 and not maps.by_height(D, loc.zone_id) then want_dat(ui, loc.zone_id) end
@@ -507,6 +508,30 @@ local function hint_block_h(imgui, lines, wrap_w)
     return h
 end
 
+-- 階タブの置き場所（0.1.329〜）。1 行目はタイトルの右から × の左まで、入らない分は次の行へ折り返す。
+-- 2 行目からはタイトルの下、左端から右端まで（× は 1 行目だけ）。1 つで行に入らない幅のタブはその行に 1 つだけ置く。
+-- widths：タブの幅の並び。o = { x1, limit1, x2, limit2, y, row_h, gap_x, gap_y }。戻り値：{ {x, y}, ... }, 最後の行の下端
+function map_sf.layout_tabs(widths, o)
+    local out = {}
+    local x, y, limit, row_start = o.x1, o.y, o.limit1, o.x1
+    local bottom = o.y
+    for i, w in ipairs(widths) do
+        if x > row_start and x + w > limit then
+            -- 次の行へ
+            y = y + o.row_h + (o.gap_y or 4)
+            x, limit, row_start = o.x2, o.limit2, o.x2
+        elseif x == row_start and x + w > limit and row_start == o.x1 and i == 1 and o.x2 + w <= o.limit2 and o.x1 > o.x2 then
+            -- 1 行目に 1 つも入らない：はじめから 2 行目に置く
+            y = y + o.row_h + (o.gap_y or 4)
+            x, limit, row_start = o.x2, o.limit2, o.x2
+        end
+        out[i] = { x, y }
+        x = x + w + (o.gap_x or 8)
+        bottom = y + o.row_h
+    end
+    return out, bottom
+end
+
 function map_sf.draw(ui)
     local t, imgui = ui.t, ui.imgui
     local st = ui.state
@@ -552,35 +577,65 @@ function map_sf.draw(ui)
         local gap_bar = 10
         local bot_h = gap_bar + (hint_h > 0 and (hint_h + 6) or 0) + btn_h + 8
         if (bar_used or 0) > bot_h then bot_h = bar_used end
+        -- 見出しの行：ゾーン名と階タブ。狭いときは階タブを折り返し、そのぶん見出しを高くする（0.1.329〜）
+        local title_s = (loc and loc.zone_name) or t('map.title')
+        font(ui, name, 1.28, false)
+        local nw = select(1, theme.measure_text(imgui, title_s)) or 80
+        local _, title_h = theme.measure_text(imgui, title_s)
+        title_h = tonumber(title_h) or 22
+        font(ui, name, 1, false)
+        local list = sc.list or {}
+        local tab_limit = title_close.right_limit(imgui, '×')
+        local tab_labels, tab_ws, tab_h = {}, {}, 26
+        font(ui, name, 0.86, true)
+        for i, f in ipairs(list) do
+            local lab = maps.floor_label(t, f)
+            if sc.here_n and sc.here_n == f.map_n and #list > 1 then lab = lab .. t('map.floor_here') end
+            tab_labels[i] = lab
+            local tw, th = theme.measure_text(imgui, lab)
+            tab_ws[i] = (tonumber(tw) or 40) + 20
+            tab_h = math.max(tab_h, (tonumber(th) or 16) + 10)
+        end
+        font(ui, name, 1, false)
+        local right_edge = hx + aw
+        if tab_limit then
+            local okw, cw = pcall(title_close.button_w, imgui, '×')
+            if okw and cw then right_edge = math.min(right_edge, tab_limit + cw + (title_close.GAP or 0)) end
+        end
+        local tab_pos, tabs_bottom = map_sf.layout_tabs(tab_ws, {
+            x1 = hx + nw + 16, limit1 = tab_limit or right_edge,
+            x2 = hx, limit2 = right_edge,
+            y = hy + 4, row_h = tab_h, gap_x = 8, gap_y = 6,
+        })
+        -- 2 行目からはタイトルの下に置く
+        if #tab_pos > 0 then
+            local row2_y = hy + 4 + tab_h + 6
+            local min2 = hy + math.max(title_h, tab_h) + 8
+            if row2_y < min2 then
+                local shift = min2 - row2_y
+                for _, p in ipairs(tab_pos) do
+                    if p[2] > hy + 4 then p[2] = p[2] + shift end
+                end
+                if tabs_bottom > hy + 4 + tab_h then tabs_bottom = tabs_bottom + shift end
+            end
+            head_h = math.max(head_h, math.ceil(tabs_bottom - hy) + 8)
+        end
         local map_w = aw - (right_w > 0 and (right_w + gap) or 0)
         local map_h = ah - head_h - bot_h - ((right_w == 0) and 120 or 0)
         local inner = math.max(160, math.min(map_w - gutter - 8, map_h - gutter - 8))
 
-        -- ゾーン名（日本語の白。Melete にはしない）。幅は今の字体で測り、階タブはその右へ（0.1.277〜）
-        -- 右上の × は見出し行の最後に出し、階タブは × の左までに収める（0.1.283〜）
-        local title_s = (loc and loc.zone_name) or t('map.title')
+        -- ゾーン名（日本語の白。Melete にはしない）。階タブはその右へ（0.1.277〜）、× の左までに収め、入らない分は次の行へ（0.1.329〜）
         font(ui, name, 1.28, false)
-        local nw = select(1, theme.measure_text(imgui, title_s)) or 80
         theme.TextColored(imgui, theme.col('heading'), title_s)
         font(ui, name, 1, false)
-        -- 階タブ
-        local list = sc.list or {}
-        local tab_limit = title_close.right_limit(imgui, '×')
-        if #list > 0 then
-            -- 測ったタイトル幅 + 隙間のあとから置く（重ならない）
-            local fx, fy = hx + nw + 16, hy + 4
-            for _, f in ipairs(list) do
-                local lab = maps.floor_label(t, f)
-                if sc.here_n and sc.here_n == f.map_n and #list > 1 then lab = lab .. t('map.floor_here') end
-                if tab_limit and fx >= tab_limit then break end
-                local clicked, tw, th = tab_chip(ui, name, tostring(f.map_n), lab, info.map_n == f.map_n, fx, fy)
-                if clicked then
-                    -- 0.1.314〜：nil にしない（同じフレームの下バーが info.view.z を読む）。1 倍に戻す
-                    if info.map_n ~= f.map_n then info.view = { z = 1, ox = 0, oy = 0 } end
-                    info.map_n = f.map_n
-                    info.arrive_pending = nil
-                end
-                fx = fx + tw + 8
+        for i, f in ipairs(list) do
+            local p = tab_pos[i]
+            local clicked = tab_chip(ui, name, tostring(f.map_n), tab_labels[i], info.map_n == f.map_n, p[1], p[2])
+            if clicked then
+                -- 0.1.314〜：nil にしない（同じフレームの下バーが info.view.z を読む）。1 倍に戻す
+                if info.map_n ~= f.map_n then info.view = { z = 1, ox = 0, oy = 0 } end
+                info.map_n = f.map_n
+                info.arrive_pending = nil
             end
         end
         if title_close.draw(ui, name, {

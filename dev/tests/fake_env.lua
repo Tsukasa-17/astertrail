@@ -167,6 +167,8 @@ AshitaCore = {
                 GetMemberName = function (_, i) return FAKE.player.name end,
                 GetMemberZone = function (_, i) return FAKE.player.zone end,
                 GetMemberTargetIndex = function (_, i) return FAKE.player.tidx end,
+                -- 0.1.353〜：キャラID（FAKE.player.char_id、無ければ 4242）
+                GetMemberServerId = function (_, i) return FAKE.player.char_id or 4242 end,
             } end,
             -- ジョブ・レベル・所属国・ランク（0.1.65〜）。FAKE.pstat が無ければログイン前と同じ 0
             GetPlayer = function () local ps = FAKE.pstat or {}; return {
@@ -179,6 +181,7 @@ AshitaCore = {
             } end,
             GetEntity = function () return {
                 GetStatus = function (_, i) return FAKE.player.status end,
+                GetServerId = function (_, i) return FAKE.player.ent_server_id or FAKE.player.char_id or 4242 end,
                 GetLocalPositionX = function (_, i) return FAKE.player.x end,
                 GetLocalPositionY = function (_, i) return FAKE.player.y end,
                 GetLocalPositionZ = function (_, i) return FAKE.player.z end,
@@ -203,10 +206,39 @@ local function apply_test_look()
     FAKE._look_applied = true
 end
 
+-- 0.1.353〜：CatsEye 独自のクエストは、CatsEye のキャラと確かめられたときだけ出る。
+-- 既存のテストは CatsEye のキャラとして動かす（このキャラの保存した値を置く）。確かめる流れを見るテストは先に FAKE.ce_auto = false
+-- つないでいるサーバーの名前（FAKE.server。初期は 'CatsEyeXI'、false なら無い）。テストが自分で差し替えたらそのまま
+local function apply_test_server()
+    local plat = package.loaded['src.platform.ashita']
+    if not plat then return end
+    if FAKE._srv_plat == plat then return end
+    FAKE._srv_plat = plat
+    plat.server_name = function ()
+        if FAKE.server == false then return nil end
+        return FAKE.server or 'CatsEyeXI'
+    end
+end
+
+local function apply_test_catseye()
+    apply_test_server()
+    if FAKE.ce_auto == false then return end
+    local app = package.loaded['src.app']
+    if not (app and app.state and app.state.ready and app.state.character and app._settings) then return end
+    local S = app._settings()
+    if not S or not FAKE.player or not FAKE.player.name then return end
+    S.catseye = S.catseye or {}
+    local site = S.catseye.site
+    if type(site) ~= 'table' or site.charid == nil then
+        S.catseye.site = { mode = 0, charid = FAKE.player.char_id or 4242, name = FAKE.player.name }
+    end
+end
+
 function frame(dt)
     FAKE.time = FAKE.time + (dt or 0.016)
     FAKE.drawn = {}; FAKE.labels = {}; FAKE.texts = {}; FAKE.child_calls = {}
     apply_test_look()
+    apply_test_catseye()
     FAKE.events.d3d_present()
 end
 function frames(seconds) local n = math.floor(seconds / 0.1) for _ = 1, n do frame(0.1) end end

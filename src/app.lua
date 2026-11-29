@@ -37,9 +37,10 @@ local marks_core  = require('src.core.marks')
 local sound_mod   = require('src.core.sound')
 local poss_mod    = require('src.core.possession')
 local layouts_mod = require('src.core.layouts')
+local catseye_mod = require('src.core.catseye')
 
 local app = {
-    VERSION = '1.1.327',
+    VERSION = '1.1.356',
     FLOOR_INTERVAL = 1.0,     -- いまいる階の確認（秒）。毎フレームは呼ばない
     FLOOR_HEIGHT_INTERVAL = 0.25, -- 高さで層を決めるゾーンの確認（秒、0.1.323〜）。軽いので短く
     FLOOR_AFTER_ZONE = 2.0,   -- ゾーンに入ってすぐは呼ばない（秒）
@@ -292,6 +293,7 @@ function app.on_logout()
     state.popups, state.popup_back = {}, nil
     state.roe.active, state.roe.complete, state.roe.parts, state.roe.mem_due = nil, nil, {}, nil
     state.roe.sent, state.roe.last_send = {}, nil
+    state.ce = { site = 'idle' }
     PR:reset(nil)
     S = settings_mod.defaults()
     theme.set_look(S.look)
@@ -644,6 +646,9 @@ function app.close_window(name)
         state.map_from = nil
     end
     if reopen_qid then
+        local snap = state.book_snapshot
+        state.book_snapshot = nil
+        if snap and app.restore_book_snapshot(snap, reopen_qid) then return end
         app.select_in_book(reopen_qid)
         return
     end
@@ -705,6 +710,16 @@ end
 function app.select_in_book(qid, from_book)
     local q = D:quest(qid)
     if not q then return end
+    -- 0.1.340〜：本から開いた詳細だけの窓の「本へ」は、前の本の見え方へ戻る（絞り込み・見出し・縦位置を変えない）
+    if not from_book and state.book_snapshot and state.open.detail and state.detail_quest == qid then
+        local snap = state.book_snapshot
+        state.book_snapshot = nil
+        state.detail_return_book = nil
+        state.open.detail = false
+        state.confirm = nil
+        stack_remove('detail')
+        if app.restore_book_snapshot(snap, qid) then return end
+    end
     if S.book.last_row ~= qid then
         S.book.last_row = qid
         app.mark_settings_dirty()
@@ -727,10 +742,43 @@ function app.select_in_book(qid, from_book)
     focus.set('book', 'row_' .. qid, true)
 end
 
+-- 本の見え方（0.1.340〜）：詳細だけの窓へ行って戻ったとき、前と同じ絞り込み・見出し・縦位置・たたみで出す
+-- 0.1.345〜：絞り込みの欄を開いているか（sf_filters_open）も設定に移したので、ここで一緒に戻す
+local SNAP_BOOK_KEYS = { 'tab', 'filters', 'last_heading', 'scroll', 'tree_scroll', 'collapsed', 'sf_filters_open' }
+function app.book_snapshot()
+    if not (S and S.book) then return nil end
+    local snap = { book = {} }
+    for _, k in ipairs(SNAP_BOOK_KEYS) do snap.book[k] = util.deep_copy(S.book[k]) end
+    snap.last_row = S.book.last_row
+    return snap
+end
+
+function app.restore_book_snapshot(snap, qid)
+    if type(snap) ~= 'table' or type(snap.book) ~= 'table' or not (S and S.book) then return false end
+    for _, k in ipairs(SNAP_BOOK_KEYS) do
+        if snap.book[k] ~= nil then S.book[k] = util.deep_copy(snap.book[k]) end
+    end
+    if qid then S.book.last_row = qid end
+    app.mark_settings_dirty()
+    -- 検索欄の文字も覚えていた絞り込みから読み直す
+    pcall(function () require('src.ui.book').reset_search() end)
+    if state.confirm and state.confirm.quest ~= qid then state.confirm = nil end
+    app.open_window('book')
+    -- 項目へ飛ばない（見出しを変えない・開かない）。縦位置は覚えていたところへ
+    state.book_fresh = false
+    state.book_jump_row = nil
+    state.book_expand_path = nil
+    state.book_scroll_to_sel = nil
+    state.book_restore_scroll = true
+    if qid then focus.set('book', 'row_' .. qid, true) end
+    return true
+end
+
 -- 詳細だけの窓（本の一覧でダブルクリック／「詳細だけ表示」、トラッカーのクリック）。本は閉じる
 -- from == 'tracker' / 'compass' のときは、閉じても本は開かない
 function app.open_detail_solo(qid, from)
     if not D:quest(qid) then return end
+    local was_book_open = state.open.book == true
     if S.book.last_row ~= qid then
         S.book.last_row = qid
         app.mark_settings_dirty()
@@ -743,6 +791,12 @@ function app.open_detail_solo(qid, from)
     state.detail_from = (from == 'tracker' and state.active == 'tracker') and 'tracker' or nil
     -- トラッカー・コンパス（0.1.177〜）から開いたときは、閉じても本は開かない
     state.detail_return_book = (from ~= 'tracker' and from ~= 'compass')
+    -- 0.1.340〜（t1049u）：本から開いたときは、本の見え方（絞り込み・見出し・縦位置・たたみ）を覚えておき、戻るときにそのまま戻す
+    if state.detail_return_book and was_book_open then
+        state.book_snapshot = app.book_snapshot()
+    else
+        state.book_snapshot = nil
+    end
     state.open.detail = true
     state.suggest_complete = (state.suggest_complete == qid) and qid or nil
     app.activate('detail')
@@ -1801,8 +1855,364 @@ local function fame_log_unmatched(spec, zone, text)
     state.fame_unmatched = (state.fame_unmatched or 0) + 1
 end
 
+---------------------------------------------------------------------------
+-- CatsEye独自クエスト（0.1.328〜、設計 §21）
+---------------------------------------------------------------------------
+-- state.ce = { listen_until = 「今すぐ確認」の返事を待つ時刻, section = 読んでいる見出し, sent_at = 打った時刻,
+--   last = { status = 'sent'|'read'|'no_reply'|'unsupported'|'cooldown', n = 読んだ件数 },
+--   site = 'idle'|'reading'|'done'|'failed', filter = 最後に当てた条件 }
+state.ce = { site = 'idle' }
+
+local function ce_settings()
+    if not S then return nil end
+    if type(S.catseye) ~= 'table' then S.catseye = settings_mod.defaults().catseye end
+    if type(S.catseye.site) ~= 'table' then S.catseye.site = json.object({}) end
+    return S.catseye
+end
+
+-- 状態を変える（ゲームの記録として）。変わったら true
+local function ce_apply(q, st)
+    if not q or not st or not PR then return false end
+    local r = PR.doc and PR.doc.quests and PR.doc.quests[q.id]
+    local before = r and r.state or 'not_accepted'
+    -- 「受けられる」の見出し：受注中から戻すときだけ（完了は消さない。くり返しの回は残す）
+    if st == 'not_accepted' and before ~= 'accepted' then return false end
+    local ok = PR:apply_game(q.id, st)
+    if ok then
+        diag.log('catseye', q.id .. ' ' .. before .. ' -> ' .. st)
+        app.schedule_progress_save()
+    end
+    return ok and true or false
+end
+
+-- 受注・完了のチャット（自動で読む設定のときだけ）
+function app.catseye_chat_line(text)
+    local cs = ce_settings()
+    if not cs or not D then return false end
+    local acc = catseye_mod.accepted_name(text)
+    local done = not acc and catseye_mod.completed_name(text) or nil
+    if not acc and not done then return false end
+    -- 0.1.353〜：CatsEye のサーバーにいなければ読まない
+    if not app.catseye_on_server() then return false end
+    if not cs.auto_read then return true end
+    local q, hit = catseye_mod.find(D, acc or done)
+    if not q then
+        diag.log('catseye', 'unknown quest: ' .. tostring(acc or done))
+        return true
+    end
+    local st = acc and 'accepted' or catseye_mod.state_on_complete(hit)
+    local changed = ce_apply(q, st)
+    -- 0.1.346〜：受注の行では、受注までの手順にすぐチェックを付ける（トラッカーが次の手順へ進む）。
+    -- 前は手順1のまま残り、あとで手で次を選ぶまで進まなかった（Navigating the Nest、2026-11-28）
+    if acc and PR and PR:state(q.id) == 'accepted' then
+        local sid = catseye_mod.accept_step(q)
+        if sid and PR:check_accept_steps(q.id, sid) > 0 then
+            diag.log('catseye', q.id .. ' accept steps through ' .. sid)
+            app.schedule_progress_save()
+        end
+    end
+    if changed and app.popup_allowed() then
+        app.popup_push(st == 'completed' and 'complete' or 'accept', q.id)
+    end
+    return true
+end
+
+-- `!quest` の返事（見出しと「◇ 名前 (n/m)」）。「今すぐ確認」の直後か、自動で読む設定のとき
+function app.catseye_quest_list_line(text)
+    local cs = ce_settings()
+    if not cs or not D then return false end
+    local ce = state.ce
+    if not app.catseye_on_server() then ce.section = nil; return false end
+    local listening = ce.listen_until and (state.now or 0) <= ce.listen_until
+    local sec = catseye_mod.section_of(text)
+    if sec then
+        if not listening and not cs.auto_read then ce.section = nil; return true end
+        ce.section = sec
+        ce.section_at = state.now
+        ce.read = ce.read or 0
+        return true
+    end
+    if not ce.section then return false end
+    -- 見出しから時間がたった行は読まない
+    if ce.section_at and (state.now or 0) - ce.section_at > 5 then ce.section = nil; return false end
+    local name, n, m = catseye_mod.list_row(text)
+    if not name then return false end
+    local q = catseye_mod.find(D, name)
+    if q then
+        ce_apply(q, catseye_mod.SECTION_STATE[ce.section])
+        ce.read = (ce.read or 0) + 1
+        if ce.last and (ce.last.status == 'sent' or ce.last.status == 'read') then
+            ce.last = { status = 'read', n = ce.read }
+        end
+    end
+    return true
+end
+
+-- 「今すぐ確認」：ゲームに `!quest` を打つ（ふつうのチャットコマンド。通信は作らない）
+function app.catseye_check_now()
+    local ce = state.ce
+    local now = state.now or 0
+    if not state.ready or not P then return false end
+    -- 0.1.353〜：CatsEye のサーバーにいなければ !quest を打たない
+    if not app.catseye_on_server() then ce.last = { status = 'not_catseye' }; return false end
+    if ce.sent_at and now - ce.sent_at < catseye_mod.COOLDOWN_SECONDS then
+        return false
+    end
+    if not P.chat_run then
+        ce.last = { status = 'unsupported' }
+        return false
+    end
+    local ok, r = pcall(P.chat_run, catseye_mod.COMMAND)
+    if not (ok and r) then
+        ce.last = { status = 'unsupported' }
+        return false
+    end
+    ce.sent_at = now
+    ce.listen_until = now + catseye_mod.LISTEN_SECONDS
+    ce.section, ce.read = nil, 0
+    ce.last = { status = 'sent' }
+    diag.log('catseye', 'sent ' .. catseye_mod.COMMAND)
+    return true
+end
+
+-- 画面に出す一行の状態
+function app.catseye_status()
+    local ce = state.ce
+    local last = ce.last
+    if last and last.status == 'sent' and ce.listen_until and (state.now or 0) > ce.listen_until then
+        ce.last = { status = 'no_reply' }
+        last = ce.last
+    end
+    local cs = ce_settings()
+    local confirmed = app.catseye_confirmed()
+    local site = (confirmed and cs and cs.site) or {}
+    return {
+        status = last and last.status or nil,
+        n = last and last.n or nil,
+        on_server = state.ready and state.character and app.catseye_on_server() or false,
+        confirmed = confirmed,
+        mode = tonumber(site.mode),
+        mode_key = catseye_mod.MODES[tonumber(site.mode) or -1],
+        site = ce.site,
+        busy = ce.sent_at ~= nil and (state.now or 0) - ce.sent_at < catseye_mod.COOLDOWN_SECONDS,
+        fame = ce.fame,
+        fame_busy = ce.fame == 'reading' or (ce.fame_check_at ~= nil and (state.now or 0) - ce.fame_check_at < app.FAME_CHECK_COOLDOWN),
+    }
+end
+
+-- 0.1.353〜（T-28、t1103u・t1104u）：CatsEye のキャラかどうか。名前では探さない。
+-- ゲームのキャラID（vana.game.character）で公式サイトの /api/char/<ID> だけを読み、返事の accountType があり、
+-- charname がログイン中の名前と同じ（大文字小文字は見ない）で、charid が同じ番号のときだけ、このキャラを CatsEye のキャラとみなす。
+-- 保存した catseye.site（mode・charid・name）は、保存の charid が今のキャラID と同じで、名前も同じときだけ使う。
+-- 違っても保存は消さない（同じ名前のフォルダを別のサーバーで使っても当てない。CatsEye に戻れば、また当たる）。
+-- 確かめられていないあいだは、CatsEye 独自のクエストをどこにも出さない（app.catseye_apply_filter）。
+local function ce_char_id()
+    local pl = state.player
+    local id = pl and tonumber(pl.char_id) or nil
+    if id and id > 0 then return id end
+    return nil
+end
+app._ce_char_id = ce_char_id
+local function ce_same_name(a, b)
+    return type(a) == 'string' and type(b) == 'string' and a ~= '' and a:lower() == b:lower()
+end
+
+-- 保存した値がこのキャラのものか（キャラID と名前の両方）
+function app.catseye_saved_match()
+    local cs = ce_settings()
+    if not cs or not state.character then return false end
+    if not app.catseye_on_server() then return false end
+    local id = ce_char_id()
+    if not id then return false end
+    local site = cs.site
+    return site.mode ~= nil and tonumber(site.charid) == id and ce_same_name(site.name, state.character.name)
+end
+
+-- つないでいるサーバーが CatsEye か（vana.game.server().name。毎回聞く。名前がまだ無いときは違うとみなし、出てきたら当たる）
+function app.catseye_on_server()
+    if not P or not P.server_name then return false end
+    local ok, n = pcall(P.server_name)
+    return ok and catseye_mod.is_server(n) or false
+end
+
+-- このキャラのモード・所属国（サイトか保存）を使ってよいか。まずサーバーの名前、次にキャラID と名前。
+-- 0.1.353〜：CatsEye 独自のクエストを出すか隠すかは、サーバーの名前だけで決める（app.catseye_on_server）。
+-- ここが false でも CatsEye のサーバーならクエストは出す（モードが分からないので全部出す）
+function app.catseye_confirmed()
+    if not state.ready or not state.character then return false end
+    if not app.catseye_on_server() then return false end
+    local ce = state.ce
+    local id = ce_char_id()
+    if not id then return false end
+    if ce.session == 'yes' and ce.session_id == id then return true end
+    return app.catseye_saved_match()
+end
+
+-- 公式サイトの公開キャラ情報（キャラID で 1 件だけ）からモード（accountType）と所属国を読む（§21-3）。
+-- 保存がこのキャラのものならサイトを見ない。キャラID がまだ分からなければ待つ
+function app.catseye_read_site()
+    local cs = ce_settings()
+    local ce = state.ce
+    if not cs or not state.character or not P or not P.http_get then return false end
+    if ce.site ~= 'idle' then return false end
+    -- 0.1.353〜：CatsEye のサーバーでなければサイトを見ない（名前が出てくるまで待つ）
+    if not app.catseye_on_server() then return false end
+    local id = ce_char_id()
+    if not id then return false end
+    if app.catseye_saved_match() then ce.site = 'saved'; return false end
+    local name = state.character.name
+    if type(name) ~= 'string' or not name:match('^[%a]+$') then ce.site = 'failed'; ce.session = 'no'; return false end
+    ce.site = 'reading'
+    local who = state.char_folder
+    local function fail(why, quiet)
+        if state.char_folder ~= who then return end
+        ce.site = 'failed'
+        ce.session = 'no'
+        if not quiet then diag.log('catseye', 'site: ' .. tostring(why)) end
+    end
+    local ok, started = pcall(P.http_get, catseye_mod.SITE_CHAR .. tostring(id), function (b2)
+        if state.char_folder ~= who then return end
+        local info = catseye_mod.char_info(b2)
+        local nation = state.pstat and tonumber(state.pstat.nation) or nil
+        local okc, why = catseye_mod.check_char(info, id, name, nation)
+        if not okc then return fail(why) end
+        local c2 = ce_settings()
+        if not c2 then return end
+        c2.site = { mode = info.mode, nation = info.nation, charid = id, name = info.name, at = util.iso_time() }
+        ce.site = 'done'
+        ce.session, ce.session_id = 'yes', id
+        -- 0.1.351〜：同じ返事に名声もある（§21-4）。自動で読む設定のときだけ当てる
+        if c2.fame_auto ~= false and ce.fame == nil and not app.fame_site_all_max() then
+            if app.catseye_apply_site_fame(info.fame) > 0 then ce.fame = 'done' else ce.fame = 'failed' end
+        end
+        diag.log('catseye', 'site: mode ' .. tostring(info.mode) .. ' nation ' .. tostring(info.nation))
+        if not state.settings_read_only then app.mark_settings_dirty() end
+    end)
+    if not (ok and started == true) then
+        -- 通信を始められない（サイトが使えない環境など）。保存も合わないので CatsEye とはみなさない
+        fail('http', true)
+        return false
+    end
+    return true
+end
+
+-- 名声（0.1.351〜、設計 §21-4）：公式サイトの公開キャラ情報の点数からランクを決めて S.fame に入れる。
+-- 地域はサンドリア・バストゥーク・ウィンダス・ノーグ・ジュノ（カザムはウィンダスと同じ）。セルビナ・ラバオはサイトに無いので
+-- 名声を教えてくれる人の返事だけ。後から覚えたほうを使う（読み込みのあとで話せば、話した値になる）。
+-- 読めなかった地域は今の値のまま。戻り値：入れた地域の数
+app.FAME_CHECK_COOLDOWN = 60
+-- 0.1.352〜（t1100u）：サイトで見られる 5 か所（サンドリア・バストゥーク・ウィンダス・ノーグ・ジュノ）の
+-- 覚えた値が全部ランク 9 なら、読み込みのときに自動では読まない（キャラごと。保存した値で決める）。
+-- 自動で読む設定そのものは変えない。「今すぐ確認」は今までどおり読む
+function app.fame_site_all_max()
+    if not S or type(S.fame) ~= 'table' then return false end
+    for _, area in ipairs(catseye_mod.FAME_SITE_AREAS) do
+        local f = S.fame[area]
+        if type(f) ~= 'table' or tonumber(f.level) ~= 9 then return false end
+    end
+    return true
+end
+function app.catseye_apply_site_fame(points)
+    if type(points) ~= 'table' or not S then return 0 end
+    local n = 0
+    local at = util.iso_time()
+    if type(S.fame) ~= 'table' then S.fame = json.object({}) end
+    for area, p in pairs(points) do
+        local lv = catseye_mod.fame_rank(p)
+        if lv then
+            S.fame[area] = { level = lv, at = at, source = 'site', points = tonumber(p) }
+            n = n + 1
+        end
+    end
+    if n > 0 then
+        diag.log('fame', 'site: ' .. tostring(n) .. ' areas')
+        if not state.settings_read_only then app.mark_settings_dirty() end
+    end
+    return n
+end
+
+-- 名声をサイトから読む。force＝「今すぐ確認」（設定がオフでも使える。60 秒は続けて押せない）。
+-- 自動は、アドオンを読み込んだあと 1 回だけ（モードの読み取りと同じ返事で読めたら、それで済ませる）
+function app.catseye_read_fame(force)
+    local cs = ce_settings()
+    local ce = state.ce
+    if not cs or not state.character or not P or not P.http_get then return false end
+    -- 0.1.353〜：CatsEye のサーバーにいて、キャラID が分かるときだけ。キャラID で読む（名前では探さない）。
+    -- 返事の名前と番号が合わなければ使わない
+    if not app.catseye_on_server() then return false end
+    local id = ce_char_id()
+    if not id then return false end
+    local now = tonumber(state.now) or 0
+    if force then
+        if ce.fame == 'reading' then return false end
+        if ce.fame_check_at and now - ce.fame_check_at < app.FAME_CHECK_COOLDOWN then return false end
+        ce.fame_check_at = now
+    else
+        if cs.fame_auto == false or ce.fame ~= nil then return false end
+        if ce.site == 'reading' then return false end
+        if app.fame_site_all_max() then ce.fame = 'all_max'; return false end
+    end
+    local name = state.character.name
+    if type(name) ~= 'string' or not name:match('^[%a]+$') then ce.fame = 'failed'; return false end
+    ce.fame = 'reading'
+    local who = state.char_folder
+    -- 通信を始められなかったとき（http が無いなど）は、モードの読み取りと同じく記録しない
+    local function fail(why, quiet)
+        if state.char_folder ~= who then return end
+        ce.fame = 'failed'
+        if not quiet then diag.log('fame', 'site: ' .. tostring(why)) end
+    end
+    local ok2, st2 = pcall(P.http_get, catseye_mod.SITE_CHAR .. tostring(id), function (b2)
+        if state.char_folder ~= who then return end
+        local info = catseye_mod.char_info(b2)
+        local okc, why = catseye_mod.check_char(info, id, name, nil)
+        if not okc then return fail(why) end
+        if app.catseye_apply_site_fame(info.fame) > 0 then ce.fame = 'done' else fail('no fame') end
+    end)
+    if not (ok2 and st2 == true) then fail('http', true) end
+    return ce.fame ~= 'failed'
+end
+
+function app.catseye_fame_check_now()
+    return app.catseye_read_fame(true)
+end
+
+-- モード・所属国で一覧を絞る（毎フレーム呼んでよい。変わったときだけ作り直す）
+function app.catseye_apply_filter()
+    if not D or not D.apply_catseye_filter then return end
+    local mode, nation
+    -- 0.1.353〜：CatsEye のキャラと確かめられていなければ、CatsEye 独自のクエストを全部隠す（ログイン前も）
+    -- 隠すのは CatsEye のサーバーにいないときだけ（vana.game.server().name）。サイトが落ちていても CatsEye のサーバーなら出す
+    local off = not (state.ready and state.character and app.catseye_on_server())
+    if not off then
+        local cs = ce_settings()
+        local ok_mode = app.catseye_confirmed()
+        mode = ok_mode and cs and tonumber(cs.site.mode) or nil
+        nation = state.pstat and tonumber(state.pstat.nation) or (ok_mode and cs and tonumber(cs.site.nation)) or nil
+    end
+    if D:apply_catseye_filter(mode, nation, off) then
+        if PR then PR.rev = (PR.rev or 0) + 1 end
+        pcall(function () require('src.ui.book').clear_view_cache() end)
+    end
+end
+
+function app.tick_catseye()
+    if state.ready and state.character and state.player and state.player.ready then
+        app.catseye_read_site()
+        app.catseye_read_fame(false)
+    end
+    app.catseye_apply_filter()
+end
+
 function app.on_text_in(text, mode)
     if not state.ready or not state.character or not S then return end
+    -- CatsEye独自クエスト（0.1.328〜）：受注・完了の行と、`!quest` の返事
+    if type(text) == 'string' then
+        local cok, chit = pcall(app.catseye_chat_line, text)
+        if cok and chit then return end
+        local lok, lhit = pcall(app.catseye_quest_list_line, text)
+        if lok and lhit then return end
+    end
     -- エミネンス：「The record #N is not implemented at this time.」（0.1.172〜）
     local nid = roe_mod.not_implemented_id(text)
     if nid then app.roe_mark_failed(nid, 'not_impl'); return end
@@ -3291,6 +3701,8 @@ function app.tick(now)
     if not glok then diag.log('gamelog', glerr) end
     local rok, rerr = pcall(app.tick_roe)
     if not rok then diag.log('roe', rerr) end
+    local cok, cerr = pcall(app.tick_catseye)
+    if not cok then diag.log('catseye', cerr) end
     pcall(apply_pending_book)
     if state.ready and not state.update_checked then
         local uok, uerr = pcall(app.check_update)
@@ -3346,7 +3758,8 @@ local function load_bundled_image(rel)
             return nil, hit.err
         end
     end
-    if not rel:match('^assets/maps/[%w_]+%.png$') then
+    -- 0.1.353〜：assets/icons/*.png（自作のアイコン。CatsEye のモードの絵）も同じ読み方
+    if not (rel:match('^assets/maps/[%w_]+%.png$') or rel:match('^assets/icons/[%w_]+%.png$')) then
         map_images[rel] = { err = 'bad_path' }
         return nil, 'bad_path'
     end
@@ -3371,6 +3784,21 @@ local function load_bundled_image(rel)
     local out = { tex = tex, width = img.width, height = img.height }
     map_images[rel] = out
     return out
+end
+
+-- 0.1.353〜（T-28）：CatsEye 独自のクエストの見た目（'ce_ace'・'ce_cw'・'ce_wew'）。モードは公式サイトの公開キャラ情報の
+-- accountType（§21-3、保存した catseye.site.mode）。分からないときは ACE の絵
+function app.catseye_look()
+    local cs = ce_settings()
+    -- モード（サイトか保存）を使ってよいときだけ。CatsEye のサーバーでモードが分からなければ ACE の絵（絵だけ）
+    local mode = app.catseye_confirmed() and cs and cs.site and cs.site.mode or nil
+    return catseye_mod.mode_look(mode)
+end
+-- 本・トラッカー・地図に描く絵（32px）。読めなければ nil（形だけで描く）
+function app.catseye_icon_tex(look)
+    if type(look) ~= 'string' or not look:match('^ce_%a+$') then return nil end
+    local img = load_bundled_image('assets/icons/' .. look .. '_32.png')
+    return img and img.tex or nil
 end
 
 function app.load_map_image(file_id)
@@ -3442,6 +3870,9 @@ local function make_ui(imgui)
         return nil
     end
     ui.load_map_image = app.load_map_image
+    ui.catseye_look = app.catseye_look
+    ui.catseye_icon_tex = app.catseye_icon_tex
+    require('src.ui.marks').set_ce_tex(app.catseye_icon_tex)
     ui.exit_floors = app.exit_floors
     ui.dat_floors = app.dat_floors
     ui.want_dat_floors = app.want_dat_floors
@@ -3450,6 +3881,9 @@ local function make_ui(imgui)
     ui.close_window = app.close_window
     ui.start_update = app.start_update
     ui.check_update_now = app.check_update_now
+    ui.catseye_check_now = app.catseye_check_now
+    ui.catseye_fame_check_now = app.catseye_fame_check_now
+    ui.catseye_status = app.catseye_status
     ui.update_check_status = app.update_check_status
     ui.update_check_wait = app.update_check_wait
     ui.rollback_prev = app.rollback_prev
@@ -3690,20 +4124,34 @@ local function target_grid_text(tgt)
     return table.concat(bits, '、')
 end
 
+-- 0.1.346〜：ターゲットのマス目の文（「J-9」や「MAP 1:J-5、MAP 2:J-9、…」）と、探しているマス目のいちばん近い隔たり。
+-- 前は最初の MAP のマス目だけを見ていて、ほかの MAP で同じマス目でも「離れている」と出ていた（Crawlers' Nest の Bella）。
+-- どれかの MAP で同じなら 0。読めないときは nil
+function app.grid_text_dist(grid_text, want, dist_fn)
+    if type(grid_text) ~= 'string' or grid_text == '-' or not want or not dist_fn then return nil end
+    local best
+    local function try(g)
+        local ok, d = pcall(dist_fn, g, want)
+        d = ok and tonumber(d) or nil
+        if d and (best == nil or d < best) then best = d end
+    end
+    if grid_text:find(':', 1, true) then
+        for g in grid_text:gmatch(':%s*([A-Za-z]%-?%d+)') do try(g) end
+    else
+        try(grid_text)
+    end
+    return best
+end
+
 local function target_want_note(name, grid_text)
     local core = marks_ui.core
     if not core or not D or not PR or not name then return '' end
     local player = P.player and P.player()
     local zone_id = player and player.zone_id
     local wanted = core.in_zone(core.wanted(D, PR, { status = state.rstat, debug = app.state_buttons() }), zone_id)
-    local computed = grid_text
-    if type(computed) == 'string' and computed:find(':', 1, true) then
-        computed = computed:match(':([A-Za-z]%-?%d+)')
-    end
-    if computed == '-' then computed = nil end
     for _, w in ipairs(wanted) do
         if core.same_name(w.name, name) and w.grid then
-            local d = computed and core.grid_dist(computed, w.grid) or nil
+            local d = app.grid_text_dist(grid_text, w.grid, core.grid_dist)
             local rel
             if d == 0 then
                 rel = T('cmd.target_exact')

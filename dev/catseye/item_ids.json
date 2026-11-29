@@ -1,0 +1,714 @@
+{
+ "items": {
+  "つるはし": {
+   "Pickaxe": 605
+  },
+  "どんぐり": {
+   "Acorn": 4504
+  },
+  "にかわ": {
+   "Animal Glue": 937
+  },
+  "まさかり": {
+   "Hatchet": 1021
+  },
+  "やまびこ薬": {
+   "Echo Drops": 4151
+  },
+  "アイゼンシャレル": {
+   "Eisenschaller": 15167
+  },
+  "アイゼンシュー": {
+   "Eisenschuhs": 15317
+  },
+  "アイゼンディヒリン": {
+   "Eisendiechlings": 14329
+  },
+  "アイゼンブルスト": {
+   "Eisenbrust": 14431
+  },
+  "アイゼンヘンツェ": {
+   "Eisenhentzes": 14860
+  },
+  "アッシュポール": {
+   "Ash Pole": 17095
+  },
+  "アトルガン黄金貨": {
+   "Imp. Gold Piece": 2187
+  },
+  "アースマント": {
+   "Earth Mantle": 13623
+  },
+  "アーモンド": {
+   "Almond": 2503
+  },
+  "イカロスウィング": {
+   "Icarus Wing": 4213
+  },
+  "イレース": {
+   "Erase": 4751
+  },
+  "インデポイズン": {
+   "Indi-Poison": 6074
+  },
+  "ウィンダスリング": {
+   "Windurstian Ring": 13496
+  },
+  "ウィヴルマスク": {
+   "Wivre Mask": 16130
+  },
+  "ウォータIV": {
+   "Water IV": 4780
+  },
+  "エボニー原木": {
+   "Ebony Log": 702
+  },
+  "エンライト": {
+   "Enlight (Scroll)": 4706
+  },
+  "オニオンソード": {
+   "Onion Sword": 16534
+  },
+  "オブシディアン": {
+   "Obsidian": 2531
+  },
+  "カーネリアン": {
+   "Carnelian": 767
+  },
+  "ガガンボの腹虫": {
+   "damselfly worm": 537
+  },
+  "ガリシュクラウン": {
+   "Garish Crown": 15164
+  },
+  "ガリシュズボン": {
+   "Garish Slacks": 14326
+  },
+  "ガリシュチュニック": {
+   "Garish Tunic": 14425
+  },
+  "ガリシュパンプス": {
+   "Garish Pumps": 15314
+  },
+  "ガリシュミトン": {
+   "Garish Mitts": 14857
+  },
+  "ガーネット": {
+   "Garnet": 790
+  },
+  "ギル": {
+   "Gil": 65535
+  },
+  "クァールの毛皮": {
+   "Coeurl Hide": 863
+  },
+  "クァールの髭": {
+   "Coeurl Whisker": 927
+  },
+  "クエイク": {
+   "Quake": 4818
+  },
+  "クロスボウ": {
+   "Crossbow": 17217
+  },
+  "グリーヴ": {
+   "Greaves": 12936
+  },
+  "グローブ": {
+   "Gloves": 12720
+  },
+  "コットンケープ": {
+   "Cotton Cape": 13584
+  },
+  "コットンゲートル": {
+   "Cotton Gaiters": 12977
+  },
+  "コリブリの嘴": {
+   "_dat_only": 2171
+  },
+  "ゴブリンパイ": {
+   "Goblin Pie": 4539
+  },
+  "サパラ": {
+   "Sapara": 16551
+  },
+  "サルタ綿花": {
+   "Saruta Cotton": 834
+  },
+  "サンダル": {
+   "Sandals": 12993
+  },
+  "サンドリアリング": {
+   "San d'Orian Ring": 13495
+  },
+  "サーメットチップス": {
+   "Cermet Chunk": 931
+  },
+  "シアークラウン": {
+   "Seer's Crown": 15163
+  },
+  "シアークラウン+1": {
+   "Seer's Crown +1": 15166
+  },
+  "シアーズボン": {
+   "Seer's Slacks": 14325
+  },
+  "シアーズボン+1": {
+   "Seer's Slacks +1": 14328
+  },
+  "シアーチュニック": {
+   "Seer's Tunic": 14424
+  },
+  "シアーチュニック+1": {
+   "Seer's Tunic +1": 14427
+  },
+  "シアーパンプス": {
+   "Seer's Pumps": 15313
+  },
+  "シアーパンプス+1": {
+   "Seer's Pumps +1": 15316
+  },
+  "シアーミトン": {
+   "Seer's Mitts": 14856
+  },
+  "シアーミトン+1": {
+   "Seer's Mitts +1": 14859
+  },
+  "シェードタイツ": {
+   "Shade Tights": 14327
+  },
+  "シェードティアラ": {
+   "Shade Tiara": 15165
+  },
+  "シェードハーネス": {
+   "Shade Harness": 14426
+  },
+  "シェードミトン": {
+   "Shade Mittens": 14858
+  },
+  "シェードレギンス": {
+   "Shade Leggings": 15315
+  },
+  "シパーヒターバン": {
+   "Sipahi Turban": 16061
+  },
+  "シルバーホーズ": {
+   "Silver Hose": 12809
+  },
+  "スィートリザード": {
+   "Sweet Lizard": 5738
+  },
+  "スカルローカスト": {
+   "Skull Locust": 1981
+  },
+  "ストンスキン": {
+   "Stoneskin": 4662
+  },
+  "スフェーン": {
+   "Sphene": 815
+  },
+  "スロウ": {
+   "Slow": 4664
+  },
+  "ソビロクレイモア": {
+   "Sowilo Claymore": 20781
+  },
+  "ターコイズ": {
+   "Turquoise": 798
+  },
+  "ダウザーワンド": {
+   "Dowser's Wand": 21124
+  },
+  "ダッシューズ": {
+   "Sprinter's Shoes": 15754
+  },
+  "ダルメルの唾液": {
+   "Dhalmel Saliva": 541
+  },
+  "ダングルフの奇岩石": {
+   "Dangruf Stone": 553
+  },
+  "ダークインゴット": {
+   "Darksteel Ingot": 654
+  },
+  "チョコボの羽根": {
+   "_dat_only": 840
+  },
+  "ツンドラマント": {
+   "Tundra Mantle": 13625
+  },
+  "ディアガ": {
+   "Diaga": 4641
+  },
+  "ディスペル": {
+   "Dispel": 4868
+  },
+  "デーゲン": {
+   "Degen": 16517
+  },
+  "トカゲの尻尾": {
+   "Lizard Tail": 926
+  },
+  "トカゲの抜け殻": {
+   "Lizard Molt": 869
+  },
+  "トルネド": {
+   "Tornado": 4816
+  },
+  "ネムリタケ": {
+   "_dat_only": 4374
+  },
+  "ノクトグローブ": {
+   "Noct Gloves": 14854
+  },
+  "ノクトゲートル": {
+   "Noct Gaiters": 15311
+  },
+  "ノクトダブレット": {
+   "Noct Doublet": 14422
+  },
+  "ノクトブレー": {
+   "Noct Brais": 14323
+  },
+  "ノクトベレー": {
+   "Noct Beret": 15161
+  },
+  "ハニーエッグ": {
+   "Mug of honeyed egg": 5739
+  },
+  "バストゥークリング": {
+   "Bastokan Ring": 13497
+  },
+  "バルクルムの太陽砂": {
+   "Sunsand": 503,
+   "sunsand": 503
+  },
+  "バースト": {
+   "Burst": 4820
+  },
+  "パパカ草": {
+   "papaka grass": 938
+  },
+  "ビロード": {
+   "Velvet Cloth": 828
+  },
+  "ビロードスロップス": {
+   "Velvet Slops": 12859
+  },
+  "ファランクス": {
+   "Phalanx": 4714
+  },
+  "フィリエベル": {
+   "Filiae Bell": 21461
+  },
+  "フィールドチュニカ": {
+   "Field Tunica": 14374
+  },
+  "フェニックスの尾": {
+   "Phoenix Feather": 844
+  },
+  "フォイル": {
+   "Foil (Scroll)": 5102
+  },
+  "フラッド": {
+   "Flood": 4822
+  },
+  "フリーズ": {
+   "Freeze": 4814
+  },
+  "フレア": {
+   "Flare": 4812
+  },
+  "ブラスサイフォス": {
+   "Brass Xiphos": 16531
+  },
+  "ブラススピア": {
+   "Brass Spear": 16834
+  },
+  "ブラスミトン": {
+   "Brass Mittens": 12705
+  },
+  "ブリザガIII": {
+   "Blizzaga III": 4789
+  },
+  "プレートベルト": {
+   "Plate Belt": 13227
+  },
+  "プロテアIV": {
+   "Protectra IV": 4736
+  },
+  "ヘイスト": {
+   "Haste": 4665
+  },
+  "ベオルクソード": {
+   "Beorc Sword": 20776
+  },
+  "ペリドット": {
+   "Peridot": 788
+  },
+  "ホリースタッフ": {
+   "Holly Staff": 17089
+  },
+  "ホーリーブレスト": {
+   "Holy Breastplate": 13812
+  },
+  "マホガニー原木": {
+   "Mahogany Log": 700
+  },
+  "マータレベル": {
+   "Matre Bell": 21460
+  },
+  "ヤグードの羽根": {
+   "Yagudo Feather": 841
+  },
+  "ラノリン": {
+   "Lanolin": 531
+  },
+  "ラミアの牙のカギ": {
+   "_dat_only": 2219
+  },
+  "ラムマント": {
+   "Ram Mantle": 13570
+  },
+  "ララブのしっぽ": {
+   "Rarab Tail": 4444
+  },
+  "ラワン材": {
+   "Lauan Lumber": 706
+  },
+  "ランペール戦記": {
+   "Dragon Chronicles": 4198
+  },
+  "リザードグローブ": {
+   "Lizard Gloves": 12697
+  },
+  "リザードベルト": {
+   "Lizard Belt": 13193
+  },
+  "リザードマント": {
+   "Lizard Mantle": 13592
+  },
+  "リネンカフス": {
+   "Linen Cuffs": 12729
+  },
+  "リフレシュ": {
+   "Refresh": 4717
+  },
+  "レイズII": {
+   "Raise II": 4621
+  },
+  "レザーベスト": {
+   "Leather Vest": 12568
+  },
+  "ローズウッド原木": {
+   "Rosewood Log": 701
+  },
+  "ローズハープ": {
+   "Rose Harp": 17355
+  },
+  "ローブ": {
+   "Robe": 12600
+  },
+  "七結節のキープス": {
+   "_dat_only": 1530
+  },
+  "乙女のヴィルレー": {
+   "Maiden's Virelai": 5074
+  },
+  "亜鉛鉱": {
+   "Zinc Ore": 642
+  },
+  "亜麻": {
+   "Flax Flower": 835
+  },
+  "亜麻糸": {
+   "Linen Thread": 819
+  },
+  "偉大なコルセアの証": {
+   "Cor. Testimony": 2332
+  },
+  "偉大な学者の証": {
+   "Sch. Testimony": 2557
+  },
+  "偉大な絡繰士の証": {
+   "Pup. Testimony": 2333
+  },
+  "偉大な踊り子の証": {
+   "Dancer's Testimony": 2556
+  },
+  "偉大な青魔道士の証": {
+   "Blue M. Testimony": 2331
+  },
+  "十三結節のキープス": {
+   "_dat_only": 1535
+  },
+  "古代魔法のパピルス": {
+   "Ancient Papyrus": 1088
+  },
+  "呪われたサレコウベ": {
+   "Magicked Skull": 538
+  },
+  "哀しき記憶の残滓": {
+   "Bitter Memory": 1607
+  },
+  "唱首のダイス": {
+   "Caster's Die": 5498
+  },
+  "大地の下ばき": {
+   "Soil Sitabaki": 12842
+  },
+  "大地の手甲": {
+   "Soil Tekko": 12714
+  },
+  "大地の脚絆": {
+   "Soil Kyahan": 12970
+  },
+  "大地の衣": {
+   "Soil Gi": 12586
+  },
+  "大地の鉢巻": {
+   "Soil Hachimaki": 12458
+  },
+  "大羊のなめし革": {
+   "Sheep Leather": 850
+  },
+  "大羊の毛皮": {
+   "Sheepskin": 505
+  },
+  "忌わしき記憶の残滓": {
+   "Somber Memory": 1611
+  },
+  "悪しき記憶の残滓": {
+   "Malevolent Memory": 1613
+  },
+  "拳法着": {
+   "Kenpogi": 12584
+  },
+  "日光の欠片": {
+   "_dat_only": 2740
+  },
+  "星彩の欠片": {
+   "_dat_only": 2742
+  },
+  "月光の欠片": {
+   "_dat_only": 2741
+  },
+  "木綿の手甲": {
+   "Cotton Tekko": 12713
+  },
+  "木綿布": {
+   "Cotton Cloth": 825
+  },
+  "木綿糸": {
+   "Cotton Thread": 818
+  },
+  "楽しき記憶の残滓": {
+   "Profane Memory": 1609
+  },
+  "毛糸": {
+   "Wool Thread": 820
+  },
+  "毛織物": {
+   "Wool Cloth": 827
+  },
+  "水のクリスタル": {
+   "Water Crystal": 4101
+  },
+  "沼鉄鉱": {
+   "swamp ore": 2763
+  },
+  "流星の涙": {
+   "Starfall Tear": 546
+  },
+  "海亀の甲羅": {
+   "Turtle Shell": 885
+  },
+  "激しき記憶の残滓": {
+   "Burning Memory": 1606
+  },
+  "火成岩": {
+   "Igneous Rock": 1654
+  },
+  "火打石": {
+   "Flint Stone": 768
+  },
+  "炎の石印": {
+   "flame geode": 3297
+  },
+  "獣人貨": {
+   "Beastcoin": 656
+  },
+  "獣人金貨": {
+   "Gold Beastcoin": 748
+  },
+  "獣人銀貨": {
+   "Silver Beastcoin": 750
+  },
+  "甲虫のアゴ": {
+   "Beetle Jaw": 894
+  },
+  "甲虫の甲殻": {
+   "Beetle Shell": 889
+  },
+  "白金鉱": {
+   "Platinum Ore": 738
+  },
+  "眩しき記憶の残滓": {
+   "Radiant Memory": 1612
+  },
+  "空しき記憶の残滓": {
+   "Fleeting Memory": 1608
+  },
+  "空蝉の術:弐": {
+   "Utsusemi: Ni": 4947
+  },
+  "絹布": {
+   "Silk Cloth": 829
+  },
+  "絹糸": {
+   "Silk Thread": 816
+  },
+  "羊毛": {
+   "Sheep Wool": 832
+  },
+  "羊皮紙": {
+   "Parchment": 917
+  },
+  "聖水": {
+   "Holy Water": 4154
+  },
+  "茗荷": {
+   "Eastern Ginger": 2645
+  },
+  "草刈鎌": {
+   "Sickle": 1020
+  },
+  "草布": {
+   "Grass Cloth": 824
+  },
+  "草糸": {
+   "Grass Thread": 817
+  },
+  "虫の翅": {
+   "Insect Wing": 846
+  },
+  "蜂の一刺し": {
+   "Giant Stinger": 925
+  },
+  "蜂蜜": {
+   "Honey": 4370
+  },
+  "血糸": {
+   "Bloodthread": 1700
+  },
+  "賢者の石": {
+   "Philosopher's Stone": 942
+  },
+  "走者のダイス": {
+   "Bolter's Die": 5497
+  },
+  "輝かしき記憶の残滓": {
+   "_dat_only": 1610
+  },
+  "野兎のグリル": {
+   "Grilled Hare": 4371
+  },
+  "野兎の塩焼き": {
+   "Salted Hare": 5737
+  },
+  "野兎の尻尾": {
+   "Wild Rabbit Tail": 542
+  },
+  "野兎の肉": {
+   "Hare Meat": 4358
+  },
+  "金糸": {
+   "Gold Thread": 823
+  },
+  "金鉱": {
+   "Gold Ore": 737
+  },
+  "鉄鉱": {
+   "Iron Ore": 643
+  },
+  "銀の帯": {
+   "Silver Obi": 13205
+  },
+  "銀鉱": {
+   "Silver Ore": 736
+  },
+  "銅鉱": {
+   "Copper Ore": 640
+  },
+  "錆びたバケツ": {
+   "Rusty Bucket": 90
+  },
+  "陸ガニのふんどし": {
+   "Crab Apron": 539
+  },
+  "陸ガニの甲殻": {
+   "Crab Shell": 881
+  },
+  "隕石": {
+   "Meteorite": 582
+  },
+  "骨くず": {
+   "Bone Chip": 880
+  },
+  "魔道士のバラードII": {
+   "Mage's Ballad II": 4995
+  },
+  "鳥の卵": {
+   "Bird Egg": 4570
+  },
+  "鳥の羽根": {
+   "bird feather": 847
+  },
+  "鳥の血": {
+   "Bird Blood": 2014
+  }
+ },
+ "key_items": {
+  "ウィンダスのフェイス使用許可証": {
+   "Kupipi trust": 2497,
+   "MND+2 CHR+2 \"Conserve MP\"+2": 2497,
+   "Trust Limit increased to 2": 2497,
+   "Tundra Mantle": 2497,
+   "Windurst Trust permit": 2497
+  },
+  "サンドリアのフェイス使用許可証": {
+   "DEX+2 AGI+2 HP recovered while healing +2": 2501,
+   "Excenmille trust": 2501,
+   "Ram Mantle": 2501,
+   "San d'Oria Trust permit": 2501,
+   "Trust Limit increased to 2": 2501
+  },
+  "ジョブエモーション：風水士": {
+   "Job gesture: geomancer": 2963
+  },
+  "ジョブエモーション：魔導剣士": {
+   "Job gesture: rune fencer": 2964
+  },
+  "バストゥークのフェイス使用許可証": {
+   "Bastok Trust permit": 2499,
+   "Earth Mantle": 2499,
+   "Naji trust": 2499,
+   "STR+2, INT+2, DEF+2": 2499,
+   "Trust Limit increased to 2": 2499
+  },
+  "程よい重さの石": {
+   "Pouch of weighted stones": 1846
+  },
+  "羅盤": {
+   "Luopan": 2290
+  },
+  "魔封門の札": {
+   "Portal Charm": 195
+  },
+  "魔法の天文盤": {
+   "Magicked astrolabe": 2578
+  }
+ },
+ "rule": "日本語名が DAT の番号 1 つだけに決まり、品はシートの英語名が LSB のその番号の名前と同じときだけ（推測しない）。手順の書き直しの名前（\"_dat_only\"）は、DAT で番号 1 つだけに決まるときだけ",
+ "source": "ゲームの日本語 DAT（品 4, 5, 6, 7, 8, 9, 55547, 55548, 55549, 55550, 55551 / だいじなもの 55575）・LSB item_basic.sql（英語名の確かめ）・シートの写し sheet_raw_20261128.json"
+}

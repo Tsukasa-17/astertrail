@@ -1,0 +1,338 @@
+{
+ "_note": "make_catseye_augment_ja.py が作る。CatsEye のオーグメントの英語の文 → 日本語。言葉は公式の日本語名のファイル（augments・job_traits 節）と FF11用語辞典の書き方から。確かめられない言葉は英語のまま",
+ "augments": {
+  "AGI +2 Accuracy+2": {
+   "english_left": [],
+   "ja": "AGI+2 命中+2"
+  },
+  "AGI+2 MND+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "Accuracy+2 Ranged Attack+2": {
+   "english_left": [],
+   "ja": "命中+2 飛攻+2"
+  },
+  "Conserve MP+2, MP recovered while healing+1": {
+   "english_left": [],
+   "ja": "コンサーブMP+2 ヒーリングMP+1"
+  },
+  "Counter +2, AGI+2": {
+   "english_left": [],
+   "ja": "カウンター+2 AGI+2"
+  },
+  "Crit hit rate+2% Evasion+2": {
+   "english_left": [],
+   "ja": "クリティカルヒット+2% 回避+2"
+  },
+  "DEX+1 MND+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "DEX+2 AGI+2 HP recovered while healing +2": {
+   "english_left": [],
+   "ja": "DEX+2 AGI+2 ヒーリングHP+2"
+  },
+  "DEX+2 INT+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "DEX+2 MND+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "DEX+2 Ranged Attack+2": {
+   "english_left": [],
+   "ja": "DEX+2 飛攻+2"
+  },
+  "DEX+3 Accuracy+5": {
+   "english_left": [],
+   "ja": "DEX+3 命中+5"
+  },
+  "DMG/Resist \"Death\": +3 AGI+3": {
+   "english_left": [
+    "DMG/Resist \"Death\": +3 AGI+3"
+   ],
+   "ja": null
+  },
+  "DMG/Resist \"Death\": +3 DEX+3": {
+   "english_left": [
+    "DMG/Resist \"Death\": +3 DEX+3"
+   ],
+   "ja": null
+  },
+  "DMG/Resist \"Death\": +3 INT+3": {
+   "english_left": [
+    "DMG/Resist \"Death\": +3 INT+3"
+   ],
+   "ja": null
+  },
+  "HP +15, Accuracy +2": {
+   "english_left": [],
+   "ja": "HP+15 命中+2"
+  },
+  "HP+10": {
+   "english_left": [],
+   "ja": null
+  },
+  "HP+10 Accuracy +3": {
+   "english_left": [],
+   "ja": "HP+10 命中+3"
+  },
+  "HP+10 Accuracy+2, Spell interruption rate down 8%": {
+   "english_left": [],
+   "ja": "HP+10 命中+2 詠唱中断率ダウン8%"
+  },
+  "HP+10 Accuracy+3": {
+   "english_left": [],
+   "ja": "HP+10 命中+3"
+  },
+  "HP+10 STR+1 INT+1": {
+   "english_left": [],
+   "ja": null
+  },
+  "HP+15 Accuracy+2": {
+   "english_left": [],
+   "ja": "HP+15 命中+2"
+  },
+  "HP+15, STR+2, VIT+2, ATT+3": {
+   "english_left": [],
+   "ja": "HP+15 STR+2 VIT+2 攻+3"
+  },
+  "HP+3, MP+3": {
+   "english_left": [],
+   "ja": "HP+3 MP+3"
+  },
+  "HP+5 AGI+1": {
+   "english_left": [],
+   "ja": null
+  },
+  "HP+5 DEX+2 CHR+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "HP+5 DEX+2 HP recovered while healing+1": {
+   "english_left": [],
+   "ja": "HP+5 DEX+2 ヒーリングHP+1"
+  },
+  "Hand-to-hand skill +1, Katana skill +1, Great Katana skill +1": {
+   "english_left": [],
+   "ja": "格闘スキル+1 片手刀スキル+1 両手刀スキル+1"
+  },
+  "INT+1, MND+1": {
+   "english_left": [],
+   "ja": "INT+1 MND+1"
+  },
+  "INT+3 CHR+3": {
+   "english_left": [],
+   "ja": null
+  },
+  "INT-5 CHR-5": {
+   "english_left": [],
+   "ja": null
+  },
+  "MND+2 CHR+2 \"Conserve MP\"+2": {
+   "english_left": [],
+   "ja": "MND+2 CHR+2 コンサーブMP+2"
+  },
+  "MND+3, ACC+5, ATT+5": {
+   "english_left": [],
+   "ja": "MND+3 命中+5 攻+5"
+  },
+  "MP +10, Accuracy +2": {
+   "english_left": [],
+   "ja": "MP+10 命中+2"
+  },
+  "MP +5, Attack +2": {
+   "english_left": [],
+   "ja": "MP+5 攻+2"
+  },
+  "MP+10": {
+   "english_left": [],
+   "ja": null
+  },
+  "MP+10 Accuracy+2": {
+   "english_left": [],
+   "ja": "MP+10 命中+2"
+  },
+  "MP+10 CHR+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "MP+10, Spell interruption rate down 8%, Pet: Attack+1 Rng.Atk.+1": {
+   "english_left": [],
+   "ja": "MP+10 詠唱中断率ダウン8% ペット:攻+1 飛攻+1"
+  },
+  "MP+15, DEX+2, ATT+4": {
+   "english_left": [],
+   "ja": "MP+15 DEX+2 攻+4"
+  },
+  "MP+5 Attack +2": {
+   "english_left": [],
+   "ja": "MP+5 攻+2"
+  },
+  "MP+5 Attack+2": {
+   "english_left": [],
+   "ja": "MP+5 攻+2"
+  },
+  "MP+5 INT+1": {
+   "english_left": [],
+   "ja": null
+  },
+  "MP+5, Pet: Attack+2, Pet: Ranged Attack+2": {
+   "english_left": [],
+   "ja": "MP+5 ペット:攻+2 ペット:飛攻+2"
+  },
+  "Magic Accuracy+2, MP recovered while healing+1": {
+   "english_left": [],
+   "ja": "魔命+2 ヒーリングMP+1"
+  },
+  "Magic Accuracy+2, Pet: Accuracy+2, Pet:Ranged Accuracy+2": {
+   "english_left": [],
+   "ja": "魔命+2 ペット:命中+2 ペット:飛命+2"
+  },
+  "STR+1": {
+   "english_left": [],
+   "ja": null
+  },
+  "STR+2 Attack+4 Evasion-4": {
+   "english_left": [],
+   "ja": "STR+2 攻+4 回避-4"
+  },
+  "STR+2 CHR+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "STR+2 Evasion+5": {
+   "english_left": [],
+   "ja": "STR+2 回避+5"
+  },
+  "STR+2 INT+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "STR+2 MND+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "STR+2, INT+2, DEF+2": {
+   "english_left": [],
+   "ja": "STR+2 INT+2 防+2"
+  },
+  "Subtle Blow+3, STR+2": {
+   "english_left": [],
+   "ja": "モクシャ+3 STR+2"
+  },
+  "Subtle Blow+3, VIT+2": {
+   "english_left": [],
+   "ja": "モクシャ+3 VIT+2"
+  },
+  "VIT+1 Evasion+4 HP recovered while healing +2": {
+   "english_left": [],
+   "ja": "VIT+1 回避+4 ヒーリングHP+2"
+  },
+  "VIT+1 INT+1": {
+   "english_left": [],
+   "ja": null
+  },
+  "VIT+2 Evasion-2": {
+   "english_left": [],
+   "ja": "VIT+2 回避-2"
+  },
+  "VIT+2 MND+2": {
+   "english_left": [],
+   "ja": null
+  },
+  "Zanshin+2%, DEX+2": {
+   "english_left": [],
+   "ja": "残心+2% DEX+2"
+  }
+ },
+ "source_file": "jp-official-names-2026-11-28.txt",
+ "terms": {
+  "ACC": {
+   "from": "augments:Accuracy",
+   "ja": "命中"
+  },
+  "ATT": {
+   "from": "augments:Attack",
+   "ja": "攻"
+  },
+  "Accuracy": {
+   "from": "augments:Accuracy",
+   "ja": "命中"
+  },
+  "Attack": {
+   "from": "augments:Attack",
+   "ja": "攻"
+  },
+  "Conserve MP": {
+   "from": "job_traits:Conserve MP",
+   "ja": "コンサーブMP"
+  },
+  "Counter": {
+   "from": "job_traits:Counter",
+   "ja": "カウンター"
+  },
+  "Crit hit rate": {
+   "from": "augments:Critical hit rate",
+   "ja": "クリティカルヒット"
+  },
+  "DEF": {
+   "from": "augments:DEF",
+   "ja": "防"
+  },
+  "Evasion": {
+   "from": "augments:Evasion",
+   "ja": "回避"
+  },
+  "Great Katana skill": {
+   "from": "augments:Great Katana skill",
+   "ja": "両手刀スキル"
+  },
+  "HP recovered while healing": {
+   "from": "augments:HP recovered while healing",
+   "ja": "ヒーリングHP"
+  },
+  "Hand-to-hand skill": {
+   "from": "augments:Hand-to-Hand skill",
+   "ja": "格闘スキル"
+  },
+  "Katana skill": {
+   "from": "augments:Katana skill",
+   "ja": "片手刀スキル"
+  },
+  "MP recovered while healing": {
+   "from": "augments:MP recovered while healing",
+   "ja": "ヒーリングMP"
+  },
+  "Magic Accuracy": {
+   "from": "augments:Mag. Acc.",
+   "ja": "魔命"
+  },
+  "Ranged Accuracy": {
+   "from": "augments:Rng. Acc.",
+   "ja": "飛命"
+  },
+  "Ranged Attack": {
+   "from": "augments:Rng. Atk.",
+   "ja": "飛攻"
+  },
+  "Rng.Atk.": {
+   "from": "augments:Rng. Atk.",
+   "ja": "飛攻"
+  },
+  "Spell interruption rate down": {
+   "from": "augments:Spell interruption rate down",
+   "ja": "詠唱中断率ダウン"
+  },
+  "Subtle Blow": {
+   "from": "job_traits:Subtle Blow",
+   "ja": "モクシャ"
+  },
+  "Zanshin": {
+   "from": "job_traits:Zanshin",
+   "ja": "残心"
+  }
+ }
+}

@@ -150,7 +150,11 @@ FAKE.events.load()
 local app = require('src.app')
 local platform = require('src.platform.ashita')
 local http_calls = {}
-platform.http_get = function (url, cb) http_calls[#http_calls + 1] = url; FAKE.http_cb = cb; return true end
+-- 0.1.328〜：CatsEye の公開キャラ情報（モード）の読み取りは数えない
+platform.http_get = function (url, cb)
+    if tostring(url):find('catseyexi.com/api/', 1, true) then return false end
+    http_calls[#http_calls + 1] = url; FAKE.http_cb = cb; return true
+end
 FAKE.player = { name = 'Tester', zone = 230, tidx = 5, status = 0 }
 frames(1)
 check(app.state.ready, 'ready')
@@ -158,7 +162,7 @@ check(app.state.update_checked, 'checked once after load')
 eq(#http_calls, 0, 'empty url: no request')
 check(not printed('新しいバージョン'), 'no message')
 local S = app._settings()
-eq(app.VERSION, '1.1.327', 'version 0.1.274')
+eq(app.VERSION, '1.1.356', 'version 0.1.274')
 eq(addon.version, app.VERSION, 'astertrail.lua matches app.lua')
 
 local function recheck(url)
@@ -170,13 +174,13 @@ end
 recheck('https://example.com/astertrail/version.json')
 eq(#http_calls, 1, 'one request')
 check(FAKE.http_cb ~= nil, 'callback kept')
-FAKE.http_cb('{"version":"1.1.328"}')
-check(printed('新しいバージョン 1.1.328 があります（いまは 1.1.327）。'), 'one line in chat')
+FAKE.http_cb('{"version":"1.1.357"}')
+check(printed('新しいバージョン 1.1.357 があります（いまは 1.1.356）。'), 'one line in chat')
 frame(); frame()
 eq(#http_calls, 1, 'not again in later frames')
 FAKE.printed = {}
 recheck('https://example.com/astertrail/version.json')
-FAKE.http_cb('1.1.327')
+FAKE.http_cb('1.1.356')
 check(not printed('新しいバージョン'), 'same version: silent')
 recheck('https://example.com/astertrail/version.json')
 FAKE.http_cb(nil)
@@ -200,14 +204,14 @@ app.open_window('settings'); frame()
 require('src.ui.settings_ui').select_tab('save'); frame(); frame()
 check(seen('Based on YunaUI by Yunas'), 'yunaui credit kept')
 check(seen('ライセンス'), 'license kept')
-check(seen('バージョン 1.1.327'), 'version kept')
+check(seen('バージョン 1.1.356'), 'version kept')
 check(not seen('非公式のファンメイド'), 'unofficial line removed')
 check(not seen('クエスト一覧の参照元'), 'source line removed')
 -- 0.1.304〜：更新はお知らせの UPDATES の箱
 require('src.ui.settings_ui').select_tab('notify'); frame(); frame()
 check(seen('新しいバージョンを知らせる'), 'update toggle (0.1.297)')
 check(seen('UPDATES'), 'update heading (0.1.297)')
-check(seen('現在のバージョンは 1.1.327 です。'), 'status line (0.1.297)')
+check(seen('現在のバージョンは 1.1.356 です。'), 'status line (0.1.297)')
 FAKE.clicks['##update_notice'] = true; frame(); frame()
 eq(S.update_notice.enabled, false, 'toggle off')
 -- アイコンのタブ

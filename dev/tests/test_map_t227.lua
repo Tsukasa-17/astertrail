@@ -239,7 +239,7 @@ require('src.platform.vanacore_ext').clear_rings_native_cache()
 local function rgb(k) local c = theme.palette[k]; return { math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5) } end
 local d = settings.defaults().marks
 for kind, pk in pairs({ sub = 'ic_sub', progress = 'ic_progress', blocked = 'ic_bad', complete = 'ic_done', ['repeat'] = 'ic_repeat',
-    unavailable = 'ic_bad', hunt = 'mob', main = 'ic_main', guard = 'gold', fame = 'ic_fame' }) do
+    unavailable = 'ic_bad', hunt = 'mob', main = 'ic_main', guard = 'gold', fame = 'ic_fame', catseye = 'ic_catseye' }) do
     local want = rgb(pk)
     local got = d['ring_' .. kind]
     check(got[1] == want[1] and got[2] == want[2] and got[3] == want[3], 'default ring colour = icon colour: ' .. kind)
@@ -253,7 +253,7 @@ local n_rows = 0
 for _, kind in ipairs(settings.RING_KINDS) do
     for _, l in ipairs(FAKE.labels) do if l:find('marks_ring_' .. kind, 1, true) then n_rows = n_rows + 1; break end end
 end
-eq(n_rows, 10, 'ten ring colour rows')
+eq(n_rows, 11, 'eleven ring colour rows (0.1.353: catseye)')
 check(labeled('marks_rings'), 'rings switch')
 app.close_all(); frame()
 

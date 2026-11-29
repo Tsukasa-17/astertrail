@@ -1,0 +1,537 @@
+{
+ "note_ja": "CatsEye手順の場所の補い（dev/build_catseye_quests.py が読む）。調べて確かめた分だけ。推測は入れない。出典は source_ja。",
+ "submaps": {
+  "_note": "ゾーン番号 → {文に出る地図の名前: 地図番号}。出典は source_ja",
+  "238": {
+   "Windurst Waters (South)": 2,
+   "Windurst Waters (North)": 1,
+   "Windurst Waters, South": 2,
+   "Windurst Waters, North": 1,
+   "_source_ja": "FF11用語辞典 ウィンダス水の区（https://wiki.ffo.jp/html/1200.html）：[1] 北側（耳の院・調理ギルド）[2] 南側（鼻の院・タルタル居住区）"
+  },
+  "192": {
+   "Lily Tower": 1,
+   "Beetle's Burrow": 2,
+   "Rose Tower North": 4,
+   "_source_ja": "FF11用語辞典 内ホルトト遺跡（https://wiki.ffo.jp/html/1394.html）：[1] Lily Tower [2] 甲虫の巣穴(Beetle's Burrow) [3][4] Rose Tower。Rose Tower North＝[4]：LSB inner_horutoto_ruins/npcs.yaml の Gate of Earth (-228,144.5)・Gate of Thunder (-332,135.5) が既存データで MAP4 の Gate of Light/Darkness と同じ高さ・同じ区画"
+  }
+ },
+ "start": {
+  "quest.catseye.049": {
+   "map": 2,
+   "source_ja": "LSB toraimarai_canal/npcs.yaml の Marble Door（138.7,-20.0）が MAP2 で H-8（MAP1 では L-9）。BG: Erudu-Faludu (H-8) の西の部屋が Marble Door の先"
+  },
+  "quest.catseye.054": {
+   "map": 1,
+   "source_ja": "BG Wiki CatsEyeXI Quests: Hermin-Harmon は north map of Windurst Waters。用語辞典: ウィンダス水の区 [1]＝北側"
+  },
+  "quest.catseye.055": {
+   "map": 1,
+   "source_ja": "BG Wiki CatsEyeXI Quests: Perara の Position は E-9 (North)。用語辞典: [1]＝北側"
+  },
+  "quest.catseye.087": {
+   "map": 2,
+   "source_ja": "BG Wiki CatsEyeXI Quests: Cramp は最初の Banishing Gate のすぐ裏。用語辞典 ガルレージュ要塞: [2]＝1門奥～3門奥"
+  },
+  "quest.catseye.090": {
+   "map": 4,
+   "grid": "H-8",
+   "source_ja": "BG Wiki CatsEyeXI Quests: Gan-Ban (H-8) は Three Mage Gate のすぐ先。既存データで Sealed Portal（Three Mage Gate）は MAP4 H-9"
+  },
+  "quest.catseye.095": {
+   "map": 2,
+   "source_ja": "BG Wiki CatsEyeXI Quests: Master Lao は Windurst Waters (South) (K-8)。用語辞典: [2]＝南側"
+  }
+ },
+ "steps": {
+  "quest.catseye.005#g03": {
+   "zone": "Fort Karugo-Narugo [S]",
+   "map": 1,
+   "grid": "E-8",
+   "source_ja": "BG Wiki CatsEyeXI Quests: 砦の西出口から出た外の E-8。用語辞典 カルゴナルゴ城砦〔Ｓ〕: [1]＝砦外側"
+  },
+  "quest.catseye.005#g04": {
+   "zone": "Fort Karugo-Narugo [S]",
+   "map": 1,
+   "grid": "E-8",
+   "target": {
+    "kind": "obj",
+    "name": "Buried Note"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Buried Note（同じ場所）"
+  },
+  "quest.catseye.014#g01": {
+   "map": 2,
+   "source_ja": "用語辞典 タブナジア地下壕: [2]＝2F、ルフェーゼ野につながる（上の出口 I-5）"
+  },
+  "quest.catseye.014#g04": {
+   "zone": "Lufaise Meadows",
+   "grid": "F-7",
+   "target": {
+    "kind": "obj",
+    "name": "Torn Page"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 1st page Torn Page (F-7)"
+  },
+  "quest.catseye.014#g05": {
+   "zone": "Lufaise Meadows",
+   "grid": "G-6",
+   "target": {
+    "kind": "obj",
+    "name": "Tattered Page"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Tattered Page (G-6)"
+  },
+  "quest.catseye.014#g06": {
+   "zone": "Lufaise Meadows",
+   "grid": "I-8",
+   "target": {
+    "kind": "obj",
+    "name": "Shredded Page"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Shredded Page (I-8) を調べると Megalomaniac"
+  },
+  "quest.catseye.015#g03": {
+   "zone": "Batallia Downs [S]",
+   "grid": "G-5",
+   "target": {
+    "kind": "obj",
+    "name": "Torn Page"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Torn Page (G-5)"
+  },
+  "quest.catseye.015#g04": {
+   "zone": "Batallia Downs [S]",
+   "grid": "H-6",
+   "target": {
+    "kind": "obj",
+    "name": "Tattered Page"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Tattered Page (H-6)"
+  },
+  "quest.catseye.015#g05": {
+   "zone": "Batallia Downs [S]",
+   "grid": "H-7",
+   "target": {
+    "kind": "obj",
+    "name": "Shredded Page"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Shredded Page (H-7) を調べると Assassin Coq"
+  },
+  "quest.catseye.029#g14": {
+   "zone": "Davoi",
+   "grid": "H-9",
+   "target": {
+    "kind": "obj",
+    "name": "Rendezvous Point"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: A Matter of Trust III (San d'Oria)。Davoi へ行き崖の上 H-9 の Rendezvous Point"
+  },
+  "quest.catseye.046#g02": {
+   "zone": "Konschtat Highlands",
+   "grid": "K-5/L-6",
+   "target": {
+    "kind": "obj",
+    "name": "Crystal Anomaly"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Konschtat Highlands の K-5 と L-6 の南東の隅の Crystal Anomaly"
+  },
+  "quest.catseye.046#g07": {
+   "map": 1,
+   "source_ja": "用語辞典 ベドー: [1]＝地上部分、[2]＝地下部分。見張り小屋は上の階（E-7）"
+  },
+  "quest.catseye.062#g08": {
+   "zone": "Maze of Shakhrami",
+   "map": 1,
+   "grid": "F-8",
+   "target": {
+    "kind": "obj",
+    "name": "Odd Emanation"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests/シート: Map 1 の F-8 の Odd Emanation"
+  },
+  "quest.catseye.072#g03": {
+   "zone": "Castle Zvahl Baileys",
+   "map": 2,
+   "grid": "E-8",
+   "target": {
+    "kind": "npc",
+    "name": "Dafoe"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Dafoe は Zvahl Baileys (E-8) の Keep へのゾーン境界。用語辞典 ズヴァール城外郭: [2]＝内郭に通じる西側"
+  },
+  "quest.catseye.072#g04": {
+   "zone": "Castle Zvahl Baileys",
+   "map": 2,
+   "grid": "E-8",
+   "target": {
+    "kind": "npc",
+    "name": "Dafoe"
+   },
+   "source_ja": "同じ場所（Dafoe を調べる）"
+  },
+  "quest.catseye.072#g05": {
+   "zone": "Castle Zvahl Baileys",
+   "map": 2,
+   "grid": "E-8",
+   "target": {
+    "kind": "npc",
+    "name": "Dafoe"
+   },
+   "source_ja": "同じ場所（もう一度 Dafoe を調べる）"
+  },
+  "quest.catseye.072#g06": {
+   "zone": "Lower Jeuno",
+   "grid": "J-7",
+   "target": {
+    "kind": "npc",
+    "name": "Agent M97"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Agent M97 は Lower Jeuno J-7（開始NPC）"
+  },
+  "quest.catseye.077#g04": {
+   "map": 1,
+   "target": {
+    "kind": "obj",
+    "name": "Troll Cache"
+   },
+   "source_ja": "LSB halvung/npcs.yaml の Decorative Bronze Gate（360,300）が MAP1 で L-5（他の地図では L-5 にならない）。BG: L-5 の Decorative Bronze Gate の近くの Troll Cache"
+  },
+  "quest.catseye.077#g05": {
+   "zone": "Halvung",
+   "map": 1,
+   "grid": "L-5",
+   "target": {
+    "kind": "obj",
+    "name": "Troll Cache"
+   },
+   "source_ja": "同じ場所（もう一度 Troll Cache を調べる）"
+  },
+  "quest.catseye.087#g01": {
+   "map": 2,
+   "source_ja": "start と同じ（用語辞典 [2]＝1門奥～3門奥）"
+  },
+  "quest.catseye.087#g04": {
+   "zone": "Garlaige Citadel",
+   "map": 4,
+   "grid": "I-8",
+   "target": {
+    "kind": "obj",
+    "name": "Scrap Pile"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Map #4 の I-8。Cramp の言う Scrap Pile"
+  },
+  "quest.catseye.087#g05": {
+   "zone": "Garlaige Citadel",
+   "map": 3,
+   "grid": "F-8",
+   "target": {
+    "kind": "obj",
+    "name": "Scrap Pile"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Map #3 の F-8。Cramp の言う Scrap Pile"
+  },
+  "quest.catseye.087#g06": {
+   "zone": "Garlaige Citadel",
+   "map": 2,
+   "grid": "G-6",
+   "target": {
+    "kind": "obj",
+    "name": "Scrap Pile"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Map #2 の G-6。Cramp の言う Scrap Pile"
+  },
+  "quest.catseye.087#g07": {
+   "zone": "Garlaige Citadel",
+   "map": 2,
+   "grid": "I-7",
+   "target": {
+    "kind": "obj",
+    "name": "Scrap Pile"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Map #2 の I-7。Cramp の言う Scrap Pile"
+  },
+  "quest.catseye.088#g03": {
+   "zone": "Crawlers' Nest",
+   "grid": "I-7/J-7",
+   "target": {
+    "kind": "obj",
+    "name": "Buried Beret"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 調べる場所は品物の名前（Each interaction spot is named after the item）。地図番号は未確認"
+  },
+  "quest.catseye.088#g04": {
+   "zone": "Crawlers' Nest",
+   "grid": "I-8",
+   "target": {
+    "kind": "obj",
+    "name": "Buried Gloves"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 同上。「second map」は攻略の順番で、ゲームの地図番号は未確認"
+  },
+  "quest.catseye.088#g05": {
+   "zone": "Crawlers' Nest",
+   "grid": "H-7",
+   "target": {
+    "kind": "obj",
+    "name": "Buried Brais"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 同上"
+  },
+  "quest.catseye.088#g06": {
+   "zone": "Crawlers' Nest",
+   "grid": "G-7",
+   "target": {
+    "kind": "obj",
+    "name": "Buried Boots"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 同上"
+  },
+  "quest.catseye.088#g07": {
+   "target": {
+    "kind": "obj",
+    "name": "Buried Doublet"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 同上（Rolanberry Fields D-11）"
+  },
+  "quest.catseye.089#g03": {
+   "zone": "Batallia Downs",
+   "grid": "J-11",
+   "target": {
+    "kind": "obj",
+    "name": "Scarred Remains"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: 外の Batallia Downs の海岸 J-11 の Scarred Remains（Osu がわく）"
+  },
+  "quest.catseye.089#g06": {
+   "zone": "The Eldieme Necropolis",
+   "map": 2,
+   "grid": "H-9",
+   "source_ja": "LSB the_eldieme_necropolis/npcs.yaml の Brazier 4つが MAP2 でちょうど F-7/F-9/H-7/H-9（他の地図では合わない）。BG: brazier の部屋 H-9"
+  },
+  "quest.catseye.089#g07": {
+   "zone": "The Eldieme Necropolis",
+   "map": 2,
+   "grid": "F-9",
+   "source_ja": "LSB the_eldieme_necropolis/npcs.yaml の Brazier 4つが MAP2 でちょうど F-7/F-9/H-7/H-9（他の地図では合わない）。BG: brazier の部屋 F-9"
+  },
+  "quest.catseye.089#g08": {
+   "zone": "The Eldieme Necropolis",
+   "map": 2,
+   "grid": "F-7",
+   "source_ja": "LSB the_eldieme_necropolis/npcs.yaml の Brazier 4つが MAP2 でちょうど F-7/F-9/H-7/H-9（他の地図では合わない）。BG: brazier の部屋 F-7"
+  },
+  "quest.catseye.089#g09": {
+   "zone": "The Eldieme Necropolis",
+   "map": 2,
+   "grid": "H-7",
+   "source_ja": "LSB the_eldieme_necropolis/npcs.yaml の Brazier 4つが MAP2 でちょうど F-7/F-9/H-7/H-9（他の地図では合わない）。BG: brazier の部屋 H-7"
+  },
+  "quest.catseye.089#g10": {
+   "zone": "The Eldieme Necropolis",
+   "grid": "G-8",
+   "source_ja": "BG Wiki CatsEyeXI Quests: 中央の穴 A の下の部屋 G-8（シートのゾーン欄は注記の Windurst Waters を拾っている）。地図番号は未確認"
+  },
+  "quest.catseye.090#g03": {
+   "map": 4,
+   "grid": "H-8",
+   "source_ja": "start と同じ"
+  },
+  "quest.catseye.090#g07": {
+   "source_ja": "Rose Tower North＝MAP4（submaps の出典）。鍵は Gate of Thunder のそば G-7。拾う物の名前は未確認"
+  },
+  "quest.catseye.090#g08": {
+   "zone": "Inner Horutoto Ruins",
+   "map": 4,
+   "grid": "I-7",
+   "target": {
+    "kind": "obj",
+    "name": "Gate of Earth"
+   },
+   "source_ja": "LSB inner_horutoto_ruins/npcs.yaml: Gate of Earth (-228,144.5) は MAP3/4 で I-7、高さ -1.9 は既存データの MAP4 の Gate of Light/Darkness と同じ"
+  },
+  "quest.catseye.092#g02": {
+   "zone": "Chateau d'Oraguille",
+   "grid": "H-9",
+   "target": {
+    "kind": "npc",
+    "name": "Hetfield"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Hetfield は Chateau d'Oraguille (H-9) の Prince Regent's Room"
+  },
+  "quest.catseye.092#g04": {
+   "zone": "Chateau d'Oraguille",
+   "grid": "H-9",
+   "target": {
+    "kind": "npc",
+    "name": "Hetfield"
+   },
+   "source_ja": "同上（Hetfield に戻る）"
+  },
+  "quest.catseye.092#g05": {
+   "map": 1,
+   "source_ja": "BG Wiki CatsEyeXI Quests: 外の (J-8) の Sun Gate。用語辞典 カルゴナルゴ城砦〔Ｓ〕: [1]＝砦外側"
+  },
+  "quest.catseye.092#g06": {
+   "map": 1,
+   "target": {
+    "kind": "obj",
+    "name": "Sun Gate"
+   },
+   "source_ja": "同上"
+  },
+  "quest.catseye.092#g07": {
+   "zone": "Fort Karugo-Narugo [S]",
+   "map": 1,
+   "grid": "J-8",
+   "target": {
+    "kind": "obj",
+    "name": "Sun Gate"
+   },
+   "source_ja": "同上（もう一度 Sun Gate を調べる）"
+  },
+  "quest.catseye.092#g08": {
+   "zone": "Chateau d'Oraguille",
+   "grid": "H-9",
+   "target": {
+    "kind": "npc",
+    "name": "Hetfield"
+   },
+   "source_ja": "同上（Hetfield に話す）"
+  },
+  "quest.catseye.095#g09": {
+   "zone": "Windurst Waters",
+   "map": 2,
+   "grid": "K-8",
+   "target": {
+    "kind": "npc",
+    "name": "Master Lao"
+   },
+   "source_ja": "start と同じ（BG: Windurst Waters (South) (K-8)）"
+  },
+  "quest.catseye.095#g15": {
+   "map": 2,
+   "source_ja": "BG Wiki CatsEyeXI Quests: Silver Door の先の K-10。用語辞典 海蛇の岩窟: [2]＝銀貨扉の奥"
+  },
+  "quest.catseye.095#g18": {
+   "map": 2,
+   "source_ja": "start と同じ"
+  },
+  "quest.catseye.080#g02": {
+   "target": {
+    "kind": "obj",
+    "name": "Sunken Junk"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Sunken Junk (H-11)",
+   "zone": "Dangruf Wadi",
+   "grid": "H-11"
+  },
+  "quest.catseye.080#g03": {
+   "target": {
+    "kind": "obj",
+    "name": "Damaged Debris"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Damaged Debris (H-13)",
+   "zone": "Dangruf Wadi",
+   "grid": "H-13"
+  },
+  "quest.catseye.058#g05": {
+   "target": {
+    "kind": "obj",
+    "name": "Buried Treasure"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Giddeus (F-4) の Buried Treasure。地図番号は未確認"
+  },
+  "quest.catseye.058#g07": {
+   "zone": "Giddeus",
+   "grid": "F-4",
+   "target": {
+    "kind": "obj",
+    "name": "Buried Treasure"
+   },
+   "source_ja": "同じ場所"
+  },
+  "quest.catseye.080#g01": {
+   "zone": "Dangruf Wadi",
+   "grid": "I-12",
+   "target": {
+    "kind": "obj",
+    "name": "Galka Footprint"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Galka Footprint (I-12)。用語辞典 ダングルフの涸れ谷 [1]全体/[2]謎の装置周辺のどちらかは未確認"
+  },
+  "quest.catseye.058#g03": {
+   "map": 1,
+   "source_ja": "BG Wiki CatsEyeXI Quests: Doi-Boi は Windurst Waters (K-4) の Acolyte Hostel の裏。既存データで Door:Acolyte Hostel は MAP1 の K-5"
+  },
+  "quest.catseye.003#g02": {
+   "zone": "Crawlers' Nest",
+   "map": 1,
+   "grid": "J-9",
+   "target": {
+    "kind": "obj",
+    "name": "Vantage Point"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Thread Bare。Crawlers' Nest の Map #1 J-9 の Vantage Point"
+  },
+  "quest.catseye.092#g03": {
+   "zone": "Carpenters' Landing",
+   "grid": "H-7",
+   "source_ja": "BG Wiki CatsEyeXI Quests: Carpenters' Landing (H-7) の Fireflower。用語辞典 ギルド桟橋 [1]中・南桟橋/[2]北桟橋 のどちらかは未確認"
+  },
+  "quest.catseye.070#g04": {
+   "zone": "The Eldieme Necropolis",
+   "grid": "J-8",
+   "target": {
+    "kind": "obj",
+    "name": "Ancient Text"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Necropolis に入り J-8 の Ancient Text（Batallia Downs ではない）。地図番号は未確認"
+  },
+  "quest.catseye.086#g07": {
+   "zone": "Ranguemont Pass",
+   "grid": "F-9",
+   "target": {
+    "kind": "obj",
+    "name": "Dented Crown"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Running on the Range。Ranguemont Pass の (F-9) の 'Dented Crown'"
+  },
+  "quest.catseye.086#g08": {
+   "zone": "Ranguemont Pass",
+   "grid": "J-8",
+   "target": {
+    "kind": "obj",
+    "name": "Ragged Mitts"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Running on the Range。Ranguemont Pass の (J-8) の 'Ragged Mitts'"
+  },
+  "quest.catseye.086#g09": {
+   "zone": "Ranguemont Pass",
+   "grid": "J-10",
+   "target": {
+    "kind": "obj",
+    "name": "Ragged Slacks"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Running on the Range。Ranguemont Pass の (J-10) の 'Ragged Slacks'"
+  },
+  "quest.catseye.086#g10": {
+   "zone": "Ranguemont Pass",
+   "grid": "D-5",
+   "target": {
+    "kind": "obj",
+    "name": "Ragged Pumps"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Running on the Range。Ranguemont Pass の (D-5) の 'Ragged Pumps'"
+  },
+  "quest.catseye.086#g11": {
+   "zone": "Ranguemont Pass",
+   "grid": "H-6",
+   "target": {
+    "kind": "obj",
+    "name": "Ragged Tunic"
+   },
+   "source_ja": "BG Wiki CatsEyeXI Quests: Running on the Range。Ranguemont Pass の (H-6) の 'Ragged Tunic'"
+  }
+ }
+}
