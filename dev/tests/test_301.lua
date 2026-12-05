@@ -22,12 +22,12 @@ local smod = require('src.core.settings')
 FAKE.player = { name = 'Rb301', zone = 230, tidx = 5, status = 0 }
 frames(1)
 local S = app._settings()
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 
 -- 初期値：窓は隠さない・重なったら隠す（今まで）
 for _, sc in ipairs(smod.HIDE_SCENES) do
     for _, w in ipairs(smod.HIDE_WINDOWS) do
-        eq(S.marks.hide_scenes[sc]['win_' .. w], false, 'default win_' .. w .. ' off in ' .. sc)
+        eq(S.marks.hide_scenes[sc]['win_' .. w], sc == 'ui', 'default win_' .. w .. (sc == 'ui' and ' on' or ' off') .. ' in ' .. sc)
     end
 end
 eq(S.gameui.menu_overlap, 'hide', 'default menu_overlap = hide')

@@ -1,7 +1,7 @@
 -- 0.1.347（t1075u）：Navigating the Nest の Buried Beret・Gloves・Brais の座標（実機の読み込み中の本体、2026-11-28 06:35 JST）
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local json = require('src.lib.json')
 local function read(p) local f = assert(io.open(ROOT .. '/' .. p, 'rb')); local s = f:read('*a'); f:close(); return s end
 local Q = json.decode(read('data/quests/catseye.json'))

@@ -3,7 +3,7 @@ require('harness')
 local ext = require('src.platform.vanacore_ext')
 local app = require('src.app')
 
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 
 ext.set_addon_dir(TMP .. '/')
 

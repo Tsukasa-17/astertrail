@@ -226,6 +226,8 @@ function settings.defaults()
                 talk = { on = true, rings = true, icons = true, quest = true, names = true, nearby = true, win_book = false, win_compass = false, win_tracker = false, win_eminence = false, win_detail = false },
                 menu = { on = true, rings = true, icons = true, quest = true, names = true, nearby = true, win_book = false, win_compass = false, win_tracker = false, win_eminence = false, win_detail = false },
                 chat = { on = false, rings = true, icons = true, quest = true, names = true, nearby = true, win_book = false, win_compass = false, win_tracker = false, win_eminence = false, win_detail = false },
+                -- 0.1.357〜：ゲームの表示を消したとき（F11 など）。初めから窓も全部隠す
+                ui = { on = true, rings = true, icons = true, quest = true, names = true, nearby = true, win_book = true, win_compass = true, win_tracker = true, win_eminence = true, win_detail = true },
             },
             -- 輪の色（種類ごと、{r, g, b} 0〜255）。初期値は今のアイコンの色（theme.palette の ic_* ・mob・gold）
             ring_sub = { 255, 219, 92 }, ring_progress = { 107, 189, 255 }, ring_blocked = { 230, 71, 66 },
@@ -284,11 +286,13 @@ function settings.sf_show_from(saved, book_show)
 end
 
 -- 隠す場面（0.1.296〜）
-settings.HIDE_SCENES = { 'event', 'combat', 'talk', 'menu', 'chat' }
+settings.HIDE_SCENES = { 'event', 'combat', 'talk', 'menu', 'chat', 'ui' }
 settings.HIDE_PARTS = { 'rings', 'icons', 'quest', 'names', 'nearby' }
 -- 0.1.301〜：場面ごとに、こちらの窓も隠すか（初期はどれもオフ＝今までどおり）。保存の名前は win_ をつける
 settings.HIDE_WINDOWS = { 'book', 'compass', 'tracker', 'eminence', 'detail' }
-local HIDE_SCENE_ON = { event = true, combat = false, talk = true, menu = true, chat = false }
+local HIDE_SCENE_ON = { event = true, combat = false, talk = true, menu = true, chat = false, ui = true }
+-- 0.1.357〜：「ゲームの表示を消したとき」だけは、窓も初めから全部隠す（表示を消したら全部消えるのが自然なため）
+local HIDE_WIN_DEFAULT = { ui = true }
 
 -- marks の表から、場面ごとの { on, rings, icons, quest, names, nearby } を作る（元の表は変えない）。
 -- hide_scenes が無ければ、前の hide_rings_in_event（false ならイベントと会話・メニューもオフ）から
@@ -315,7 +319,7 @@ function settings.hide_scenes_of(M)
         end
         for _, w in ipairs(settings.HIDE_WINDOWS) do
             local k = 'win_' .. w
-            if src and type(src[k]) == 'boolean' then e[k] = src[k] else e[k] = false end
+            if src and type(src[k]) == 'boolean' then e[k] = src[k] else e[k] = HIDE_WIN_DEFAULT[sc] == true end
         end
         out[sc] = e
     end

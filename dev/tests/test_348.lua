@@ -4,7 +4,7 @@
 -- 座標が分かっている相手は、その座標のそばの ??? だけ。CatsEye 独自のクエストは、座標が分からなければ ??? を代わりにしない。
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local marks = require('src.core.marks')
 dofile(ROOT .. '/astertrail.lua')
 FAKE.events.load()

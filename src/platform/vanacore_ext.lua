@@ -2951,6 +2951,15 @@ function ext.chat_open()
     return w.chat_open and true or false
 end
 
+-- ゲームの表示（インターフェース）を消しているか（公式 vana.ui.interface_hidden。F11 など）。分からなければ nil（0.1.357〜）
+function ext.interface_hidden()
+    local v = V()
+    if not v or type(v.ui) ~= 'table' or type(v.ui.interface_hidden) ~= 'function' then return nil end
+    local ok, r = pcall(v.ui.interface_hidden)
+    if not ok or r == nil then return nil end
+    return r and true or false
+end
+
 -- 窓を見る。fn(what, name, closing)。戻り値: id または nil, 理由
 function ext.watch_windows(names, fn)
     local g = gameui()

@@ -1,6 +1,10 @@
 {
-"version": "1.1.356",
+"version": "1.1.357",
 "files": [
+{
+"path": ".gitignore",
+"sha256": "9919dadcd0a01dd1da2980b3d6d7766287d2813bf07e24963861db30b750af64"
+},
 {
 "path": "LICENSE",
 "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
@@ -11,7 +15,7 @@
 },
 {
 "path": "README.md",
-"sha256": "31fc0e80efcb19799e8de93a8f3d867a842d86fa6b46fc29dbdc68f9ba664bed"
+"sha256": "c75963a285fd0ce381c3f7fae3648db3e40e4710cfd00778493d27b73bbbef2c"
 },
 {
 "path": "TECH_VALIDATION.md",
@@ -19,7 +23,11 @@
 },
 {
 "path": "astertrail.lua",
-"sha256": "14c50480f67bb8df4e3970862eba7115684d2d2944b7b8f90bd3eb2c18a39e8f"
+"sha256": "13c4233ad7aed67c11d85e3604371a96fbe2b79405c44f3153193c6667ae7aff"
+},
+{
+"path": "version.json",
+"sha256": "10e0915ebbc2faa20e483e3b86f2561ea8b95d2e7d92a9e3861d4d435ebe762e"
 },
 {
 "path": "assets/icons/ce_ace_32.png",
@@ -387,15 +395,15 @@
 },
 {
 "path": "locales/en.json",
-"sha256": "1e09450ea73b4e48b5218d8f4c4dcae5f953706e521edf31c8182b4b5505a4cd"
+"sha256": "9159eed65028dcca9bc0ca6f9a4ab6c1bbe6077f5ed53bb66e48ca880b26e546"
 },
 {
 "path": "locales/ja.json",
-"sha256": "35080f46f6827e73ca6c9e5b31a1b0d3167f00708603654b01ff2fe887cd1238"
+"sha256": "4ad351ff21a29c037d2bc08a845dc0cb17a06e39e16dd930a8f19b7163d364db"
 },
 {
 "path": "src/app.lua",
-"sha256": "153d29c99f46dabd1959f7395ad73e1053b29ce0026547da32f3b0ee5af2793b"
+"sha256": "56e096bb01661aec5097d5f5acd9d2bfe141065a639d646c40121eb2968e5e67"
 },
 {
 "path": "src/build_flags.lua",
@@ -491,7 +499,7 @@
 },
 {
 "path": "src/core/settings.lua",
-"sha256": "877b8be8136289efa28d189c3a21e57e00538cad8cdefc34e54c4778f77c230d"
+"sha256": "046a611210cb5a1b61db5448d4afde275c2f0ca099f8639cc60d6ec8261ac3be"
 },
 {
 "path": "src/core/shortcut.lua",
@@ -531,7 +539,7 @@
 },
 {
 "path": "src/platform/ashita.lua",
-"sha256": "4afda76486aa7273a8efd20d2024d3f9e50ce1daca53b3c670b266214f9eface"
+"sha256": "af5b2a493a054c4fc70017733bbcbd10e234f327201ec11117fd37f7794497d7"
 },
 {
 "path": "src/platform/cp932.lua",
@@ -539,7 +547,7 @@
 },
 {
 "path": "src/platform/vanacore_ext.lua",
-"sha256": "5adad825cfffa1ba1133f6a8455eb9110453b9bc651b3a32308e322f429af83e"
+"sha256": "0999eb3bb0cbcfd31721b230ef60cd202fd04f97a6d41fc556797e48f94f29ca"
 },
 {
 "path": "src/ui/book.lua",
@@ -627,7 +635,7 @@
 },
 {
 "path": "src/ui/marks.lua",
-"sha256": "e715f9564eacc5f5a3c165cd75f3370a237d03b4cd464e651e9d2f81a82526c8"
+"sha256": "ebe31f0b6cf67737e01b7ed04a34c24f6cee4119d233d66cec15ea6bb8c46805"
 },
 {
 "path": "src/ui/notices.lua",

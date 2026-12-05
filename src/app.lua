@@ -40,7 +40,7 @@ local layouts_mod = require('src.core.layouts')
 local catseye_mod = require('src.core.catseye')
 
 local app = {
-    VERSION = '1.1.356',
+    VERSION = '1.1.357',
     FLOOR_INTERVAL = 1.0,     -- いまいる階の確認（秒）。毎フレームは呼ばない
     FLOOR_HEIGHT_INTERVAL = 0.25, -- 高さで層を決めるゾーンの確認（秒、0.1.323〜）。軽いので短く
     FLOOR_AFTER_ZONE = 2.0,   -- ゾーンに入ってすぐは呼ばない（秒）
@@ -981,6 +981,8 @@ function app.scene_hidden_windows(ui)
             end
         end
     end
+    -- 0.1.357〜：ゲームの表示を消している間は、入口のアイコン・地図・お知らせも隠す（'_ui'）
+    if hit and need.ui and now.ui then out._ui = true end
     return hit and out or nil
 end
 
@@ -4040,21 +4042,23 @@ function app.present()
         end
     end
 
-    if S.entry_icon.visible and not state.open.book then guarded(screens.entry.draw, ui) end
+        -- 入口のアイコンは、隠す場面の判定のあとで描く（0.1.357〜）
     -- 0.1.301〜：隠す場面で窓も隠す（選んだ窓だけ）
     do
         local okh, hide = pcall(app.scene_hidden_windows, ui)
         app.sync_scene_hide(okh and hide or nil)
     end
     local sh = app.scene_hides
+    local ui_off = sh('_ui')
+    if S.entry_icon.visible and not state.open.book and not ui_off then guarded(screens.entry.draw, ui) end
     if screens.tracker.visible(ui) and not sh('tracker') then guarded(screens.tracker.draw, ui) end
     if app.book_visible() and not sh('book') then guarded(screens.book.draw, ui) end
     if state.open.detail and not sh('detail') then guarded(screens.detail.draw, ui) end
-    if state.open.map then guarded(screens.map_view.draw, ui) end
+    if state.open.map and not ui_off then guarded(screens.map_view.draw, ui) end
     if state.ready and S.eminence.visible and not sh('eminence') then guarded(screens.eminence.draw, ui) end
     if state.ready and S.compass.visible and not sh('compass') then guarded(screens.compass.draw, ui) end
-    if S.notify.popup then guarded(screens.notices.draw_popup, ui, now) end
-    if screens.update_popup and screens.update_popup.visible and screens.update_popup.visible(ui) then
+    if S.notify.popup and not ui_off then guarded(screens.notices.draw_popup, ui, now) end
+    if not ui_off and screens.update_popup and screens.update_popup.visible and screens.update_popup.visible(ui) then
         guarded(screens.update_popup.draw, ui)
     end
 

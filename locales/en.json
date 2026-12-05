@@ -606,6 +606,8 @@
   "settings.hide_scene_menu_tip": "While a game menu is open (main menu, shops, inventory...). When on, the items checked below are hidden.",
   "settings.hide_scene_talk": "Hide while talking",
   "settings.hide_scene_talk_tip": "While a non-event NPC dialogue window is shown, and while you are using a choice or menu window inside an event (home point choices, etc.). Some other yes/no windows count too. Cutscenes and quest event dialogue are under \"Hide during events\". When on, the items checked below are hidden.",
+  "settings.hide_scene_ui": "Hide when the game interface is hidden",
+  "settings.hide_scene_ui_tip": "While the game interface is hidden (F11 etc., e.g. when taking a screenshot). When on, the items checked below are hidden. All windows are checked by default; the entry icon, map and notices are hidden too.",
   "settings.hide_scenes": "Hide in scenes",
   "settings.hide_scenes_help": "In scenes that are on, the checked items are hidden. Events = cutscenes and quest event dialogue (they cannot be told apart); Talking = non-event NPC dialogue and choices/menus inside an event (home points...); Menus = other game windows (main menu, shops, inventory...). Examining alone cannot be detected unless it starts an event.",
   "settings.hide_scenes_help_short": "Examining alone cannot be detected unless it starts an event.",

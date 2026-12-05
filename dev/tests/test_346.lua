@@ -3,7 +3,7 @@
 -- CatsEye の上書き DAT（日本語の品名）の正式名にし、品の番号を付けた。
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local json = require('src.lib.json')
 local function read(p) local f = assert(io.open(ROOT .. '/' .. p, 'rb')); local s = f:read('*a'); f:close(); return s end
 local G = json.decode(read('data/guides/catseye_steps.json'))

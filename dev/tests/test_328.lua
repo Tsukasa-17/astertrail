@@ -7,7 +7,7 @@ dofile(ROOT .. '/astertrail.lua')
 local app = require('src.app')
 local platform = require('src.platform.ashita')
 local ce = require('src.core.catseye')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 
 -- 文字の照合
 eq(ce.accepted_name('\129\158 Quest Accepted: Up, Up and Away!'), 'Up, Up and Away!', 'accepted sjis')

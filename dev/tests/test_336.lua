@@ -1,7 +1,7 @@
 -- 0.1.336：CatsEye のオーグメントを日本語に（公式の日本語名のファイル・FF11用語辞典の書き方。確かめられない言葉は英語のまま）
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local data_mod = require('src.core.data')
 local json = require('src.lib.json')
 local item_tip = require('src.ui.item_tip')

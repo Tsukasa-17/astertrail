@@ -68,4 +68,4 @@ eq(platform.self_status(), 1, 'combat still read')
 FAKE.player.status = 0
 
 -- バージョン
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')

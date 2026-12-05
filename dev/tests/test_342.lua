@@ -3,7 +3,7 @@
 -- 前は index < 0x400 だけを見ていて外れていた。0x400〜0x6FF（PC）はこれまでどおり外す。
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local marks = require('src.core.marks')
 
 local ents = {

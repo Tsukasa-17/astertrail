@@ -4,7 +4,7 @@
 -- あわせて CatsEye の Horutoto Hakken 手順4・6 の調べる物（Buried Headband / Buried Tekko）と座標。
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local theme = require('src.ui.theme')
 local imgui = require('imgui')
 

@@ -19,7 +19,7 @@ tk, mn = marks_ui.menu_kind(false, { rects = { { name = 'rem4line' } } }); eq(tk
 -- 初期値と、前の「会話・メニュー」からの引き継ぎ
 local d = settings.defaults().marks.hide_scenes
 eq(d.talk.on, true, 'talk default on'); eq(d.menu.on, true, 'menu default on')
-eq(table.concat(settings.HIDE_SCENES, ','), 'event,combat,talk,menu,chat', 'scene order')
+eq(table.concat(settings.HIDE_SCENES, ','), 'event,combat,talk,menu,chat,ui', 'scene order')
 local m = settings.merge({ marks = { hide_scenes = { menu = { on = false, icons = false } } } }).marks
 eq(m.hide_scenes.talk.on, false, '0.1.297 menu off -> talk off'); eq(m.hide_scenes.talk.icons, false, 'parts copied')
 eq(m.hide_scenes.menu.on, false, 'menu kept')
@@ -102,7 +102,7 @@ for k, v in pairs(saved) do imgui[k] = v end
 dofile(ROOT .. '/astertrail.lua')
 FAKE.events.load()
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 FAKE.player = { name = 'Rows298', zone = 230, tidx = 5, status = 0 }
 frames(1)
 local S = app._settings()

@@ -2,7 +2,7 @@
 -- 足元・地図のリングは CatsEye 専用の色（すみれ色 #966EFF）。ふつうのクエスト・ミッションはそのまま
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local ce = require('src.core.catseye')
 local mc = require('src.core.marks')
 local mu = require('src.ui.marks')

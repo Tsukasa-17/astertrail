@@ -1,7 +1,7 @@
 -- 0.1.349（t1086u）：Navigating the Nest の Buried Boots の座標（実機の読み込み中の本体、2026-11-28 07:23 JST）
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local marks = require('src.core.marks')
 dofile(ROOT .. '/astertrail.lua')
 FAKE.events.load()

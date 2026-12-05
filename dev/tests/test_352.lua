@@ -3,7 +3,7 @@
 -- 「今すぐ確認」は今までどおり読む。状態の行に出す。
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local labels = require('src.ui.labels')
 local ce = require('src.core.catseye')
 eq(#ce.FAME_SITE_AREAS, 5, 'five site areas')

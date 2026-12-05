@@ -8,7 +8,7 @@ FAKE.events.load()
 local app = require('src.app')
 local tr = require('src.ui.tracker')
 local book = require('src.ui.book')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local function login(name)
     FAKE.player = { name = name, zone = 230, tidx = 5, status = 0, x = 0, y = 0, z = 0 }
     frames(1)

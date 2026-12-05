@@ -636,7 +636,7 @@ local function diag_note(ev, cutscene, info, now)
     end
 end
 
--- いまの場面（0.1.296〜）。戻り値: { event=, combat=, talk=, menu=, chat= }
+-- いまの場面（0.1.296〜）。戻り値: { event=, combat=, talk=, menu=, chat=, ui= }（ui＝ゲームの表示を消している。0.1.357〜）
 --  event＝イベント中（status 4。0.1.335〜 届いた通信からも）。カットシーンとイベントの会話は見分けられないので
 --        両方ここに入る（0.1.344〜）。イベントの中で選択肢・メニューの窓に操作が移っているときだけ talk。
 --  talk＝イベントでない NPC のセリフの窓、またはイベント中の選択肢・メニューの窓（ホームポイントなど）。
@@ -683,6 +683,15 @@ function marks.scenes_now(ui, need)
             local ok, c = pcall(plat.chat_open)
             out.chat = ok and c == true
         end
+    end
+    -- 0.1.357〜：ゲームの表示を消している（F11 など）
+    if need.ui then
+        local h
+        if plat and plat.interface_hidden then
+            local ok, c = pcall(plat.interface_hidden)
+            if ok then h = c end
+        end
+        out.ui = h == true
     end
     return out
 end
@@ -868,7 +877,7 @@ end
 -- ジョブ・レベル・名声（受ける条件）は STATUS_EVERY 秒ごとに見比べる
 marks.WANTED_EVERY = 60
 marks.STATUS_EVERY = 1
-marks.MATCH_EVERY = 0.25  -- 1.1.327〜：見えている相手との照合は 4 回/秒。描画と位置の追従は毎フレーム
+marks.MATCH_EVERY = 0.25  -- 0.1.327〜：見えている相手との照合は 4 回/秒。描画と位置の追従は毎フレーム
 local wanted_memo = { key = nil, list = nil, at = -1, status_sig = nil, status_at = -1 }
 local match_memo = { list = nil, at = -1, zone = nil, wanted = nil }
 
@@ -904,7 +913,7 @@ function marks.clear_wanted_cache()
     marks.clear_match_cache()
 end
 
--- 前回の照合結果を、いまの見えている相手に付け直す（1.1.327〜）。
+-- 前回の照合結果を、いまの見えている相手に付け直す（0.1.327〜）。
 -- 消えた相手は外す。新しい相手は足さない（次の照合まで待つ）。位置は今の相手の座標を使う。
 function marks.follow_matched(prev, ents)
     if type(prev) ~= 'table' or #prev == 0 then return {} end

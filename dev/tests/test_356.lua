@@ -1,4 +1,4 @@
--- 1.1.356（t1117u）：The Way of Wadi（quest.catseye.080）の 4 つの調べる物に、ゲームで確かめた MAP 1 と座標。
+-- 1.1.357（t1117u）：The Way of Wadi（quest.catseye.080）の 4 つの調べる物に、ゲームで確かめた MAP 1 と座標。
 -- A Crystal Prelude (Bastok)（033）の Iron Wolf はまだ読めていないので空のまま。
 require('harness')
 local data_mod = require('src.core.data')

@@ -2,7 +2,7 @@
 -- イベント中はカットシーンとして隠す。イベントの中で選択肢・メニューの窓に操作が移っているときだけ会話。
 require('fake_env')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local settings = require('src.core.settings')
 local marks_ui = require('src.ui.marks')
 

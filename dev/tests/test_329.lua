@@ -28,7 +28,7 @@ eq(#pos, 2, 'very wide tab still placed')
 -- 実際の窓：流砂洞（8 枚）を狭い窓で開く
 dofile(ROOT .. '/astertrail.lua')
 local app = require('src.app')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local imgui = package.loaded['imgui']
 local cur
 local saved_scp = rawget(imgui, 'SetCursorScreenPos')

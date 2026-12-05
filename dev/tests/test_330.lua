@@ -6,7 +6,7 @@ _G.vana.encoding.from_shift_jis = function (s) return s end
 dofile(ROOT .. '/astertrail.lua')
 local app = require('src.app')
 local maps = require('src.core.maps')
-eq(app.VERSION, '1.1.356', 'version')
+eq(app.VERSION, '1.1.357', 'version')
 local D = app._data()
 
 local function loc(id)

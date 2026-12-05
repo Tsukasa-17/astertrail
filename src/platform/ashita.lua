@@ -2208,6 +2208,14 @@ function platform.chat_open()
     return nil
 end
 
+-- ゲームの表示を消しているか（0.1.357〜）。分からなければ nil
+function platform.interface_hidden()
+    if not ext or not ext.interface_hidden then return nil end
+    local ok, r = pcall(ext.interface_hidden)
+    if ok then return r end
+    return nil
+end
+
 -- missionm（メインメニュー > ミッション）を見る。on=false で止める。fn(what, name, closing)
 function platform.watch_game_windows(on, fn)
     if not ext or not ext.watch_windows then return false end
