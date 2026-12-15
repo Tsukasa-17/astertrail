@@ -18,6 +18,11 @@ FINAL FANTASY XI は株式会社スクウェア・エニックスの登録商標
 - CatsEye 独自のクエストは、CatsEyeXI のクエストの一覧（シート）をもとに、CatsEyeXI 日本語Wiki・BG Wiki を見て、手順を独自に短く書きました。モードの絵（`assets/marks/example/ce_*.png`・`assets/icons/ce_*_32.png`）は、このアドオンのために図形から描いたものです（`dev/gen_catseye_icons.py`）。
 - Journal・Questlog のデータは使っていません。
 
+## Tables included
+
+- `src/core/zonedat.lua` contains a 256-byte key table (KT) used to decode the collision data (MZB) in the game's own zone DAT files, which are read from the player's installation at runtime. The table is a fixed part of the FFXI client file format. The same values are published in several open FFXI tools, for example LandSandBoat/FFXI-NavMesh-Builder (GPL-3.0, https://github.com/LandSandBoat/FFXI-NavMesh-Builder), kuluu-ffxi (GPL-3.0, https://github.com/jondwillis/kuluu-ffxi) and Vanalytics (MIT, https://github.com/Soverance/Vanalytics). No code from those projects is included.
+- `src/platform/cp932.lua` contains a Shift_JIS (Windows CP932) to Unicode conversion table, used only as a fallback when VanaCore's own converter is not available. Its mappings match the CP932 mapping published by the Unicode Consortium (https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP932.TXT), plus the CP932 user-defined character range (0xF040-0xF9FC mapped to U+E000-U+E757).
+
 ## コード
 
 - JSON の読み書き（src/lib/json.lua）を含め、ほとんどはこのアドオンのために書いたものです。

@@ -2,7 +2,7 @@
 require('fake_env')
 
 local app = require('src.app')
-eq(app.VERSION, '1.1.357', 'version')
+eq(app.VERSION, '1.1.358', 'version')
 
 local update = require('src.core.update')
 eq(update.URL, 'https://raw.githubusercontent.com/Tsukasa-17/astertrail/main/version.json', 'url is the repo version.json')
@@ -171,10 +171,10 @@ P.chat_run = function (line)
 end
 app.state.update = {
     status = 'offer', version = '0.1.282', current = '0.1.281',
-    zip_url = 'https://example.com/astertrail-ui-0.1.282.zip', sha256 = digest,
+    zip_url = 'https://github.com/Tsukasa-17/astertrail/releases/download/v0.1.282/astertrail-ui-0.1.282.zip', sha256 = digest,
 }
 check(app.start_update(), 'start_update began')
-eq(FAKE.dl_url, 'https://example.com/astertrail-ui-0.1.282.zip', 'downloaded the zip_url')
+eq(FAKE.dl_url, 'https://github.com/Tsukasa-17/astertrail/releases/download/v0.1.282/astertrail-ui-0.1.282.zip', 'downloaded the zip_url')
 eq(app.state.update.status, 'reload', 'reload after successful swap')
 eq(FAKE.reload_cmd, '/addon reload astertrail', 'auto-reload via chat.run')
 check((read(work .. '/addon/astertrail.lua') or ''):find('0.1.282', 1, true), 'addon file replaced from zip')
@@ -182,7 +182,7 @@ check((read(work .. '/addon/astertrail.lua') or ''):find('0.1.282', 1, true), 'a
 write(work .. '/addon/astertrail.lua', "addon.version = 'KEEP'\n")
 app.state.update = {
     status = 'offer', version = '0.1.283', current = '0.1.282',
-    zip_url = 'https://example.com/a.zip', sha256 = string.rep('b', 64),
+    zip_url = 'https://github.com/Tsukasa-17/astertrail/releases/download/v0.1.283/a.zip', sha256 = string.rep('b', 64),
 }
 app.start_update()
 eq(app.state.update.status, 'failed', 'bad hash fails')
@@ -194,7 +194,7 @@ local S = app._settings()
 local theme = require('src.ui.theme')
 S.look = 'sf'
 theme.set_look('sf')
-app.state.update = { status = 'offer', version = '0.1.283', current = '0.1.282', zip_url = 'https://example.com/a.zip' }
+app.state.update = { status = 'offer', version = '0.1.283', current = '0.1.282', zip_url = 'https://github.com/Tsukasa-17/astertrail/releases/download/v0.1.283/a.zip' }
 frame()
 check(texted('新しいバージョンがあります') or texted('A new version is available'), 'offer heading')
 check(labeled('ダウンロードして更新') or labeled('Download and update'), 'download button')
@@ -207,7 +207,7 @@ check(not (labeled('ダウンロードして更新') or labeled('Download and up
 -- クラシックでも更新ポップアップは出る（クエストお知らせの見た目は従来のまま）
 S.look = 'classic'
 theme.set_look('classic')
-app.state.update = { status = 'offer', version = '0.1.283', current = '0.1.282', zip_url = 'https://example.com/a.zip' }
+app.state.update = { status = 'offer', version = '0.1.283', current = '0.1.282', zip_url = 'https://github.com/Tsukasa-17/astertrail/releases/download/v0.1.283/a.zip' }
 S.notify.popup = true
 check(app.popup_preview('accept'), 'classic quest popup still works')
 frame()

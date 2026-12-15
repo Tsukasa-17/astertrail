@@ -1,9 +1,10 @@
 -- 0.1.258：頭上グラデ板は色の組ごとに小さい一枚を伸ばし、板を先・文字を後、変わらなければ置き直さない
 require('harness')
 local ext = require('src.platform.vanacore_ext')
+fake_create_dir()
 local app = require('src.app')
 
-eq(app.VERSION, '1.1.357', 'version')
+eq(app.VERSION, '1.1.358', 'version')
 
 local qw, qh = ext._quantize_box(80, 18)
 eq(qw, 80, '80 already aligned')

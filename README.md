@@ -1,10 +1,10 @@
 # Astertrail（アスタートレイル）
 
-ファイナルファンタジーXI のクエスト・ミッション・エミネンス・レコードを、日本語の画面で管理しながら攻略するための **非公式** アドオンです。β バージョンです。
+ファイナルファンタジーXI のクエスト・ミッション・エミネンス・レコードを、日本語の画面で管理しながら攻略するための **非公式** アドオンです。
 
 画面は日本語、クエスト名と NPC 名は英語のまま、報酬は資料の日本語名を使います。作者は Tsukasa です。
 
-**バージョン 1.1.357**（公開 β）／ データ `2026.11.20-125`
+**バージョン 1.1.358** ／ データ `2026.11.20-125`
 
 > **CatsEyeXI の承認待ちです。** いま CatsEyeXI のスタッフに使ってよいかを確認してもらっています。承認されるまでは、CatsEyeXI での使用は控えてください。
 
@@ -88,7 +88,7 @@ Ashita v4 単体での動作は保証しません（動作保証外です）。�
 
 ## 入れ方と更新
 
-1. [Releases](https://github.com/Tsukasa-17/astertrail/releases) から `astertrail-ui-1.1.357.zip` などの zip を取ってきて展開し、フォルダ名が `astertrail` であることを確認します（中に `astertrail.lua` があります）。
+1. [Releases](https://github.com/Tsukasa-17/astertrail/releases) から `astertrail-ui-1.1.358.zip` などの zip を取ってきて展開し、フォルダ名が `astertrail` であることを確認します（中に `astertrail.lua` があります）。
 2. そのフォルダを `Vanacore\addons\vanacore\astertrail\` に置きます。
 3. ゲームで `/addon load astertrail vanacore` と打ちます。毎回読むときは、ほかのアドオンと同じく `boot.txt` などに `//addon load astertrail vanacore` を足します。
 4. 外すときは `/addon unload astertrail` です。
@@ -172,9 +172,9 @@ Vanacore\config\addons\astertrail\catseye_<キャラ名>\
 - トラッカーは、見えているだけではキーもパッドも受け取りません（操作のショートカットで操作します）。
 - 受注・完了のお知らせが出ているあいだは、パッドで「ピン留めする／しない」を選べます（決定で押す、キャンセルで閉じる）。閉じたあと、ゲームのボタンが押しっぱなしにならないよう入力を離します。キーで操作するときは `/astertrail notice`（`/ast notice`）か、ほかの窓を操作しているときです。
 
-## わかっている制限（β）
+## わかっている制限
 
-- これは β バージョンです。まだ変わることがあり、不具合もあるかもしれません。
+- まだ変わることがあり、不具合もあるかもしれません。
 - 収録はクエスト・ミッション 1829 件です。このうち **ゲームの記録とつながるのは 1625 件** で、**204 件はつながりません**（カンパニエ・TVR、一部のミッションなど）。つながらないものは、受注・完了が自動では変わりません（公開バージョンでは手で変える操作はありません）。
 - 手順ごとの進み具合は、ゲームから自動では読みません（受注・完了だけです）。
 - 名声の段階は、ゲームの数値としては読めません。名声を教えてくれる人に話すと覚えます。
@@ -211,7 +211,7 @@ Copyright (C) 2026 Tsukasa
 
 > **Pending CatsEyeXI approval.** This addon is currently under review by the CatsEyeXI staff. Please do not use it on CatsEyeXI until it has been approved.
 
-Astertrail is an **unofficial** fan-made addon for Final Fantasy XI. It helps you follow quests, missions, and Eminence records in a Japanese UI (quest and NPC names stay in English). This is a public **β** release (v1.1.357, data `2026.11.20-125`). Repository: https://github.com/Tsukasa-17/astertrail (downloads on the Releases page). Author: Tsukasa.
+Astertrail is an **unofficial** fan-made addon for Final Fantasy XI. It helps you follow quests, missions, and Eminence records in a Japanese UI (quest and NPC names stay in English). This is version 1.1.358 (data `2026.11.20-125`). Repository: https://github.com/Tsukasa-17/astertrail (downloads on the Releases page). Author: Tsukasa.
 
 It is **VanaCore only** (Ashita v4 addon format, loaded through VanaCore's compatibility layer). Place the `astertrail` folder at `Vanacore\addons\vanacore\astertrail\` and run `/addon load astertrail vanacore`. Standalone Ashita v4 is not supported (no guarantee of operation); some features need VanaCore.
 

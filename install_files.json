@@ -1,5 +1,5 @@
 {
-"version": "1.1.357",
+"version": "1.1.358",
 "files": [
 {
 "path": ".gitignore",
@@ -11,11 +11,11 @@
 },
 {
 "path": "NOTICE.md",
-"sha256": "a60359e1973324cde446dc9d069b5dec5c10014ab34cbd12b57341abb94e4170"
+"sha256": "60059ac219531bd9da210243722a489997773b5bc4288c2be54649d8e20ecd54"
 },
 {
 "path": "README.md",
-"sha256": "c75963a285fd0ce381c3f7fae3648db3e40e4710cfd00778493d27b73bbbef2c"
+"sha256": "da1cd8c769adc66e5bff961a67474671940103acc4f4be9d7ef0e5cd09eccab0"
 },
 {
 "path": "TECH_VALIDATION.md",
@@ -23,11 +23,11 @@
 },
 {
 "path": "astertrail.lua",
-"sha256": "13c4233ad7aed67c11d85e3604371a96fbe2b79405c44f3153193c6667ae7aff"
+"sha256": "a3ac134f093adaad9e7177209fefabe8875e1e6c2e90d8e449a3c4672d157ebb"
 },
 {
 "path": "version.json",
-"sha256": "10e0915ebbc2faa20e483e3b86f2561ea8b95d2e7d92a9e3861d4d435ebe762e"
+"sha256": "4b94d9e287d1f324786477bf82b207be97865dcd5ca7caf85cecbec995051784"
 },
 {
 "path": "assets/icons/ce_ace_32.png",
@@ -395,15 +395,15 @@
 },
 {
 "path": "locales/en.json",
-"sha256": "9159eed65028dcca9bc0ca6f9a4ab6c1bbe6077f5ed53bb66e48ca880b26e546"
+"sha256": "b3b9f2df51973fac252be9ea09a43a3013ca0a827c3ccb8e764c0c6986694b07"
 },
 {
 "path": "locales/ja.json",
-"sha256": "4ad351ff21a29c037d2bc08a845dc0cb17a06e39e16dd930a8f19b7163d364db"
+"sha256": "e97eab6215d674d5ef0bfdea4ca29441b2c0d7c98a3b7e8c52f1a10eafbaef2e"
 },
 {
 "path": "src/app.lua",
-"sha256": "56e096bb01661aec5097d5f5acd9d2bfe141065a639d646c40121eb2968e5e67"
+"sha256": "af83516dff965fe0763da81246da295590b414fbc911b771137a624334c9476b"
 },
 {
 "path": "src/build_flags.lua",
@@ -515,7 +515,7 @@
 },
 {
 "path": "src/core/update.lua",
-"sha256": "6ca3969e7c4deded3917e63b9b674ee54e9eed6b57da859408c2bbd7276b0fd3"
+"sha256": "d2a18110ad86dde78deb7861934d69f2a65bb428a3ba8aa01d1f79ecd8bf886d"
 },
 {
 "path": "src/core/zonedat.lua",
@@ -547,7 +547,7 @@
 },
 {
 "path": "src/platform/vanacore_ext.lua",
-"sha256": "0999eb3bb0cbcfd31721b230ef60cd202fd04f97a6d41fc556797e48f94f29ca"
+"sha256": "842033e70c941bae1e5b52f15f8df22b2e0104c0270db9dd2fd4670f3ca3b453"
 },
 {
 "path": "src/ui/book.lua",
@@ -683,7 +683,7 @@
 },
 {
 "path": "src/ui/update_popup.lua",
-"sha256": "5bbd10412f46a577dc878cd54f9e08b03175055d0bf186a10f03b5edbebb6e4c"
+"sha256": "8a61e54731339a5929d203c230de71655864f7c9ea5bdc5cea143cbf0783b7e0"
 },
 {
 "path": "src/ui/widgets.lua",

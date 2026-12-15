@@ -5,6 +5,17 @@
 
 ---
 
+## 0.1.358（データ `2026.11.20-125`、配布 zip から dev を外す・更新の場所を公式だけに・β の言い回しをやめる）
+
+- FFXIPS の審査で出た注意（ファイルの読み書き／他のプログラムの起動／実行中の Lua／長い数字の表）への対応。Tsukasa さんの OK で 3 つ直しました（2026-12-15）。
+- 配布 zip に dev/（テスト・Python の作業用スクリプト）を入れないようにしました。`dev/build_zip.py` が zip を作ります（入れるのは install_files.json に書いたファイルと install_files.json 自身。dev・backups・設定・.py・.zip・.pyc は入れない）。更新（ダウンロード）も手で入れるのも、中身は同じで、利用者の PC に dev は入りません。install_files.json はもともと dev を含めていないので、バックアップ・戻す操作はそのままです。
+- 更新のダウンロード先を、`https://github.com/Tsukasa-17/astertrail/releases/download/<タグ>/<ファイル名>` だけにしました（`update.zip_url_ok`）。http・ほかのサイト・ほかのリポジトリ・? や # や .. がつくものは、ダウンロードを始めず、チャットと更新の窓に「ダウンロード先が公式リリースではないので、ダウンロードしませんでした」と出します（`update.err_bad_url`、ja・en）。SHA-256 の確認と、入れ替え前の控え・失敗したら元に戻す動きは前のままです。version.json の確認先（raw の main、https）は変えていません。
+- cache フォルダは VanaCore の公式 `vana.fs.create_dir`（`ext.create_dir`）で作ります。`os.execute("mkdir ...")` はなくしました。create_dir が無い／作れないときは、背景のグラデ板が出ないだけで、外のプログラムは動かしません。これで配布する Lua に os.execute・io.popen・load・loadstring・dofile は残りません（test_358 が毎回確かめます）。
+- 画面の文言・README から「β」「公開 β」の言い回しをやめました（README の見出し「わかっている制限」、「バージョン」の表記）。
+- NOTICE.md に「Tables included」（zonedat.lua の 256 バイトの鍵の表と、cp932.lua の変換表の説明。出どころは「同じ値」「同じ対応」とだけ書き、取った元は書いていません）を足しました。手元の NOTICE.md の「ライセンス 未決定」「作業名」を、公開リポジトリと同じ GNU GPL-3.0・作者 Tsukasa にそろえました（NOTICE.md は配布 zip に入ります）。
+- 道具：`dev/run_tests.py` が、テストで使う zip の見本（/tmp/at282、/tmp/at358）を毎回作るようにしました（/tmp が消えて test_sf_282・test_sf_287 が落ちていたため）。`python3 dev/run_tests.py test_358` のように名前を渡すと、その名前を含むテストだけ動かします。
+- テスト：dev/tests/test_358.lua（ダウンロード先の確認・dev の無い zip での更新・cache の作成・配布する Lua の禁止語・β の言い回し）。ほかのテストの版の確認を 0.1.358 に合わせ、更新のテストの zip_url を公式リリースの形にしました。
+
 ## 0.1.357（データ `2026.11.20-125`、ゲームの表示を消したときに隠す）
 
 - 隠す場面に「ゲームの表示を消したときに隠す」を足しました（t1123u。操作 → GAME UI）。F11 などでゲームの表示を消している間、Astertrail も隠します。前は、ゲームの表示を消しても頭上のクエスト名・オブジェクト名などが出たままでした（Tsukasa さんがゲームで確かめた、t1125u）。
@@ -521,11 +532,11 @@
 - 設定に「更新」を置きました（アストラルは UPDATES、クラシック・YunaUI は「このアドオンについて」の見出し「更新」。共通の `src/ui/update_panel_ui.lua`）。
   - スイッチ「新しいバージョンを知らせる」（前の「アップデートのお知らせ」）。
   - 一行：「現在のバージョンは x です。」に続けて「最新です。」／「新しいバージョン y があります。」／「確認中…」／「つながりませんでした。」。確かめる場所の無い手元の 0.1.x は「このバージョンでは確認しません。」。
-  - 「更新する」（新しいバージョンがあり、zip の場所と SHA-256 が分かっているときだけ）、「今すぐ確認」（60 秒に 1 回まで。待つ間は押せず、残りの秒を出す）、「x に戻す」（`backups\prev\` に使える写しがあるときだけ。押すと確認の窓「前のバージョンに戻す」→「戻す」／「やめる」）。
+  - 「更新する」（新しいバージョンがあり、zip の場所と SHA-256 が分かっているときだけ）、「今すぐ確認」（60 秒に 1 回まで。待つ間は押せず、残りの秒を出す）、「x に戻す」（`backups\prev` に使える写しがあるときだけ。押すと確認の窓「前のバージョンに戻す」→「戻す」／「やめる」）。
 - 前のバージョンをとっておく・戻す（`src/core/install_backup.lua`）。
   - 配布 zip に `install_files.json`（入っているファイルと SHA-256。`dev/build_install_list.py` が作る）を入れました。
-  - 読み込んで 5 秒後、`backups\cur\` のバージョンがいまと違えば、`cur` を `backups\prev\` に写し、いまのファイルを `cur` に写します（手で入れたときも戻れるように）。1 フレームに 20 ファイルずつ。どちらにも最後に `manifest.json`（version・files { path, sha256 }）を書き、これがあるものだけを使える写しとみなします。
-  - 更新で入れ替える前にも、いまのファイルを `backups\prev\` に写します（写せなかったら更新をやめる）。`install_files.json` の無い古い入れ方なら写さずに進めます。
+  - 読み込んで 5 秒後、`backups\cur` のバージョンがいまと違えば、`cur` を `backups\prev` に写し、いまのファイルを `cur` に写します（手で入れたときも戻れるように）。1 フレームに 20 ファイルずつ。どちらにも最後に `manifest.json`（version・files { path, sha256 }）を書き、これがあるものだけを使える写しとみなします。
+  - 更新で入れ替える前にも、いまのファイルを `backups\prev` に写します（写せなかったら更新をやめる）。`install_files.json` の無い古い入れ方なら写さずに進めます。
   - 戻すとき：`prev` の全ファイルを SHA-256 で確かめ（合わなければ戻さない）、更新と同じ入れ替え（失敗したらいまに戻す）、新しいほうにだけあったファイルを消して読み直します。設定・進行・`backups`・ログ・利用者の印は写さない・触らない（`update.is_protected` に `backups/` を足しました）。
 - ダウンロードは SHA-256 が無ければしません（`no_sha`）。SHA-256 が合わなければ入れ替えません。
 - テスト `test_rollback_297.lua` を追加しました。お知らせの一行と「このアドオンについて」の文言を見ていたテストを直しました。`dev/build_data.py` は動かしていません。
@@ -1594,7 +1605,7 @@ FFXI（CatsEyeXI）のクエスト・ミッションの進み具合を、自分�
 ## 置き場所と読み込み
 
 1. この `astertrail` フォルダ（`astertrail.lua`・`src`・`data`・`locales`・この README など）を
-   `Vanacore\addons\vanacore\astertrail\` に置きます。`dev\` フォルダはゲームには不要です。
+   `Vanacore\addons\vanacore\astertrail` に置きます。`dev` フォルダはゲームには不要です。
 2. ゲーム内で読み込みます（どちらかで読み込めるはずです。要確認）:
    - `/addon load astertrail vanacore`
    - `/addon load astertrail`
@@ -1671,4 +1682,4 @@ Vanacore\config\addons\astertrail\catseye_<キャラ名>\
 
 ## 開発用
 
-`dev\` には、データを作るスクリプトと、ゲームなしで動きを確かめるテストがあります（`python3 dev/run_tests.py`、LuaJIT 2.1 で実行）。ゲームには不要です。
+`dev` には、データを作るスクリプトと、ゲームなしで動きを確かめるテストがあります（`python3 dev/run_tests.py`、LuaJIT 2.1 で実行）。ゲームには不要です。

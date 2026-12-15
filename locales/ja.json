@@ -973,6 +973,7 @@
   "update.download": "ダウンロードして更新",
   "update.downloading": "ダウンロードしています…",
   "update.err_backup": "いまのバージョンをとっておけなかったので、更新をやめました。いまのファイルはそのままです。",
+  "update.err_bad_url": "ダウンロード先が Astertrail の公式リリース（https://github.com/Tsukasa-17/astertrail/releases）ではないので、ダウンロードしませんでした。いまのファイルはそのままです。",
   "update.err_extract": "展開できませんでした。いまのファイルはそのままです。",
   "update.err_generic": "更新できませんでした。いまのファイルはそのままです。",
   "update.err_hash": "ファイルの確認に失敗しました（SHA-256）。いまのファイルはそのままです。",

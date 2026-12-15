@@ -43,6 +43,7 @@ local function status_text(ui, job)
         elseif e == 'extract' then key = 'update.err_extract'
         elseif e == 'swap' then key = 'update.err_swap'
         elseif e == 'https' then key = 'update.err_https'
+        elseif e == 'bad_url' then key = 'update.err_bad_url'
         elseif e == 'temp' then key = 'update.err_temp'
         elseif e == 'no_zip' then key = 'update.no_zip'
         elseif e == 'no_sha' then key = 'update.err_no_sha'

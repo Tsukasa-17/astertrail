@@ -1743,13 +1743,9 @@ local function cache_dir()
     if type(dir) ~= 'string' or dir == '' then return nil end
     if dir:sub(-1) ~= '\\' and dir:sub(-1) ~= '/' then dir = dir .. '/' end
     dir = dir .. 'cache'
-    pcall(function ()
-        if package.config:sub(1, 1) == '\\' then
-            os.execute('mkdir "' .. dir:gsub('/', '\\') .. '" >nul 2>nul')
-        else
-            os.execute('mkdir -p "' .. dir .. '" >/dev/null 2>&1')
-        end
-    end)
+    -- 0.1.358〜：フォルダは VanaCore の公式 vana.fs.create_dir で作る（外のプログラムは動かさない）。
+    -- 作れなくても、この先の書き込みが失敗するだけで、背景のグラデ板が出ないだけ（ほかは動く）
+    pcall(ext.create_dir, dir)
     cache_dir_ready = dir
     return dir
 end

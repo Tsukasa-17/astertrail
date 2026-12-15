@@ -1,4 +1,4 @@
--- 1.1.357（t1123u）：ゲームの表示を消したとき（F11 など）に隠す場面。
+-- 1.1.358（t1123u）：ゲームの表示を消したとき（F11 など）に隠す場面。
 -- 検出は VanaCore の vana.ui.interface_hidden()。窓・クエスト名・オブジェクト名・入口のアイコンなどを隠す。
 require('fake_env')
 
@@ -25,7 +25,7 @@ local marks = require('src.ui.marks')
 FAKE.player = { name = 'Rb357', zone = 230, tidx = 5, status = 0 }
 frames(1)
 local S = app._settings()
-eq(app.VERSION, '1.1.357', 'version')
+eq(app.VERSION, '1.1.358', 'version')
 eq(addon.version, app.VERSION, 'astertrail.lua matches app.lua')
 
 -- 場面の一覧に ui があり、初期値は「オン・印も窓も全部」

@@ -12,6 +12,21 @@ local update = {}
 -- 公開先が決まったら、ここに新しい版を書いたファイルの URL を入れる（https://...）
 update.URL = 'https://raw.githubusercontent.com/Tsukasa-17/astertrail/main/version.json'
 
+-- 0.1.358〜：ダウンロードしてよい zip の場所は、このリポジトリの公式リリースだけ
+-- （https://github.com/Tsukasa-17/astertrail/releases/download/<タグ>/<ファイル名>）。http・ほかのサイト・
+-- 追加の / や ? や # や .. が付くものは受けない。通信が途中で別の場所へ飛ばされても、SHA-256 の確認は変わらない
+update.ZIP_PREFIX = 'https://github.com/Tsukasa-17/astertrail/releases/download/'
+
+function update.zip_url_ok(url)
+    if type(url) ~= 'string' then return false end
+    local rest = url:match('^' .. update.ZIP_PREFIX:gsub('%p', '%%%0') .. '(.+)$')
+    if not rest then return false end
+    local tag, file = rest:match('^([%w%._%-]+)/([%w%._%-]+)$')
+    if not tag or not file then return false end
+    if tag:find('..', 1, true) or file:find('..', 1, true) then return false end
+    return true
+end
+
 -- '0.1.58' → { 0, 1, 58 }。読めなければ nil
 function update.parse_version(s)
     if type(s) ~= 'string' then return nil end

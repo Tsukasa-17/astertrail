@@ -973,6 +973,7 @@
   "update.download": "Download and update",
   "update.downloading": "Downloading…",
   "update.err_backup": "Could not keep a copy of the current version, so the update was stopped. Current files are unchanged.",
+  "update.err_bad_url": "The download location is not the official Astertrail release (https://github.com/Tsukasa-17/astertrail/releases), so nothing was downloaded. Your current files were left as they are.",
   "update.err_extract": "The archive could not be extracted. Your current files were left as they are.",
   "update.err_generic": "The update could not be applied. Your current files were left as they are.",
   "update.err_hash": "The file check (SHA-256) failed. Your current files were left as they are.",

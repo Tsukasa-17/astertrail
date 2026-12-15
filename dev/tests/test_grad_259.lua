@@ -1,9 +1,10 @@
 -- 0.1.259：グラデ板のフォルダ作成とパス探索は、色キーが分かっていれば繰り返さない
 require('harness')
 local ext = require('src.platform.vanacore_ext')
+fake_create_dir()
 local app = require('src.app')
 
-eq(app.VERSION, '1.1.357', 'version')
+eq(app.VERSION, '1.1.358', 'version')
 
 ext.set_addon_dir(TMP .. '/')
 

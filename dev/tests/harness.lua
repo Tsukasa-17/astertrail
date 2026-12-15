@@ -34,4 +34,11 @@ function install_backslash_io()
     os.rename = function (a, b) return real_rename(fix(a), fix(b)) end
     os.remove = function (p) return real_remove(fix(p)) end
 end
+-- 0.1.358〜：cache フォルダは VanaCore の vana.fs.create_dir で作る。試すときの代わり（箱の mkdir -p）
+function fake_create_dir()
+    _G.vana = _G.vana or {}
+    _G.vana.fs = _G.vana.fs or {}
+    _G.vana.fs.create_dir = function (p) os.execute('mkdir -p "' .. p .. '"'); return true end
+end
+
 return { fix = fix }

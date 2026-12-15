@@ -40,7 +40,7 @@ local layouts_mod = require('src.core.layouts')
 local catseye_mod = require('src.core.catseye')
 
 local app = {
-    VERSION = '1.1.357',
+    VERSION = '1.1.358',
     FLOOR_INTERVAL = 1.0,     -- いまいる階の確認（秒）。毎フレームは呼ばない
     FLOOR_HEIGHT_INTERVAL = 0.25, -- 高さで層を決めるゾーンの確認（秒、0.1.323〜）。軽いので短く
     FLOOR_AFTER_ZONE = 2.0,   -- ゾーンに入ってすぐは呼ばない（秒）
@@ -1536,7 +1536,7 @@ local function update_fail(code)
     job.error = code
     pcall(P.print, T('update.err_' .. ({
         network = 'network', hash = 'hash', extract = 'extract', swap = 'swap',
-        https = 'https', temp = 'temp', no_zip = 'generic', no_sha = 'no_sha', backup = 'backup',
+        https = 'https', temp = 'temp', no_zip = 'generic', no_sha = 'no_sha', backup = 'backup', bad_url = 'bad_url',
         rollback = 'rollback',
     })[code] or 'generic'))
 end
@@ -1585,8 +1585,13 @@ function app.start_update()
         or job.status == 'swap' or job.status == 'reload' then
         return false
     end
-    if type(job.zip_url) ~= 'string' or not job.zip_url:match('^https?://') then
+    if type(job.zip_url) ~= 'string' or job.zip_url == '' then
         update_fail('no_zip')
+        return false
+    end
+    -- 0.1.358〜：このリポジトリの公式リリース（https の github.com）だけ。ほかは、ダウンロードを始めない
+    if not update_mod.zip_url_ok(job.zip_url) then
+        update_fail('bad_url')
         return false
     end
     -- 0.1.297〜：sha256 の無いダウンロードはしない
